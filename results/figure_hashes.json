@@ -1,0 +1,35 @@
+{
+  "algorithm": "sha256",
+  "source_date_epoch": 1789430400,
+  "written_by": "generate_figures.py --ledger",
+  "rounds": {
+    "fig1_pipeline.pdf": {
+      "round_1": "84022a7137852f02f98df75001f7afcd828b69c214c1eb26446f3a74205a5c2f",
+      "round_2": "84022a7137852f02f98df75001f7afcd828b69c214c1eb26446f3a74205a5c2f"
+    },
+    "fig2_sensing_envelope.pdf": {
+      "round_1": "24a34f4a00e92f2635e3dce6a661b546088998696a364c5951deee917a081c40",
+      "round_2": "24a34f4a00e92f2635e3dce6a661b546088998696a364c5951deee917a081c40"
+    },
+    "fig3_corner_indexing.pdf": {
+      "round_1": "603dea11d6e79baadf4cb5d9cbd6ac7424d829d6589ca39f172dbd03e541aed7",
+      "round_2": "603dea11d6e79baadf4cb5d9cbd6ac7424d829d6589ca39f172dbd03e541aed7"
+    },
+    "fig4_roc_calibration.pdf": {
+      "round_1": "8ccaf55a193c099f1260ad9324f6e738c0836efb86433e029085c7a085d6793a",
+      "round_2": "8ccaf55a193c099f1260ad9324f6e738c0836efb86433e029085c7a085d6793a"
+    },
+    "fig5_corner_contrast.pdf": {
+      "round_1": "8565381de5674b641114370ad1cbf7c477af46b3624a84a2678f466cc0d03903",
+      "round_2": "8565381de5674b641114370ad1cbf7c477af46b3624a84a2678f466cc0d03903"
+    },
+    "fig6_mde.pdf": {
+      "round_1": "52522704af9e97df8fd851ac078a38a6610e30b2772e7e26bd02dfe6b25878b4",
+      "round_2": "52522704af9e97df8fd851ac078a38a6610e30b2772e7e26bd02dfe6b25878b4"
+    },
+    "fig7_cadence_controls.pdf": {
+      "round_1": "b20fd63d6dc72755bcb7e4c46817955d72029e75901d33018fa966bbbae63298",
+      "round_2": "b20fd63d6dc72755bcb7e4c46817955d72029e75901d33018fa966bbbae63298"
+    }
+  }
+}

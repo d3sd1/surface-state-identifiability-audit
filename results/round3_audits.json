@@ -1,0 +1,1589 @@
+{
+  "_schema": 1,
+  "_fingerprint": "b16cee02da19140d1b0367b92387d1c9a9a6a2acb2464a77ac1c59ebd835183f",
+  "meta": {
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "primary_index": "peak_abs_lean_deg",
+    "source": "round3_audits.py"
+  },
+  "physical_contrast": {
+    "index": "peak_abs_lean_deg",
+    "unit": "degrees of roll angle",
+    "min_episodes_per_corner_per_day": 3,
+    "per_corner": {
+      "0": {
+        "n_day_a": 2,
+        "n_day_b": 11,
+        "mean_deg_day_a": 33.60000038146973,
+        "mean_deg_day_b": 38.16363750804555,
+        "sd_deg_day_a": 0.42426568715091134,
+        "sd_deg_day_b": 3.844027271045342,
+        "raw_difference_deg": -4.56363712657582,
+        "pooled_within_corner_sd_deg": 3.667367869327049,
+        "enters_the_contrast": false
+      },
+      "1": {
+        "n_day_a": 2,
+        "n_day_b": 13,
+        "mean_deg_day_a": 19.950000762939453,
+        "mean_deg_day_b": 23.530769641582783,
+        "sd_deg_day_a": 1.0606601717798212,
+        "sd_deg_day_b": 2.6189643102188995,
+        "raw_difference_deg": -3.5807688786433296,
+        "pooled_within_corner_sd_deg": 2.5333572844441985,
+        "enters_the_contrast": false
+      },
+      "2": {
+        "n_day_a": 2,
+        "n_day_b": 13,
+        "mean_deg_day_a": 18.0,
+        "mean_deg_day_b": 22.576923370361328,
+        "sd_deg_day_a": 2.8284271247461903,
+        "sd_deg_day_b": 1.6679098467539424,
+        "raw_difference_deg": -4.576923370361328,
+        "pooled_within_corner_sd_deg": 1.7841843446232946,
+        "enters_the_contrast": false
+      },
+      "3": {
+        "n_day_a": 3,
+        "n_day_b": 9,
+        "mean_deg_day_a": 19.43333339691162,
+        "mean_deg_day_b": 22.22222243414985,
+        "sd_deg_day_a": 3.9803687692850778,
+        "sd_deg_day_b": 2.6971177464488494,
+        "raw_difference_deg": -2.788889037238228,
+        "pooled_within_corner_sd_deg": 2.998036427141514,
+        "enters_the_contrast": true
+      },
+      "4": {
+        "n_day_a": 1,
+        "n_day_b": 13,
+        "mean_deg_day_a": 22.700000762939453,
+        "mean_deg_day_b": 24.246154051560623,
+        "sd_deg_day_a": null,
+        "sd_deg_day_b": 2.3974345246257753,
+        "raw_difference_deg": -1.54615328862117,
+        "pooled_within_corner_sd_deg": null,
+        "enters_the_contrast": false
+      },
+      "6": {
+        "n_day_a": 4,
+        "n_day_b": 15,
+        "mean_deg_day_a": 21.90000009536743,
+        "mean_deg_day_b": 53.38666737874349,
+        "sd_deg_day_a": 6.240192991434937,
+        "sd_deg_day_b": 6.1328002868254305,
+        "raw_difference_deg": -31.486667283376057,
+        "pooled_within_corner_sd_deg": 6.1518881688961065,
+        "enters_the_contrast": true
+      },
+      "8": {
+        "n_day_a": 3,
+        "n_day_b": 14,
+        "mean_deg_day_a": 23.033334096272785,
+        "mean_deg_day_b": 25.942857333592006,
+        "sd_deg_day_a": 2.6633316197905317,
+        "sd_deg_day_b": 2.263324357111314,
+        "raw_difference_deg": -2.9095232373192204,
+        "pooled_within_corner_sd_deg": 2.3206457941036667,
+        "enters_the_contrast": true
+      },
+      "9": {
+        "n_day_a": 7,
+        "n_day_b": 16,
+        "mean_deg_day_a": 19.657143456595286,
+        "mean_deg_day_b": 31.98750102519989,
+        "sd_deg_day_a": 3.520822275186861,
+        "sd_deg_day_b": 2.985269448660744,
+        "raw_difference_deg": -12.330357568604605,
+        "pooled_within_corner_sd_deg": 3.147596529608858,
+        "enters_the_contrast": true
+      },
+      "10": {
+        "n_day_a": 1,
+        "n_day_b": 14,
+        "mean_deg_day_a": 29.600000381469727,
+        "mean_deg_day_b": 61.71428680419922,
+        "sd_deg_day_a": null,
+        "sd_deg_day_b": 2.609113864582796,
+        "raw_difference_deg": -32.11428642272949,
+        "pooled_within_corner_sd_deg": null,
+        "enters_the_contrast": false
+      },
+      "13": {
+        "n_day_a": 1,
+        "n_day_b": 13,
+        "mean_deg_day_a": 27.30000114440918,
+        "mean_deg_day_b": 24.038461685180664,
+        "sd_deg_day_a": null,
+        "sd_deg_day_b": 3.540371568021685,
+        "raw_difference_deg": 3.2615394592285156,
+        "pooled_within_corner_sd_deg": null,
+        "enters_the_contrast": false
+      }
+    },
+    "n_corners_reported": 10,
+    "n_corners_entering_the_contrast": 4,
+    "largest_absolute_raw_difference_deg": 31.486667283376057,
+    "median_pooled_within_corner_sd_deg": 3.072816478375186,
+    "note": "A_k = mean day (a) minus mean day (b) of the peak roll angle in corner k, in degrees, beside the pooled within-corner standard deviation that turns it into S_k. Day (a) is the declared damp day. Deterministic: episode extraction, corner indexing and these statistics involve no RNG."
+  },
+  "decimation_loss": {
+    "index": "peak_abs_lean_deg",
+    "unit": "degrees of roll angle",
+    "construction": "the day-(b) roll trace is replaced by a sample-and-hold of a synthetic update schedule whose intervals are drawn from the day-(a) pool, which is the grid-only cadence estimand; the loss is the decimated peak minus the native peak, per episode",
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1024
+    ],
+    "per_seed": [
+      {
+        "seed": 42,
+        "day_a": {
+          "n_episodes": 44,
+          "mean_signed_change_deg": 0.0,
+          "mean_absolute_change_deg": 0.0,
+          "p95_absolute_change_deg": 0.0,
+          "max_absolute_change_deg": 0.0,
+          "n_episodes_unchanged": 44
+        },
+        "day_b": {
+          "n_episodes": 294,
+          "mean_signed_change_deg": -5.797153773120453,
+          "mean_absolute_change_deg": 8.55258961145931,
+          "p95_absolute_change_deg": 26.868801024189136,
+          "max_absolute_change_deg": 63.90000456571579,
+          "n_episodes_unchanged": 22
+        },
+        "per_corner_day_b": {
+          "0": {
+            "n_day_b_episodes": 11,
+            "mean_signed_change_deg_day_b": -9.376613686663427,
+            "mean_absolute_change_deg_day_b": 10.431159002492619
+          },
+          "1": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -3.9449850731107747,
+            "mean_absolute_change_deg_day_b": 5.941291430060518
+          },
+          "2": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -6.006513008529324,
+            "mean_absolute_change_deg_day_b": 6.006513008529324
+          },
+          "3": {
+            "n_day_b_episodes": 9,
+            "mean_signed_change_deg_day_b": -6.062418855096002,
+            "mean_absolute_change_deg_day_b": 6.062418855096002
+          },
+          "4": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.509023616835436,
+            "mean_absolute_change_deg_day_b": 5.509023616835436
+          },
+          "5": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -8.415553076302633,
+            "mean_absolute_change_deg_day_b": 8.415553076302633
+          },
+          "6": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -6.088502742902934,
+            "mean_absolute_change_deg_day_b": 6.088502742902934
+          },
+          "7": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": 0.676849645773893,
+            "mean_absolute_change_deg_day_b": 6.72035017860258
+          },
+          "8": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -3.022509503674566,
+            "mean_absolute_change_deg_day_b": 6.5406811269889085
+          },
+          "9": {
+            "n_day_b_episodes": 16,
+            "mean_signed_change_deg_day_b": -5.094102859597836,
+            "mean_absolute_change_deg_day_b": 5.094102859597836
+          },
+          "10": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -20.285839697453245,
+            "mean_absolute_change_deg_day_b": 20.285839697453245
+          },
+          "11": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -3.8622293184309138,
+            "mean_absolute_change_deg_day_b": 8.004212851302105
+          },
+          "12": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -8.917840409636225,
+            "mean_absolute_change_deg_day_b": 10.359823724524716
+          },
+          "13": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -4.128246519434253,
+            "mean_absolute_change_deg_day_b": 7.7153390847757395
+          }
+        }
+      },
+      {
+        "seed": 123,
+        "day_a": {
+          "n_episodes": 44,
+          "mean_signed_change_deg": 0.0,
+          "mean_absolute_change_deg": 0.0,
+          "p95_absolute_change_deg": 0.0,
+          "max_absolute_change_deg": 0.0,
+          "n_episodes_unchanged": 44
+        },
+        "day_b": {
+          "n_episodes": 294,
+          "mean_signed_change_deg": -7.380872320363395,
+          "mean_absolute_change_deg": 8.883811971318263,
+          "p95_absolute_change_deg": 29.461942689055974,
+          "max_absolute_change_deg": 62.25310857831923,
+          "n_episodes_unchanged": 27
+        },
+        "per_corner_day_b": {
+          "0": {
+            "n_day_b_episodes": 11,
+            "mean_signed_change_deg_day_b": -19.45543348656992,
+            "mean_absolute_change_deg_day_b": 19.45543348656992
+          },
+          "1": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.4570866048268885,
+            "mean_absolute_change_deg_day_b": 5.4570866048268885
+          },
+          "2": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -9.247370592452684,
+            "mean_absolute_change_deg_day_b": 9.247370592452684
+          },
+          "3": {
+            "n_day_b_episodes": 9,
+            "mean_signed_change_deg_day_b": -5.606292053094197,
+            "mean_absolute_change_deg_day_b": 5.806291968323147
+          },
+          "4": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -8.511347670512269,
+            "mean_absolute_change_deg_day_b": 8.511347670512269
+          },
+          "5": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -6.612249634835653,
+            "mean_absolute_change_deg_day_b": 6.612249634835653
+          },
+          "6": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -10.507122139879035,
+            "mean_absolute_change_deg_day_b": 10.507122139879035
+          },
+          "7": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": 2.2174179721183784,
+            "mean_absolute_change_deg_day_b": 7.049902081175212
+          },
+          "8": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -7.811260551688355,
+            "mean_absolute_change_deg_day_b": 7.811260551688355
+          },
+          "9": {
+            "n_day_b_episodes": 16,
+            "mean_signed_change_deg_day_b": -6.750888394449016,
+            "mean_absolute_change_deg_day_b": 6.750888394449016
+          },
+          "10": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -6.475891639149964,
+            "mean_absolute_change_deg_day_b": 6.475891639149964
+          },
+          "11": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -3.5630719086874865,
+            "mean_absolute_change_deg_day_b": 8.65759538025315
+          },
+          "12": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -15.932023952697135,
+            "mean_absolute_change_deg_day_b": 16.727157107258666
+          },
+          "13": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.63393034205201,
+            "mean_absolute_change_deg_day_b": 5.63393034205201
+          }
+        }
+      },
+      {
+        "seed": 456,
+        "day_a": {
+          "n_episodes": 44,
+          "mean_signed_change_deg": 0.0,
+          "mean_absolute_change_deg": 0.0,
+          "p95_absolute_change_deg": 0.0,
+          "max_absolute_change_deg": 0.0,
+          "n_episodes_unchanged": 44
+        },
+        "day_b": {
+          "n_episodes": 294,
+          "mean_signed_change_deg": -6.056692473708151,
+          "mean_absolute_change_deg": 8.229272008123301,
+          "p95_absolute_change_deg": 27.88131320596301,
+          "max_absolute_change_deg": 52.09999918937683,
+          "n_episodes_unchanged": 25
+        },
+        "per_corner_day_b": {
+          "0": {
+            "n_day_b_episodes": 11,
+            "mean_signed_change_deg_day_b": -1.621995484444686,
+            "mean_absolute_change_deg_day_b": 3.7361932262788002
+          },
+          "1": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -3.4706946673809016,
+            "mean_absolute_change_deg_day_b": 6.659630983413013
+          },
+          "2": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -8.773051404862212,
+            "mean_absolute_change_deg_day_b": 8.773051404862212
+          },
+          "3": {
+            "n_day_b_episodes": 9,
+            "mean_signed_change_deg_day_b": -6.618281491230503,
+            "mean_absolute_change_deg_day_b": 6.618281491230503
+          },
+          "4": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.143385968902114,
+            "mean_absolute_change_deg_day_b": 5.143385968902114
+          },
+          "5": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -9.96228813548635,
+            "mean_absolute_change_deg_day_b": 9.96228813548635
+          },
+          "6": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -10.144252833829995,
+            "mean_absolute_change_deg_day_b": 10.144252833829995
+          },
+          "7": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": 3.199562689485364,
+            "mean_absolute_change_deg_day_b": 5.629855988600322
+          },
+          "8": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -4.609450025663806,
+            "mean_absolute_change_deg_day_b": 4.609450025663806
+          },
+          "9": {
+            "n_day_b_episodes": 16,
+            "mean_signed_change_deg_day_b": -7.682369839226399,
+            "mean_absolute_change_deg_day_b": 7.682369839226399
+          },
+          "10": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -13.926924350922716,
+            "mean_absolute_change_deg_day_b": 13.926924350922716
+          },
+          "11": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -5.010172249800868,
+            "mean_absolute_change_deg_day_b": 13.846837017123917
+          },
+          "12": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -12.898812132084998,
+            "mean_absolute_change_deg_day_b": 12.898812132084998
+          },
+          "13": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.733469341170746,
+            "mean_absolute_change_deg_day_b": 9.976132603057968
+          }
+        }
+      },
+      {
+        "seed": 789,
+        "day_a": {
+          "n_episodes": 44,
+          "mean_signed_change_deg": 0.0,
+          "mean_absolute_change_deg": 0.0,
+          "p95_absolute_change_deg": 0.0,
+          "max_absolute_change_deg": 0.0,
+          "n_episodes_unchanged": 44
+        },
+        "day_b": {
+          "n_episodes": 294,
+          "mean_signed_change_deg": -7.793232765124545,
+          "mean_absolute_change_deg": 9.03557823563461,
+          "p95_absolute_change_deg": 29.197554085529266,
+          "max_absolute_change_deg": 64.20000153779984,
+          "n_episodes_unchanged": 27
+        },
+        "per_corner_day_b": {
+          "0": {
+            "n_day_b_episodes": 11,
+            "mean_signed_change_deg_day_b": -10.934435415404549,
+            "mean_absolute_change_deg_day_b": 13.025345408283671
+          },
+          "1": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -3.5206254844609273,
+            "mean_absolute_change_deg_day_b": 3.5206254844609273
+          },
+          "2": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -9.000911228101828,
+            "mean_absolute_change_deg_day_b": 9.000911228101828
+          },
+          "3": {
+            "n_day_b_episodes": 9,
+            "mean_signed_change_deg_day_b": -7.526781471767823,
+            "mean_absolute_change_deg_day_b": 7.526781471767823
+          },
+          "4": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -7.466571619104564,
+            "mean_absolute_change_deg_day_b": 7.466571619104564
+          },
+          "5": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -13.83853836970722,
+            "mean_absolute_change_deg_day_b": 13.83853836970722
+          },
+          "6": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -4.843252621248437,
+            "mean_absolute_change_deg_day_b": 4.843252621248437
+          },
+          "7": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": 1.387166634364695,
+            "mean_absolute_change_deg_day_b": 7.309627619440262
+          },
+          "8": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -5.99948855809813,
+            "mean_absolute_change_deg_day_b": 5.99948855809813
+          },
+          "9": {
+            "n_day_b_episodes": 16,
+            "mean_signed_change_deg_day_b": -8.93652676470583,
+            "mean_absolute_change_deg_day_b": 8.93652676470583
+          },
+          "10": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -14.611180766769804,
+            "mean_absolute_change_deg_day_b": 14.611180766769804
+          },
+          "11": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -5.611288262710324,
+            "mean_absolute_change_deg_day_b": 11.847502208633642
+          },
+          "12": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -16.467447720525104,
+            "mean_absolute_change_deg_day_b": 16.638877109635764
+          },
+          "13": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -0.3714321657616381,
+            "mean_absolute_change_deg_day_b": 4.017587185934447
+          }
+        }
+      },
+      {
+        "seed": 1024,
+        "day_a": {
+          "n_episodes": 44,
+          "mean_signed_change_deg": 0.0,
+          "mean_absolute_change_deg": 0.0,
+          "p95_absolute_change_deg": 0.0,
+          "max_absolute_change_deg": 0.0,
+          "n_episodes_unchanged": 44
+        },
+        "day_b": {
+          "n_episodes": 294,
+          "mean_signed_change_deg": -5.463413393242217,
+          "mean_absolute_change_deg": 8.278949964228476,
+          "p95_absolute_change_deg": 29.697655969210793,
+          "max_absolute_change_deg": 55.49591733692949,
+          "n_episodes_unchanged": 28
+        },
+        "per_corner_day_b": {
+          "0": {
+            "n_day_b_episodes": 11,
+            "mean_signed_change_deg_day_b": -7.070275917280847,
+            "mean_absolute_change_deg_day_b": 7.070275917280847
+          },
+          "1": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -5.429877536755545,
+            "mean_absolute_change_deg_day_b": 7.156023275214833
+          },
+          "2": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -9.002313892029811,
+            "mean_absolute_change_deg_day_b": 9.002313892029811
+          },
+          "3": {
+            "n_day_b_episodes": 9,
+            "mean_signed_change_deg_day_b": -5.28220644963378,
+            "mean_absolute_change_deg_day_b": 5.28220644963378
+          },
+          "4": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": -4.314923990393384,
+            "mean_absolute_change_deg_day_b": 4.454033328733825
+          },
+          "5": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -10.842293139827976,
+            "mean_absolute_change_deg_day_b": 10.842293139827976
+          },
+          "6": {
+            "n_day_b_episodes": 15,
+            "mean_signed_change_deg_day_b": -8.633033642111867,
+            "mean_absolute_change_deg_day_b": 8.633033642111867
+          },
+          "7": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": 5.7853319244702375,
+            "mean_absolute_change_deg_day_b": 9.810583725903154
+          },
+          "8": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -4.272997991501613,
+            "mean_absolute_change_deg_day_b": 6.964994208579806
+          },
+          "9": {
+            "n_day_b_episodes": 16,
+            "mean_signed_change_deg_day_b": -5.527669067636837,
+            "mean_absolute_change_deg_day_b": 5.527669067636837
+          },
+          "10": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -15.895421646754798,
+            "mean_absolute_change_deg_day_b": 15.895421646754798
+          },
+          "11": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -3.2390065684360834,
+            "mean_absolute_change_deg_day_b": 8.92472074515902
+          },
+          "12": {
+            "n_day_b_episodes": 14,
+            "mean_signed_change_deg_day_b": -5.880714345442214,
+            "mean_absolute_change_deg_day_b": 8.095000059727928
+          },
+          "13": {
+            "n_day_b_episodes": 13,
+            "mean_signed_change_deg_day_b": 4.409235415764712,
+            "mean_absolute_change_deg_day_b": 12.177835308237881
+          }
+        }
+      }
+    ],
+    "day_b_mean_signed_change_deg": {
+      "mean": -6.498272945111751,
+      "std": 0.9179758483529468,
+      "min": -7.793232765124545,
+      "max": -5.463413393242217,
+      "per_seed": [
+        -5.797153773120453,
+        -7.380872320363395,
+        -6.056692473708151,
+        -7.793232765124545,
+        -5.463413393242217
+      ]
+    },
+    "day_b_mean_absolute_change_deg": {
+      "mean": 8.596040358152791,
+      "std": 0.32029965812524164,
+      "min": 8.229272008123301,
+      "max": 9.03557823563461,
+      "per_seed": [
+        8.55258961145931,
+        8.883811971318263,
+        8.229272008123301,
+        9.03557823563461,
+        8.278949964228476
+      ]
+    },
+    "day_b_p95_absolute_change_deg": {
+      "mean": 28.621453394789636,
+      "std": 1.0785290049067384,
+      "min": 26.868801024189136,
+      "max": 29.697655969210793,
+      "per_seed": [
+        26.868801024189136,
+        29.461942689055974,
+        27.88131320596301,
+        29.197554085529266,
+        29.697655969210793
+      ]
+    },
+    "reading": "day (a) is the cadence source and is never decimated, so its peak roll is bit-identical by construction; the whole of the reported change falls on day (b). A mean absolute change of this size on day (b) alone, against a between-day contrast of the same order, is why the corner ranking cannot be read as a statement about riding without the cadence arms beside it."
+  },
+  "contrast_under_cadence_controls": {
+    "nominal": {
+      "n_seeds": 5,
+      "n_seeds_evaluable": 5,
+      "per_seed": [
+        {
+          "status": "ok",
+          "H": 1.932228029659401,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.00029997000299970003,
+          "reference_segment_shuffle_exceedance": 0.013098690130986902,
+          "D_k": {
+            "3": 0.9302385427975942,
+            "6": 5.118211908105283,
+            "8": 1.2537558487864813,
+            "9": 3.917388220699576
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.932228029659401,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.00019998000199980003,
+          "reference_segment_shuffle_exceedance": 0.0124987501249875,
+          "D_k": {
+            "3": 0.9302385427975942,
+            "6": 5.118211908105283,
+            "8": 1.2537558487864813,
+            "9": 3.917388220699576
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.932228029659401,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.00029997000299970003,
+          "reference_segment_shuffle_exceedance": 0.0105989401059894,
+          "D_k": {
+            "3": 0.9302385427975942,
+            "6": 5.118211908105283,
+            "8": 1.2537558487864813,
+            "9": 3.917388220699576
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.932228029659401,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.0005999400059994001,
+          "reference_segment_shuffle_exceedance": 0.010698930106989302,
+          "D_k": {
+            "3": 0.9302385427975942,
+            "6": 5.118211908105283,
+            "8": 1.2537558487864813,
+            "9": 3.917388220699576
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.932228029659401,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.00019998000199980003,
+          "reference_segment_shuffle_exceedance": 0.010798920107989201,
+          "D_k": {
+            "3": 0.9302385427975942,
+            "6": 5.118211908105283,
+            "8": 1.2537558487864813,
+            "9": 3.917388220699576
+          }
+        }
+      ],
+      "H": {
+        "mean": 1.932228029659401,
+        "std": 0.0,
+        "min": 1.932228029659401,
+        "max": 1.932228029659401,
+        "per_seed": [
+          1.932228029659401,
+          1.932228029659401,
+          1.932228029659401,
+          1.932228029659401,
+          1.932228029659401
+        ]
+      },
+      "n_corners_evaluable": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0,
+        "per_seed": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "reference_episode_shuffle_exceedance": {
+        "mean": 0.00031996800319968006,
+        "std": 0.00014695468909808087,
+        "min": 0.00019998000199980003,
+        "max": 0.0005999400059994001,
+        "per_seed": [
+          0.00029997000299970003,
+          0.00019998000199980003,
+          0.00029997000299970003,
+          0.0005999400059994001,
+          0.00019998000199980003
+        ]
+      },
+      "reference_segment_shuffle_exceedance": {
+        "mean": 0.01153884611538846,
+        "std": 0.0010479410064252695,
+        "min": 0.0105989401059894,
+        "max": 0.013098690130986902,
+        "per_seed": [
+          0.013098690130986902,
+          0.0124987501249875,
+          0.0105989401059894,
+          0.010698930106989302,
+          0.010798920107989201
+        ]
+      },
+      "released_pair_is_stable_across_seeds": true,
+      "released_pairs": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    "grid_only": {
+      "n_seeds": 5,
+      "n_seeds_evaluable": 5,
+      "per_seed": [
+        {
+          "status": "ok",
+          "H": 1.4832310756688023,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.008099190080991902,
+          "reference_segment_shuffle_exceedance": 0.013098690130986902,
+          "D_k": {
+            "3": -0.4548428423387074,
+            "6": 2.9540675156085427,
+            "8": -0.012394635729062015,
+            "9": 0.9515202799358048
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.1378566060565216,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.023797620237976203,
+          "reference_segment_shuffle_exceedance": 0.0124987501249875,
+          "D_k": {
+            "3": -0.48240566702894316,
+            "6": 1.7933075450841,
+            "8": -0.6370997823567159,
+            "9": 0.6306359191581454
+          }
+        },
+        {
+          "status": "ok",
+          "H": 0.9686027860258964,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.05119488051194881,
+          "reference_segment_shuffle_exceedance": 0.0704929507049295,
+          "D_k": {
+            "3": -0.6614938675162265,
+            "6": 1.68817869888827,
+            "8": -0.24902687316352273,
+            "9": 0.588575774991352
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.8950932340693991,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.0005999400059994001,
+          "reference_segment_shuffle_exceedance": 0.010698930106989302,
+          "D_k": {
+            "3": -0.6684671442953265,
+            "6": 3.334121295885073,
+            "8": -0.45606517225372556,
+            "9": 0.37378062762515507
+          }
+        },
+        {
+          "status": "ok",
+          "H": 0.9105927565558263,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.05679432056794321,
+          "reference_segment_shuffle_exceedance": 0.058994100589941006,
+          "D_k": {
+            "3": -0.3987731184317028,
+            "6": 1.6573251877179382,
+            "8": -0.16386032539371412,
+            "9": 0.8506602369905737
+          }
+        }
+      ],
+      "H": {
+        "mean": 1.2790752916752892,
+        "std": 0.3669531201964768,
+        "min": 0.9105927565558263,
+        "max": 1.8950932340693991,
+        "per_seed": [
+          1.4832310756688023,
+          1.1378566060565216,
+          0.9686027860258964,
+          1.8950932340693991,
+          0.9105927565558263
+        ]
+      },
+      "n_corners_evaluable": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0,
+        "per_seed": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "reference_episode_shuffle_exceedance": {
+        "mean": 0.028097190280971907,
+        "std": 0.02250126071112938,
+        "min": 0.0005999400059994001,
+        "max": 0.05679432056794321,
+        "per_seed": [
+          0.008099190080991902,
+          0.023797620237976203,
+          0.05119488051194881,
+          0.0005999400059994001,
+          0.05679432056794321
+        ]
+      },
+      "reference_segment_shuffle_exceedance": {
+        "mean": 0.03315668433156684,
+        "std": 0.026057601453152127,
+        "min": 0.010698930106989302,
+        "max": 0.0704929507049295,
+        "per_seed": [
+          0.013098690130986902,
+          0.0124987501249875,
+          0.0704929507049295,
+          0.010698930106989302,
+          0.058994100589941006
+        ]
+      },
+      "released_pair_is_stable_across_seeds": true,
+      "released_pairs": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    "roll_rate_matched": {
+      "n_seeds": 5,
+      "n_seeds_evaluable": 5,
+      "per_seed": [
+        {
+          "status": "ok",
+          "H": 1.4832310756688023,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.008099190080991902,
+          "reference_segment_shuffle_exceedance": 0.013098690130986902,
+          "D_k": {
+            "3": -0.4548428423387074,
+            "6": 2.9540675156085427,
+            "8": -0.012394635729062015,
+            "9": 0.9515202799358048
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.1378566060565216,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.023797620237976203,
+          "reference_segment_shuffle_exceedance": 0.0124987501249875,
+          "D_k": {
+            "3": -0.48240566702894316,
+            "6": 1.7933075450841,
+            "8": -0.6370997823567159,
+            "9": 0.6306359191581454
+          }
+        },
+        {
+          "status": "ok",
+          "H": 0.9686027860258964,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.05119488051194881,
+          "reference_segment_shuffle_exceedance": 0.0704929507049295,
+          "D_k": {
+            "3": -0.6614938675162265,
+            "6": 1.68817869888827,
+            "8": -0.24902687316352273,
+            "9": 0.588575774991352
+          }
+        },
+        {
+          "status": "ok",
+          "H": 1.8950932340693991,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.0005999400059994001,
+          "reference_segment_shuffle_exceedance": 0.010698930106989302,
+          "D_k": {
+            "3": -0.6684671442953265,
+            "6": 3.334121295885073,
+            "8": -0.45606517225372556,
+            "9": 0.37378062762515507
+          }
+        },
+        {
+          "status": "ok",
+          "H": 0.9105927565558263,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            6,
+            9
+          ],
+          "reference_episode_shuffle_exceedance": 0.05679432056794321,
+          "reference_segment_shuffle_exceedance": 0.058994100589941006,
+          "D_k": {
+            "3": -0.3987731184317028,
+            "6": 1.6573251877179382,
+            "8": -0.16386032539371412,
+            "9": 0.8506602369905737
+          }
+        }
+      ],
+      "H": {
+        "mean": 1.2790752916752892,
+        "std": 0.3669531201964768,
+        "min": 0.9105927565558263,
+        "max": 1.8950932340693991,
+        "per_seed": [
+          1.4832310756688023,
+          1.1378566060565216,
+          0.9686027860258964,
+          1.8950932340693991,
+          0.9105927565558263
+        ]
+      },
+      "n_corners_evaluable": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0,
+        "per_seed": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "reference_episode_shuffle_exceedance": {
+        "mean": 0.028097190280971907,
+        "std": 0.02250126071112938,
+        "min": 0.0005999400059994001,
+        "max": 0.05679432056794321,
+        "per_seed": [
+          0.008099190080991902,
+          0.023797620237976203,
+          0.05119488051194881,
+          0.0005999400059994001,
+          0.05679432056794321
+        ]
+      },
+      "reference_segment_shuffle_exceedance": {
+        "mean": 0.03315668433156684,
+        "std": 0.026057601453152127,
+        "min": 0.010698930106989302,
+        "max": 0.0704929507049295,
+        "per_seed": [
+          0.013098690130986902,
+          0.0124987501249875,
+          0.0704929507049295,
+          0.010698930106989302,
+          0.058994100589941006
+        ]
+      },
+      "released_pair_is_stable_across_seeds": true,
+      "released_pairs": [
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    "resegmented": {
+      "n_seeds": 5,
+      "n_seeds_evaluable": 2,
+      "per_seed": [
+        {
+          "status": "ok",
+          "H": 1.2621314853707626,
+          "n_corners_evaluable": 3,
+          "top2_corners": [
+            6,
+            5
+          ],
+          "reference_episode_shuffle_exceedance": 0.0066993300669933005,
+          "reference_segment_shuffle_exceedance": 0.014387521850208418,
+          "D_k": {
+            "2": 0.9822237035575795,
+            "5": 0.9950770481231144,
+            "6": 3.5193400188646393
+          }
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 2 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 2
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 2 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 2
+        },
+        {
+          "status": "ok",
+          "H": 1.627048937326535,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            8,
+            1
+          ],
+          "reference_episode_shuffle_exceedance": 0.0008999100089991,
+          "reference_segment_shuffle_exceedance": 0.02681470619042631,
+          "D_k": {
+            "1": 1.1820148409172981,
+            "2": 0.10169819801006151,
+            "6": 0.46595360302016836,
+            "8": 3.720051477673239
+          }
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 1 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 1
+        }
+      ],
+      "H": {
+        "mean": 1.4445902113486488,
+        "std": 0.18245872597788626,
+        "min": 1.2621314853707626,
+        "max": 1.627048937326535,
+        "per_seed": [
+          1.2621314853707626,
+          1.627048937326535
+        ]
+      },
+      "n_corners_evaluable": {
+        "mean": 3.5,
+        "std": 0.5,
+        "min": 3.0,
+        "max": 4.0,
+        "per_seed": [
+          3.0,
+          4.0
+        ]
+      },
+      "reference_episode_shuffle_exceedance": {
+        "mean": 0.0037996200379962005,
+        "std": 0.0028997100289971,
+        "min": 0.0008999100089991,
+        "max": 0.0066993300669933005,
+        "per_seed": [
+          0.0066993300669933005,
+          0.0008999100089991
+        ]
+      },
+      "reference_segment_shuffle_exceedance": {
+        "mean": 0.020601114020317363,
+        "std": 0.0062135921701089464,
+        "min": 0.014387521850208418,
+        "max": 0.02681470619042631,
+        "per_seed": [
+          0.014387521850208418,
+          0.02681470619042631
+        ]
+      },
+      "released_pair_is_stable_across_seeds": false,
+      "released_pairs": [
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          1
+        ]
+      ]
+    },
+    "combined": {
+      "n_seeds": 5,
+      "n_seeds_evaluable": 2,
+      "per_seed": [
+        {
+          "status": "ok",
+          "H": 1.2621314853707626,
+          "n_corners_evaluable": 3,
+          "top2_corners": [
+            6,
+            5
+          ],
+          "reference_episode_shuffle_exceedance": 0.0066993300669933005,
+          "reference_segment_shuffle_exceedance": 0.014387521850208418,
+          "D_k": {
+            "2": 0.9822237035575795,
+            "5": 0.9950770481231144,
+            "6": 3.5193400188646393
+          }
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 2 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 2
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 2 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 2
+        },
+        {
+          "status": "ok",
+          "H": 1.627048937326535,
+          "n_corners_evaluable": 4,
+          "top2_corners": [
+            8,
+            1
+          ],
+          "reference_episode_shuffle_exceedance": 0.0008999100089991,
+          "reference_segment_shuffle_exceedance": 0.02681470619042631,
+          "D_k": {
+            "1": 1.1820148409172981,
+            "2": 0.10169819801006151,
+            "6": 0.46595360302016836,
+            "8": 3.720051477673239
+          }
+        },
+        {
+          "status": "not evaluable",
+          "reason": "only 1 corners carry at least 3 episodes on both sides of the contrast",
+          "n_corners_evaluable": 1
+        }
+      ],
+      "H": {
+        "mean": 1.4445902113486488,
+        "std": 0.18245872597788626,
+        "min": 1.2621314853707626,
+        "max": 1.627048937326535,
+        "per_seed": [
+          1.2621314853707626,
+          1.627048937326535
+        ]
+      },
+      "n_corners_evaluable": {
+        "mean": 3.5,
+        "std": 0.5,
+        "min": 3.0,
+        "max": 4.0,
+        "per_seed": [
+          3.0,
+          4.0
+        ]
+      },
+      "reference_episode_shuffle_exceedance": {
+        "mean": 0.0037996200379962005,
+        "std": 0.0028997100289971,
+        "min": 0.0008999100089991,
+        "max": 0.0066993300669933005,
+        "per_seed": [
+          0.0066993300669933005,
+          0.0008999100089991
+        ]
+      },
+      "reference_segment_shuffle_exceedance": {
+        "mean": 0.020601114020317363,
+        "std": 0.0062135921701089464,
+        "min": 0.014387521850208418,
+        "max": 0.02681470619042631,
+        "per_seed": [
+          0.014387521850208418,
+          0.02681470619042631
+        ]
+      },
+      "released_pair_is_stable_across_seeds": false,
+      "released_pairs": [
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          1
+        ]
+      ]
+    },
+    "reading": "The contrast branch under the same four acquisition transformations the detector branch is audited with. The resegmented and combined arms rebuild the episode corpus, so in several seeds fewer than three corners carry the three episodes per day the contrast requires and the statistic is not evaluable at all; that failure is itself the result. H is not comparable across arms with different corner counts: read each H against its own references and its own n_corners_evaluable."
+  },
+  "indexing_sensitivity": {
+    "seed": 42,
+    "frozen_values": {
+      "phase_tolerance_fraction": 0.06,
+      "min_acf_peak": 0.15,
+      "fundamental_fraction": 0.8
+    },
+    "grid": {
+      "phase_tolerance_fraction": [
+        0.04,
+        0.06,
+        0.08,
+        0.1
+      ],
+      "min_acf_peak": [
+        0.1,
+        0.15,
+        0.2,
+        0.25
+      ],
+      "fundamental_fraction": [
+        0.7,
+        0.8,
+        0.9
+      ]
+    },
+    "cells": [
+      {
+        "parameter": "phase_tolerance_fraction",
+        "value": 0.04,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6124260355029586,
+        "lap_sequence_monotonicity": 0.6666666666666666,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 207,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 3,
+        "H": 0.21195756216456552,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "phase_tolerance_fraction",
+        "value": 0.06,
+        "is_frozen_value": true,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "phase_tolerance_fraction",
+        "value": 0.08,
+        "is_frozen_value": false,
+        "recovery_rate": 0.636094674556213,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 215,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.6845394271694643,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "phase_tolerance_fraction",
+        "value": 0.1,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6420118343195266,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 217,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.0490905060880893,
+        "top2_corners": [
+          9,
+          6
+        ]
+      },
+      {
+        "parameter": "min_acf_peak",
+        "value": 0.1,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "min_acf_peak",
+        "value": 0.15,
+        "is_frozen_value": true,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "min_acf_peak",
+        "value": 0.2,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "min_acf_peak",
+        "value": 0.25,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "fundamental_fraction",
+        "value": 0.7,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "fundamental_fraction",
+        "value": 0.8,
+        "is_frozen_value": true,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "parameter": "fundamental_fraction",
+        "value": 0.9,
+        "is_frozen_value": false,
+        "recovery_rate": 0.6331360946745562,
+        "lap_sequence_monotonicity": 0.6875,
+        "gate_passed": false,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "top2_corners": [
+          6,
+          9
+        ]
+      }
+    ],
+    "n_cells": 11,
+    "n_cells_passing_c1": 0,
+    "recovery_rate_range": [
+      0.6124260355029586,
+      0.6420118343195266
+    ],
+    "released_pair_counts": {
+      "6|9": 10,
+      "9|6": 1
+    },
+    "replicate_reduction": {
+      "permutation_replicates": 2000,
+      "bootstrap_replicates": 0,
+      "why": "secondary sweep; no interval and no reference exceedance fraction from this sweep is reported as a headline quantity"
+    },
+    "reading": "One-at-a-time variation around the frozen conventions of the corner-indexing stage. The C1 gate outcome, not the contrast, is the quantity of interest: if no setting in a reasonable neighbourhood recovers corner identity, the failure is a property of the corpus rather than of the thresholds that were chosen."
+  }
+}

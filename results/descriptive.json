@@ -1,0 +1,2566 @@
+{
+  "_schema": 7,
+  "corpus": {
+    "navarra_a": {
+      "session": "navarra_telemetry",
+      "circuit": "navarra",
+      "day": "a",
+      "n_segments": 12,
+      "n_segments_analysed": 8,
+      "seconds": 13704.629,
+      "seconds_sum_of_segment_spans": 13704.629,
+      "seconds_union_ignoring_file_boundaries": 6575.371999999999,
+      "n_src_files": 12,
+      "max_segments_per_src_file": 1,
+      "seconds_analysed": 13615.3984375,
+      "n_log_rows": 134984,
+      "surface_label": "damp in two corners, racing line dry, ~26 C",
+      "surface_is_assumption": false,
+      "segmentation_provenance": {
+        "boot_banners_in_raw": null,
+        "continuity_segments_in_updates": null,
+        "nul_line_fraction": null,
+        "source": "deposited metadata.json of this session",
+        "rule": null
+      }
+    },
+    "navarra_b1": {
+      "session": "navarra-050926-tanda1",
+      "circuit": "navarra",
+      "day": "b",
+      "n_segments": 5,
+      "n_segments_analysed": 4,
+      "seconds": 1908.137,
+      "seconds_sum_of_segment_spans": 1957.0359999999998,
+      "seconds_union_ignoring_file_boundaries": 1615.2,
+      "n_src_files": 4,
+      "max_segments_per_src_file": 2,
+      "seconds_analysed": 1905.0,
+      "n_log_rows": 19565,
+      "surface_label": "dry",
+      "surface_is_assumption": true,
+      "segmentation_provenance": {
+        "boot_banners_in_raw": null,
+        "continuity_segments_in_updates": null,
+        "nul_line_fraction": null,
+        "source": "deposited metadata.json of this session",
+        "rule": null
+      }
+    },
+    "navarra_b2": {
+      "session": "navarra-050926-tandas2-4",
+      "circuit": "navarra",
+      "day": "b",
+      "n_segments": 6,
+      "n_segments_analysed": 5,
+      "seconds": 3170.6,
+      "seconds_sum_of_segment_spans": 3170.6,
+      "seconds_union_ignoring_file_boundaries": 1305.4000000000003,
+      "n_src_files": 6,
+      "max_segments_per_src_file": 1,
+      "seconds_analysed": 3143.10009765625,
+      "n_log_rows": 31709,
+      "surface_label": "dry",
+      "surface_is_assumption": true,
+      "segmentation_provenance": {
+        "boot_banners_in_raw": null,
+        "continuity_segments_in_updates": null,
+        "nul_line_fraction": null,
+        "source": "deposited metadata.json of this session",
+        "rule": null
+      }
+    },
+    "circuitB_1": {
+      "session": "tanda3-090826",
+      "circuit": "talavera",
+      "day": "t3",
+      "n_segments": 551,
+      "n_segments_analysed": 412,
+      "seconds": 124927.698,
+      "seconds_sum_of_segment_spans": 377929.915,
+      "seconds_union_ignoring_file_boundaries": 8469.557999999999,
+      "n_src_files": 96,
+      "max_segments_per_src_file": 88,
+      "seconds_analysed": 373809.875,
+      "n_log_rows": 919331,
+      "surface_label": "dry",
+      "surface_is_assumption": true,
+      "segmentation_provenance": {
+        "boot_banners_in_raw": 98,
+        "continuity_segments_in_updates": 553,
+        "nul_line_fraction": 0.023768,
+        "source": "deposited metadata.json of this session",
+        "rule": "The boot_id column in samples.csv.gz and updates.csv.gz identifies CONTINUITY SEGMENTS, not physical reboots. It increments at each firmware boot banner (one per raw file: 98 here) AND at any backwards timestamp jump larger than 1 s. The audited timestamp regressions never return the counter to near zero, so they are timestamp corruption rather than reboots; splitting there is conservative (segments are never wrongly joined, only shortened). Analyses requiring continuity must group by boot_id; analyses counting REBOOTS must count boot banners in the raw files instead."
+      }
+    },
+    "circuitB_2": {
+      "session": "tanda4-090826",
+      "circuit": "talavera",
+      "day": "t4",
+      "n_segments": 448,
+      "n_segments_analysed": 320,
+      "seconds": 23805.875,
+      "seconds_sum_of_segment_spans": 637888.572,
+      "seconds_union_ignoring_file_boundaries": 7593.567,
+      "n_src_files": 21,
+      "max_segments_per_src_file": 248,
+      "seconds_analysed": 634857.3125,
+      "n_log_rows": 175883,
+      "surface_label": "dry",
+      "surface_is_assumption": true,
+      "segmentation_provenance": {
+        "boot_banners_in_raw": 22,
+        "continuity_segments_in_updates": 449,
+        "nul_line_fraction": 0.019086,
+        "source": "deposited metadata.json of this session",
+        "rule": "The boot_id column in samples.csv.gz and updates.csv.gz identifies CONTINUITY SEGMENTS, not physical reboots. It increments at each firmware boot banner (one per raw file: 22 here) AND at any backwards timestamp jump larger than 1 s. The audited timestamp regressions never return the counter to near zero, so they are timestamp corruption rather than reboots; splitting there is conservative (segments are never wrongly joined, only shortened). Analyses requiring continuity must group by boot_id; analyses counting REBOOTS must count boot banners in the raw files instead."
+      }
+    },
+    "_note": "n_segments counts every acquisition segment in the deposited samples file; n_segments_analysed counts those that survive the 60-second minimum and become resampling clusters and evaluation folds. `seconds` is wall-clock coverage of the records, stationary intervals included, computed as the sum over source log files of the union of that file's segment intervals, because ts restarts with each log and no common clock exists (utc_unix is zero in every file). The two alternative conventions are kept alongside it: they agree to within a few per cent on the Navarra sessions, where one log file holds one segment, and disagree by two orders of magnitude on the second-circuit sessions, where one log file is fragmented into up to 248 segments sharing a single clock."
+  },
+  "channels": {
+    "lean": {
+      "raw_channels": [
+        "bike_lean_angle"
+      ],
+      "period_s": {
+        "day_a": 0.9000000000005457,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.9000000000000057
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "bike_lean_angle": {
+            "delta_origin": {
+              "n_updates": 5313,
+              "median_period_s": 0.9000000000005457,
+              "p10_period_s": 0.8000000000000114,
+              "p90_period_s": 5.2000000000000455,
+              "value_min": -45.400002,
+              "value_max": 52.600002
+            },
+            "all_origins": {
+              "n_updates": 5613,
+              "median_period_s": 1.1999999999999318,
+              "p10_period_s": 0.8000000000000114,
+              "p90_period_s": 5.199999999999818,
+              "value_min": -45.400002,
+              "value_max": 52.600002
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "bike_lean_angle": {
+            "delta_origin": {
+              "n_updates": 8329,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.40000000000009095,
+              "value_min": -64.5,
+              "value_max": 49.900002
+            },
+            "all_origins": {
+              "n_updates": 8392,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.40000000000009095,
+              "value_min": -64.5,
+              "value_max": 49.900002
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "bike_lean_angle": {
+            "delta_origin": {
+              "n_updates": 15559,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.39999999999997726,
+              "value_min": -64.900002,
+              "value_max": 56.5
+            },
+            "all_origins": {
+              "n_updates": 15663,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.39999999999997726,
+              "value_min": -64.900002,
+              "value_max": 56.5
+            }
+          }
+        },
+        "tanda3-090826": {
+          "bike_lean_angle": {
+            "delta_origin": {
+              "n_updates": 12548,
+              "median_period_s": 0.9000000000000057,
+              "p10_period_s": 0.7999999999999972,
+              "p90_period_s": 9.499999999999986,
+              "value_min": -70.7,
+              "value_max": 74.9
+            },
+            "all_origins": {
+              "n_updates": 12548,
+              "median_period_s": 0.9000000000000057,
+              "p10_period_s": 0.7999999999999972,
+              "p90_period_s": 9.499999999999986,
+              "value_min": -70.7,
+              "value_max": 74.9
+            }
+          }
+        },
+        "tanda4-090826": {
+          "bike_lean_angle": {
+            "delta_origin": {
+              "n_updates": 3297,
+              "median_period_s": 0.8999999999999995,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 3.400000000000034,
+              "value_min": -60.0,
+              "value_max": 65.4
+            },
+            "all_origins": {
+              "n_updates": 3297,
+              "median_period_s": 0.8999999999999995,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 3.400000000000034,
+              "value_min": -60.0,
+              "value_max": 65.4
+            }
+          }
+        }
+      },
+      "cadence_ratio_day_a_over_day_b": 9.00000000000341
+    },
+    "speed_rear": {
+      "raw_channels": [
+        "speed_rear_raw_kmh"
+      ],
+      "period_s": {
+        "day_a": 0.10000000000002274,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.10000000000000142
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "speed_rear_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 51458,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999994543,
+              "p90_period_s": 0.1999999999999318,
+              "value_min": 0.0,
+              "value_max": 165.347992
+            },
+            "all_origins": {
+              "n_updates": 51681,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999994543,
+              "p90_period_s": 0.1999999999999318,
+              "value_min": 0.0,
+              "value_max": 165.347992
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "speed_rear_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 10866,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 182.483994
+            },
+            "all_origins": {
+              "n_updates": 10910,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 182.483994
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "speed_rear_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 23238,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 180.827988
+            },
+            "all_origins": {
+              "n_updates": 23325,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 180.827988
+            }
+          }
+        },
+        "tanda3-090826": {
+          "speed_rear_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 96744,
+              "median_period_s": 0.10000000000000142,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000000284,
+              "value_min": 0.0,
+              "value_max": 112.5
+            },
+            "all_origins": {
+              "n_updates": 96744,
+              "median_period_s": 0.10000000000000142,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000000284,
+              "value_min": 0.0,
+              "value_max": 112.5
+            }
+          }
+        },
+        "tanda4-090826": {
+          "speed_rear_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 29924,
+              "median_period_s": 0.10000000000000853,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000000018,
+              "value_min": 0.0,
+              "value_max": 112.1
+            },
+            "all_origins": {
+              "n_updates": 29924,
+              "median_period_s": 0.10000000000000853,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000000018,
+              "value_min": 0.0,
+              "value_max": 112.1
+            }
+          }
+        }
+      }
+    },
+    "speed_front": {
+      "raw_channels": [
+        "speed_front_raw_kmh"
+      ],
+      "period_s": {
+        "day_a": 0.1000000000003638,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.10000000000002274
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "speed_front_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 36923,
+              "median_period_s": 0.1000000000003638,
+              "p10_period_s": 0.0999999999994543,
+              "p90_period_s": 0.3000000000001819,
+              "value_min": 0.0,
+              "value_max": 162.68399
+            },
+            "all_origins": {
+              "n_updates": 37134,
+              "median_period_s": 0.1000000000003638,
+              "p10_period_s": 0.0999999999994543,
+              "p90_period_s": 0.3000000000001819,
+              "value_min": 0.0,
+              "value_max": 162.68399
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "speed_front_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 10844,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 179.315994
+            },
+            "all_origins": {
+              "n_updates": 10885,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 179.315994
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "speed_front_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 22911,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 177.731995
+            },
+            "all_origins": {
+              "n_updates": 22998,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 177.731995
+            }
+          }
+        },
+        "tanda3-090826": {
+          "speed_front_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 73543,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 110.4
+            },
+            "all_origins": {
+              "n_updates": 73543,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 110.4
+            }
+          }
+        },
+        "tanda4-090826": {
+          "speed_front_raw_kmh": {
+            "delta_origin": {
+              "n_updates": 22295,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 110.2
+            },
+            "all_origins": {
+              "n_updates": 22295,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 110.2
+            }
+          }
+        }
+      }
+    },
+    "tps": {
+      "raw_channels": [
+        "tps"
+      ],
+      "period_s": {
+        "day_a": 0.1999999999998181,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.1999999999999318
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "tps": {
+            "delta_origin": {
+              "n_updates": 7748,
+              "median_period_s": 0.1999999999998181,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 1.1999999999998407,
+              "value_min": -0.6,
+              "value_max": 103.700005
+            },
+            "all_origins": {
+              "n_updates": 7992,
+              "median_period_s": 0.1999999999998181,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 1.400000000000091,
+              "value_min": -0.6,
+              "value_max": 103.700005
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "tps": {
+            "delta_origin": {
+              "n_updates": 3724,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3000000000001819,
+              "value_min": -0.1,
+              "value_max": 103.700005
+            },
+            "all_origins": {
+              "n_updates": 3763,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3999999999998636,
+              "value_min": -0.1,
+              "value_max": 103.700005
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "tps": {
+            "delta_origin": {
+              "n_updates": 8084,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.39999999999997726,
+              "value_min": -0.1,
+              "value_max": 103.800003
+            },
+            "all_origins": {
+              "n_updates": 8139,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.39999999999997726,
+              "value_min": -0.1,
+              "value_max": 103.800003
+            }
+          }
+        },
+        "tanda3-090826": {
+          "tps": {
+            "delta_origin": {
+              "n_updates": 21024,
+              "median_period_s": 0.1999999999999318,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 2.5,
+              "value_min": -0.3,
+              "value_max": 103.8
+            },
+            "all_origins": {
+              "n_updates": 21024,
+              "median_period_s": 0.1999999999999318,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 2.5,
+              "value_min": -0.3,
+              "value_max": 103.8
+            }
+          }
+        },
+        "tanda4-090826": {
+          "tps": {
+            "delta_origin": {
+              "n_updates": 5260,
+              "median_period_s": 0.19999999999998863,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.5,
+              "value_min": -0.1,
+              "value_max": 103.6
+            },
+            "all_origins": {
+              "n_updates": 5260,
+              "median_period_s": 0.19999999999998863,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.5,
+              "value_min": -0.1,
+              "value_max": 103.6
+            }
+          }
+        }
+      }
+    },
+    "brake_front": {
+      "raw_channels": [
+        "brake_front"
+      ],
+      "period_s": {
+        "day_a": 0.19749999999993406,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.1999999999999318
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "brake_front": {
+            "delta_origin": {
+              "n_updates": 13411,
+              "median_period_s": 0.19749999999993406,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.8000000000001819,
+              "value_min": -0.5,
+              "value_max": 55.759998
+            },
+            "all_origins": {
+              "n_updates": 13762,
+              "median_period_s": 0.1999999999998181,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.9000000000000398,
+              "value_min": -0.5,
+              "value_max": 55.759998
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "brake_front": {
+            "delta_origin": {
+              "n_updates": 3954,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.5,
+              "value_min": -12.5,
+              "value_max": 106.269997
+            },
+            "all_origins": {
+              "n_updates": 4003,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.599999999999909,
+              "value_min": -12.5,
+              "value_max": 106.269997
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "brake_front": {
+            "delta_origin": {
+              "n_updates": 7582,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.6000000000000227,
+              "value_min": -12.5,
+              "value_max": 106.269997
+            },
+            "all_origins": {
+              "n_updates": 7676,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.6000000000000227,
+              "value_min": -12.5,
+              "value_max": 106.269997
+            }
+          }
+        },
+        "tanda3-090826": {
+          "brake_front": {
+            "delta_origin": {
+              "n_updates": 29806,
+              "median_period_s": 0.1999999999999318,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.0999999999999943,
+              "value_min": -0.6,
+              "value_max": 75.0
+            },
+            "all_origins": {
+              "n_updates": 29806,
+              "median_period_s": 0.1999999999999318,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.0999999999999943,
+              "value_min": -0.6,
+              "value_max": 75.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "brake_front": {
+            "delta_origin": {
+              "n_updates": 7940,
+              "median_period_s": 0.10000000000013642,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.0,
+              "value_min": -0.5,
+              "value_max": 64.1
+            },
+            "all_origins": {
+              "n_updates": 7940,
+              "median_period_s": 0.10000000000013642,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.0,
+              "value_min": -0.5,
+              "value_max": 64.1
+            }
+          }
+        }
+      }
+    },
+    "vert_acc": {
+      "raw_channels": [
+        "bike_vert_acc"
+      ],
+      "period_s": {
+        "day_a": 0.900000000000091,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.9000000000000004
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "bike_vert_acc": {
+            "delta_origin": {
+              "n_updates": 8306,
+              "median_period_s": 0.900000000000091,
+              "p10_period_s": 0.7999999999999998,
+              "p90_period_s": 3.3999999999999773,
+              "value_min": 5.26,
+              "value_max": 14.799999
+            },
+            "all_origins": {
+              "n_updates": 8553,
+              "median_period_s": 0.900000000000091,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 3.399999999999636,
+              "value_min": 5.26,
+              "value_max": 14.799999
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "bike_vert_acc": {
+            "delta_origin": {
+              "n_updates": 11491,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.29999999999998295,
+              "value_min": 5.3,
+              "value_max": 18.449999
+            },
+            "all_origins": {
+              "n_updates": 11557,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.29999999999998295,
+              "value_min": 5.3,
+              "value_max": 18.449999
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "bike_vert_acc": {
+            "delta_origin": {
+              "n_updates": 21321,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": 4.42,
+              "value_max": 17.09
+            },
+            "all_origins": {
+              "n_updates": 21428,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": 4.42,
+              "value_max": 17.09
+            }
+          }
+        },
+        "tanda3-090826": {
+          "bike_vert_acc": {
+            "delta_origin": {
+              "n_updates": 15369,
+              "median_period_s": 0.9000000000000004,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 4.160000000000038,
+              "value_min": 0.0,
+              "value_max": 84.1
+            },
+            "all_origins": {
+              "n_updates": 15369,
+              "median_period_s": 0.9000000000000004,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 4.160000000000038,
+              "value_min": 0.0,
+              "value_max": 84.1
+            }
+          }
+        },
+        "tanda4-090826": {
+          "bike_vert_acc": {
+            "delta_origin": {
+              "n_updates": 4094,
+              "median_period_s": 0.8999999999999915,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 2.599999999999909,
+              "value_min": 0.0,
+              "value_max": 63.5
+            },
+            "all_origins": {
+              "n_updates": 4094,
+              "median_period_s": 0.8999999999999915,
+              "p10_period_s": 0.799999999999983,
+              "p90_period_s": 2.599999999999909,
+              "value_min": 0.0,
+              "value_max": 63.5
+            }
+          }
+        }
+      }
+    },
+    "engine": {
+      "raw_channels": [
+        "rpm",
+        "gear"
+      ],
+      "period_s": {
+        "rpm": {
+          "day_a": 0.1000000000003638,
+          "day_b": 0.10000000000002274,
+          "circuit_b": 0.10000000000002274
+        },
+        "gear": {
+          "day_a": 42.700000000000045,
+          "day_b": 4.199999999999932,
+          "circuit_b": 30.0
+        }
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "rpm": {
+            "delta_origin": {
+              "n_updates": 79728,
+              "median_period_s": 0.1000000000003638,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 10407.0
+            },
+            "all_origins": {
+              "n_updates": 79997,
+              "median_period_s": 0.1000000000003638,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.30000000000001137,
+              "value_min": 0.0,
+              "value_max": 10407.0
+            }
+          },
+          "gear": {
+            "delta_origin": {
+              "n_updates": 43,
+              "median_period_s": 42.700000000000045,
+              "p10_period_s": 6.920000000000016,
+              "p90_period_s": 308.47999999999996,
+              "value_min": 1.0,
+              "value_max": 6.0
+            },
+            "all_origins": {
+              "n_updates": 56,
+              "median_period_s": 54.0,
+              "p10_period_s": 7.100000000000125,
+              "p90_period_s": 421.2755000000003,
+              "value_min": 0.0,
+              "value_max": 6.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "rpm": {
+            "delta_origin": {
+              "n_updates": 18952,
+              "median_period_s": 0.10000000000000853,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 11243.0
+            },
+            "all_origins": {
+              "n_updates": 19016,
+              "median_period_s": 0.10000000000000853,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 11243.0
+            }
+          },
+          "gear": {
+            "delta_origin": {
+              "n_updates": 190,
+              "median_period_s": 3.599999999999966,
+              "p10_period_s": 0.669999999999959,
+              "p90_period_s": 11.200000000000045,
+              "value_min": 1.0,
+              "value_max": 6.0
+            },
+            "all_origins": {
+              "n_updates": 196,
+              "median_period_s": 3.599999999999909,
+              "p10_period_s": 0.6000000000001364,
+              "p90_period_s": 11.200000000000045,
+              "value_min": 0.0,
+              "value_max": 6.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "rpm": {
+            "delta_origin": {
+              "n_updates": 31385,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": 782.0,
+              "value_max": 10738.0
+            },
+            "all_origins": {
+              "n_updates": 31493,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": 782.0,
+              "value_max": 10738.0
+            }
+          },
+          "gear": {
+            "delta_origin": {
+              "n_updates": 358,
+              "median_period_s": 4.199999999999932,
+              "p10_period_s": 0.7000000000000455,
+              "p90_period_s": 13.779999999999962,
+              "value_min": 0.0,
+              "value_max": 6.0
+            },
+            "all_origins": {
+              "n_updates": 364,
+              "median_period_s": 4.200000000000017,
+              "p10_period_s": 0.7000000000000455,
+              "p90_period_s": 14.490000000000004,
+              "value_min": 0.0,
+              "value_max": 6.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "rpm": {
+            "delta_origin": {
+              "n_updates": 124382,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.2999999999999545,
+              "value_min": 0.0,
+              "value_max": 32767.0
+            },
+            "all_origins": {
+              "n_updates": 124382,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.2999999999999545,
+              "value_min": 0.0,
+              "value_max": 32767.0
+            }
+          },
+          "gear": {
+            "delta_origin": {
+              "n_updates": 1989,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 4.0
+            },
+            "all_origins": {
+              "n_updates": 1989,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 4.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "rpm": {
+            "delta_origin": {
+              "n_updates": 35239,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": 0.0,
+              "value_max": 10355.0
+            },
+            "all_origins": {
+              "n_updates": 35239,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.0999999999999659,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": 0.0,
+              "value_max": 10355.0
+            }
+          },
+          "gear": {
+            "delta_origin": {
+              "n_updates": 371,
+              "median_period_s": 30.0,
+              "p10_period_s": 29.43999999999999,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 3.0
+            },
+            "all_origins": {
+              "n_updates": 371,
+              "median_period_s": 30.0,
+              "p10_period_s": 29.43999999999999,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 3.0
+            }
+          }
+        }
+      }
+    },
+    "gps_lat": {
+      "raw_channels": [
+        "adu_gps_lat_2d"
+      ],
+      "period_s": {
+        "day_a": 0.8999999999996362,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.8999999999999773
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "adu_gps_lat_2d": {
+            "delta_origin": {
+              "n_updates": 6481,
+              "median_period_s": 0.8999999999996362,
+              "p10_period_s": 0.7999999999992724,
+              "p90_period_s": 0.9009999999998399,
+              "value_min": 268427816.0,
+              "value_max": 425645750.0
+            },
+            "all_origins": {
+              "n_updates": 6511,
+              "median_period_s": 0.8999999999996362,
+              "p10_period_s": 0.7999999999992724,
+              "p90_period_s": 0.9000000000005457,
+              "value_min": 0.0,
+              "value_max": 425645750.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "adu_gps_lat_2d": {
+            "delta_origin": {
+              "n_updates": 10438,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 268427816.0,
+              "value_max": 425646000.0
+            },
+            "all_origins": {
+              "n_updates": 10479,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": 0.0,
+              "value_max": 425646000.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "adu_gps_lat_2d": {
+            "delta_origin": {
+              "n_updates": 23341,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": 268427816.0,
+              "value_max": 425645916.0
+            },
+            "all_origins": {
+              "n_updates": 23425,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": 0.0,
+              "value_max": 425645916.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "adu_gps_lat_2d": {
+            "delta_origin": {
+              "n_updates": 14375,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7999999999999545,
+              "p90_period_s": 29.99999999999997,
+              "value_min": 0.0,
+              "value_max": 404106866.0
+            },
+            "all_origins": {
+              "n_updates": 14375,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7999999999999545,
+              "p90_period_s": 29.99999999999997,
+              "value_min": 0.0,
+              "value_max": 404106866.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "adu_gps_lat_2d": {
+            "delta_origin": {
+              "n_updates": 4459,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.6999999999999993,
+              "p90_period_s": 1.3000000000000043,
+              "value_min": 0.0,
+              "value_max": 388547883.0
+            },
+            "all_origins": {
+              "n_updates": 4459,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.6999999999999993,
+              "p90_period_s": 1.3000000000000043,
+              "value_min": 0.0,
+              "value_max": 388547883.0
+            }
+          }
+        }
+      }
+    },
+    "imu": {
+      "raw_channels": [
+        "ax",
+        "ay",
+        "az"
+      ],
+      "period_s": {
+        "ax": {
+          "day_a": 1.0,
+          "day_b": 1.0,
+          "circuit_b": null
+        },
+        "ay": {
+          "day_a": 1.0,
+          "day_b": 1.0,
+          "circuit_b": null
+        },
+        "az": {
+          "day_a": 1.0,
+          "day_b": 1.0,
+          "circuit_b": null
+        }
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "ax": {
+            "delta_origin": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -22682.0,
+              "value_max": 32300.0
+            },
+            "all_origins": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -22682.0,
+              "value_max": 32300.0
+            }
+          },
+          "ay": {
+            "delta_origin": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -7642.0,
+              "value_max": 31569.0
+            },
+            "all_origins": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -7642.0,
+              "value_max": 31569.0
+            }
+          },
+          "az": {
+            "delta_origin": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 13715,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "ax": {
+            "delta_origin": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -17909.0,
+              "value_max": 30246.0
+            },
+            "all_origins": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -17909.0,
+              "value_max": 30246.0
+            }
+          },
+          "ay": {
+            "delta_origin": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -13301.0,
+              "value_max": 31117.0
+            },
+            "all_origins": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -13301.0,
+              "value_max": 31117.0
+            }
+          },
+          "az": {
+            "delta_origin": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -20745.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 1958,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -20745.0,
+              "value_max": 32764.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "ax": {
+            "delta_origin": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            }
+          },
+          "ay": {
+            "delta_origin": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -28286.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -28286.0,
+              "value_max": 32764.0
+            }
+          },
+          "az": {
+            "delta_origin": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 3173,
+              "median_period_s": 1.0,
+              "p10_period_s": 1.0,
+              "p90_period_s": 1.0,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "ax": {
+            "delta_origin": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -30099.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -30099.0,
+              "value_max": 32764.0
+            }
+          },
+          "ay": {
+            "delta_origin": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -11941.0,
+              "value_max": 23276.0
+            },
+            "all_origins": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -11941.0,
+              "value_max": 23276.0
+            }
+          },
+          "az": {
+            "delta_origin": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 62876,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "ax": {
+            "delta_origin": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -23350.0,
+              "value_max": 17762.0
+            },
+            "all_origins": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -23350.0,
+              "value_max": 17762.0
+            }
+          },
+          "ay": {
+            "delta_origin": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -11330.0,
+              "value_max": 21931.0
+            },
+            "all_origins": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -11330.0,
+              "value_max": 21931.0
+            }
+          },
+          "az": {
+            "delta_origin": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            },
+            "all_origins": {
+              "n_updates": 14373,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": -32764.0,
+              "value_max": 32764.0
+            }
+          }
+        }
+      }
+    },
+    "suspension": {
+      "raw_channels": [
+        "susp_front",
+        "susp_rear"
+      ],
+      "period_s": {
+        "susp_front": {
+          "day_a": 0.19999999999998863,
+          "day_b": 0.10000000000002274,
+          "circuit_b": 0.10000000000002274
+        },
+        "susp_rear": {
+          "day_a": 0.3000000000001819,
+          "day_b": 0.10000000000002274,
+          "circuit_b": 0.20000000000004547
+        }
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "susp_front": {
+            "delta_origin": {
+              "n_updates": 10480,
+              "median_period_s": 0.19999999999998863,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 1.400000000000091,
+              "value_min": -97.099998,
+              "value_max": 133.699997
+            },
+            "all_origins": {
+              "n_updates": 10775,
+              "median_period_s": 0.19999999999998863,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 1.5,
+              "value_min": -97.099998,
+              "value_max": 133.699997
+            }
+          },
+          "susp_rear": {
+            "delta_origin": {
+              "n_updates": 10574,
+              "median_period_s": 0.3000000000001819,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 1.400000000000091,
+              "value_min": -32.5,
+              "value_max": 68.900002
+            },
+            "all_origins": {
+              "n_updates": 10840,
+              "median_period_s": 0.3000000000001819,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 1.4000000000005457,
+              "value_min": -32.5,
+              "value_max": 68.900002
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "susp_front": {
+            "delta_origin": {
+              "n_updates": 6723,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3000000000000682,
+              "value_min": -141.300003,
+              "value_max": -2.7
+            },
+            "all_origins": {
+              "n_updates": 6776,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3000000000000682,
+              "value_min": -141.300003,
+              "value_max": -0.1
+            }
+          },
+          "susp_rear": {
+            "delta_origin": {
+              "n_updates": 8913,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": -71.700005,
+              "value_max": 0.2
+            },
+            "all_origins": {
+              "n_updates": 8967,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": -71.700005,
+              "value_max": 0.2
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "susp_front": {
+            "delta_origin": {
+              "n_updates": 13930,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3000000000000682,
+              "value_min": -141.400009,
+              "value_max": -4.0
+            },
+            "all_origins": {
+              "n_updates": 14024,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.3000000000000682,
+              "value_min": -141.400009,
+              "value_max": -4.0
+            }
+          },
+          "susp_rear": {
+            "delta_origin": {
+              "n_updates": 18535,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": -71.700005,
+              "value_max": 0.0
+            },
+            "all_origins": {
+              "n_updates": 18636,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.20000000000004547,
+              "value_min": -71.700005,
+              "value_max": 0.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "susp_front": {
+            "delta_origin": {
+              "n_updates": 29063,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.5,
+              "value_min": -96.8,
+              "value_max": 120.4
+            },
+            "all_origins": {
+              "n_updates": 29063,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.5,
+              "value_min": -96.8,
+              "value_max": 120.4
+            }
+          },
+          "susp_rear": {
+            "delta_origin": {
+              "n_updates": 31387,
+              "median_period_s": 0.20000000000004547,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.2999999999999972,
+              "value_min": -85.1,
+              "value_max": 68.9
+            },
+            "all_origins": {
+              "n_updates": 31387,
+              "median_period_s": 0.20000000000004547,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 1.2999999999999972,
+              "value_min": -85.1,
+              "value_max": 68.9
+            }
+          }
+        },
+        "tanda4-090826": {
+          "susp_front": {
+            "delta_origin": {
+              "n_updates": 9925,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.9000000000000341,
+              "value_min": -94.8,
+              "value_max": 118.3
+            },
+            "all_origins": {
+              "n_updates": 9925,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999999432,
+              "p90_period_s": 0.9000000000000341,
+              "value_min": -94.8,
+              "value_max": 118.3
+            }
+          },
+          "susp_rear": {
+            "delta_origin": {
+              "n_updates": 8602,
+              "median_period_s": 0.20000000000004547,
+              "p10_period_s": 0.09999999999999787,
+              "p90_period_s": 1.2000000000000028,
+              "value_min": -69.6,
+              "value_max": 69.1
+            },
+            "all_origins": {
+              "n_updates": 8602,
+              "median_period_s": 0.20000000000004547,
+              "p10_period_s": 0.09999999999999787,
+              "p90_period_s": 1.2000000000000028,
+              "value_min": -69.6,
+              "value_max": 69.1
+            }
+          }
+        }
+      }
+    },
+    "ats": {
+      "raw_channels": [
+        "ats"
+      ],
+      "period_s": {
+        "day_a": null,
+        "day_b": 21.350000000000044,
+        "circuit_b": 30.0
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "ats": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 248,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 90.00899999999999,
+              "value_min": 27.6,
+              "value_max": 36.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "ats": {
+            "delta_origin": {
+              "n_updates": 12,
+              "median_period_s": 21.350000000000044,
+              "p10_period_s": 13.629999999999951,
+              "p90_period_s": 33.84000000000003,
+              "value_min": 27.6,
+              "value_max": 31.200001
+            },
+            "all_origins": {
+              "n_updates": 71,
+              "median_period_s": 30.0,
+              "p10_period_s": 10.150000000000091,
+              "p90_period_s": 30.018000000000058,
+              "value_min": 27.4,
+              "value_max": 34.400002
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "ats": {
+            "delta_origin": {
+              "n_updates": 6,
+              "median_period_s": 25.80000000000001,
+              "p10_period_s": 16.599999999999966,
+              "p90_period_s": 107.88000000000008,
+              "value_min": 36.5,
+              "value_max": 40.700001
+            },
+            "all_origins": {
+              "n_updates": 101,
+              "median_period_s": 30.0,
+              "p10_period_s": 29.999999999999943,
+              "p90_period_s": 59.999999999999986,
+              "value_min": 35.900002,
+              "value_max": 41.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "ats": {
+            "delta_origin": {
+              "n_updates": 1954,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 37.8
+            },
+            "all_origins": {
+              "n_updates": 1954,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 37.8
+            }
+          }
+        },
+        "tanda4-090826": {
+          "ats": {
+            "delta_origin": {
+              "n_updates": 363,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 33.7
+            },
+            "all_origins": {
+              "n_updates": 363,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 33.7
+            }
+          }
+        }
+      }
+    },
+    "gps_lon": {
+      "raw_channels": [
+        "adu_gps_lon_2d"
+      ],
+      "period_s": {
+        "day_a": 0.8999999999996362,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.8999999999999773
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "adu_gps_lon_2d": {
+            "delta_origin": {
+              "n_updates": 6523,
+              "median_period_s": 0.8999999999996362,
+              "p10_period_s": 0.7999999999992724,
+              "p90_period_s": 0.90300000000002,
+              "value_min": -44920033.0,
+              "value_max": 315309532.0
+            },
+            "all_origins": {
+              "n_updates": 6553,
+              "median_period_s": 0.8999999999996362,
+              "p10_period_s": 0.7999999999992724,
+              "p90_period_s": 0.9020000000000437,
+              "value_min": -44920033.0,
+              "value_max": 315309532.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "adu_gps_lon_2d": {
+            "delta_origin": {
+              "n_updates": 10406,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": -44922216.0,
+              "value_max": 315309532.0
+            },
+            "all_origins": {
+              "n_updates": 10447,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": -44922216.0,
+              "value_max": 315309532.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "adu_gps_lon_2d": {
+            "delta_origin": {
+              "n_updates": 23383,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": -21698466.0,
+              "value_max": 315309532.0
+            },
+            "all_origins": {
+              "n_updates": 23467,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": -21698466.0,
+              "value_max": 315309532.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "adu_gps_lon_2d": {
+            "delta_origin": {
+              "n_updates": 14119,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7999999999999545,
+              "p90_period_s": 29.999999999999996,
+              "value_min": -393985734.0,
+              "value_max": 315309532.0
+            },
+            "all_origins": {
+              "n_updates": 14119,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7999999999999545,
+              "p90_period_s": 29.999999999999996,
+              "value_min": -393985734.0,
+              "value_max": 315309532.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "adu_gps_lon_2d": {
+            "delta_origin": {
+              "n_updates": 4316,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7000000000000455,
+              "p90_period_s": 1.3225000000000477,
+              "value_min": -387351234.0,
+              "value_max": 315309532.0
+            },
+            "all_origins": {
+              "n_updates": 4316,
+              "median_period_s": 0.8999999999999773,
+              "p10_period_s": 0.7000000000000455,
+              "p90_period_s": 1.3225000000000477,
+              "value_min": -387351234.0,
+              "value_max": 315309532.0
+            }
+          }
+        }
+      }
+    },
+    "gps_speed": {
+      "raw_channels": [
+        "adu_gps_speed"
+      ],
+      "period_s": {
+        "day_a": 0.8000000000001819,
+        "day_b": 0.10000000000002274,
+        "circuit_b": 0.8000000000000114
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "adu_gps_speed": {
+            "delta_origin": {
+              "n_updates": 8410,
+              "median_period_s": 0.8000000000001819,
+              "p10_period_s": 0.1000000000003638,
+              "p90_period_s": 0.900000000000091,
+              "value_min": -3276.5,
+              "value_max": 3275.199951
+            },
+            "all_origins": {
+              "n_updates": 8449,
+              "median_period_s": 0.8000000000001819,
+              "p10_period_s": 0.1000000000003638,
+              "p90_period_s": 0.900000000000091,
+              "value_min": -3276.5,
+              "value_max": 3275.199951
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "adu_gps_speed": {
+            "delta_origin": {
+              "n_updates": 10528,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": -3276.400146,
+              "value_max": 3275.800049
+            },
+            "all_origins": {
+              "n_updates": 10565,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000013642,
+              "value_min": -3276.400146,
+              "value_max": 3275.800049
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "adu_gps_speed": {
+            "delta_origin": {
+              "n_updates": 23820,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": -3276.699951,
+              "value_max": 3276.5
+            },
+            "all_origins": {
+              "n_updates": 23904,
+              "median_period_s": 0.10000000000002274,
+              "p10_period_s": 0.09999999999990905,
+              "p90_period_s": 0.10000000000002274,
+              "value_min": -3276.699951,
+              "value_max": 3276.5
+            }
+          }
+        },
+        "tanda3-090826": {
+          "adu_gps_speed": {
+            "delta_origin": {
+              "n_updates": 17970,
+              "median_period_s": 0.8000000000000114,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 1.2999999999999972,
+              "value_min": -3276.7,
+              "value_max": 3275.4
+            },
+            "all_origins": {
+              "n_updates": 17970,
+              "median_period_s": 0.8000000000000114,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 1.2999999999999972,
+              "value_min": -3276.7,
+              "value_max": 3275.4
+            }
+          }
+        },
+        "tanda4-090826": {
+          "adu_gps_speed": {
+            "delta_origin": {
+              "n_updates": 5641,
+              "median_period_s": 0.8000000000000043,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 0.900000000000091,
+              "value_min": -3276.2,
+              "value_max": 3276.7
+            },
+            "all_origins": {
+              "n_updates": 5641,
+              "median_period_s": 0.8000000000000043,
+              "p10_period_s": 0.10000000000002274,
+              "p90_period_s": 0.900000000000091,
+              "value_min": -3276.2,
+              "value_max": 3276.7
+            }
+          }
+        }
+      }
+    },
+    "brake_rear": {
+      "raw_channels": [
+        "brake_rear"
+      ],
+      "period_s": {
+        "day_a": null,
+        "day_b": null,
+        "circuit_b": 30.0
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "brake_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 12,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "brake_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 5,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "brake_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 6,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "brake_rear": {
+            "delta_origin": {
+              "n_updates": 1934,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 0.0
+            },
+            "all_origins": {
+              "n_updates": 1934,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "brake_rear": {
+            "delta_origin": {
+              "n_updates": 356,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.000000000000004,
+              "value_min": 0.0,
+              "value_max": 0.0
+            },
+            "all_origins": {
+              "n_updates": 356,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.000000000000004,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        }
+      }
+    },
+    "torque_rear": {
+      "raw_channels": [
+        "torque_rear"
+      ],
+      "period_s": {
+        "day_a": null,
+        "day_b": null,
+        "circuit_b": 30.0
+      },
+      "per_session": {
+        "navarra_telemetry": {
+          "torque_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 12,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "navarra-050926-tanda1": {
+          "torque_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 5,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "torque_rear": {
+            "delta_origin": {
+              "n_updates": 0,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": null,
+              "value_max": null
+            },
+            "all_origins": {
+              "n_updates": 6,
+              "median_period_s": null,
+              "p10_period_s": null,
+              "p90_period_s": null,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "tanda3-090826": {
+          "torque_rear": {
+            "delta_origin": {
+              "n_updates": 1934,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 0.0
+            },
+            "all_origins": {
+              "n_updates": 1934,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.0,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        },
+        "tanda4-090826": {
+          "torque_rear": {
+            "delta_origin": {
+              "n_updates": 356,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.000000000000004,
+              "value_min": 0.0,
+              "value_max": 0.0
+            },
+            "all_origins": {
+              "n_updates": 356,
+              "median_period_s": 30.0,
+              "p10_period_s": 30.0,
+              "p90_period_s": 30.000000000000004,
+              "value_min": 0.0,
+              "value_max": 0.0
+            }
+          }
+        }
+      }
+    },
+    "_note": "period_s is the median inter-update interval of the DELTA-origin broadcast stream, pooled within acquisition day (update-count weighted median across that day's sessions). Baseline and resync emissions are excluded because they are re-statements of a value, not reports of a change. all_origins figures are kept per session under per_session for anyone who wants the other convention."
+  },
+  "envelope": {
+    "brake": {
+      "per_session": {
+        "navarra_telemetry": {
+          "n_updates": 13762,
+          "n_braking_updates_gt_1bar": 6823,
+          "max_bar": 55.759998,
+          "p95_bar": 10.9,
+          "fraction_all_updates_at_plateau": 0.0,
+          "fraction_braking_updates_at_plateau": 0.0,
+          "fraction_braking_updates_above_censor": 0.0,
+          "fraction_braking_updates_at_plateau_strict": 0.0,
+          "plateau_band_bar": null,
+          "plateau_tolerance_bar": 1.0,
+          "plateau_tolerance_strict_bar": 0.05
+        },
+        "navarra-050926-tanda1": {
+          "n_updates": 4003,
+          "n_braking_updates_gt_1bar": 2478,
+          "max_bar": 106.269997,
+          "p95_bar": 106.149994,
+          "fraction_all_updates_at_plateau": 0.0729452910317262,
+          "fraction_braking_updates_at_plateau": 0.11783696529459241,
+          "fraction_braking_updates_above_censor": 0.15819209039548024,
+          "fraction_braking_updates_at_plateau_strict": 0.004035512510088781,
+          "plateau_band_bar": [
+            105.290001,
+            106.269997
+          ],
+          "plateau_tolerance_bar": 1.0,
+          "plateau_tolerance_strict_bar": 0.05
+        },
+        "navarra-050926-tandas2-4": {
+          "n_updates": 7676,
+          "n_braking_updates_gt_1bar": 4243,
+          "max_bar": 106.269997,
+          "p95_bar": 103.309998,
+          "fraction_all_updates_at_plateau": 0.04585721730067743,
+          "fraction_braking_updates_at_plateau": 0.08296016969125619,
+          "fraction_braking_updates_above_censor": 0.11878387933066227,
+          "fraction_braking_updates_at_plateau_strict": 0.00023568230025925054,
+          "plateau_band_bar": [
+            105.32,
+            106.269997
+          ],
+          "plateau_tolerance_bar": 1.0,
+          "plateau_tolerance_strict_bar": 0.05
+        },
+        "tanda3-090826": {
+          "n_updates": 29806,
+          "n_braking_updates_gt_1bar": 14741,
+          "max_bar": 75.0,
+          "p95_bar": 12.7,
+          "fraction_all_updates_at_plateau": 0.0,
+          "fraction_braking_updates_at_plateau": 0.0,
+          "fraction_braking_updates_above_censor": 0.003459738145309002,
+          "fraction_braking_updates_at_plateau_strict": 0.0,
+          "plateau_band_bar": null,
+          "plateau_tolerance_bar": 1.0,
+          "plateau_tolerance_strict_bar": 0.05
+        },
+        "tanda4-090826": {
+          "n_updates": 7940,
+          "n_braking_updates_gt_1bar": 4015,
+          "max_bar": 64.1,
+          "p95_bar": 10.6,
+          "fraction_all_updates_at_plateau": 0.0,
+          "fraction_braking_updates_at_plateau": 0.0,
+          "fraction_braking_updates_above_censor": 0.00099626400996264,
+          "fraction_braking_updates_at_plateau_strict": 0.0,
+          "plateau_band_bar": null,
+          "plateau_tolerance_bar": 1.0,
+          "plateau_tolerance_strict_bar": 0.05
+        }
+      },
+      "day_a_max_bar": 55.759998,
+      "day_b_max_bar": 106.269997,
+      "saturation_bar_day_b_config": 106.27,
+      "censor_bar_applied": 55.76,
+      "saturated_fraction": {
+        "navarra_telemetry": {
+          "of_braking_updates": 0.0,
+          "of_all_updates": 0.0,
+          "above_censor_level_of_braking_updates": 0.0,
+          "of_braking_updates_strict": 0.0,
+          "plateau_band_bar": null
+        },
+        "navarra-050926-tanda1": {
+          "of_braking_updates": 0.11783696529459241,
+          "of_all_updates": 0.0729452910317262,
+          "above_censor_level_of_braking_updates": 0.15819209039548024,
+          "of_braking_updates_strict": 0.004035512510088781,
+          "plateau_band_bar": [
+            105.290001,
+            106.269997
+          ]
+        },
+        "navarra-050926-tandas2-4": {
+          "of_braking_updates": 0.08296016969125619,
+          "of_all_updates": 0.04585721730067743,
+          "above_censor_level_of_braking_updates": 0.11878387933066227,
+          "of_braking_updates_strict": 0.00023568230025925054,
+          "plateau_band_bar": [
+            105.32,
+            106.269997
+          ]
+        },
+        "tanda3-090826": {
+          "of_braking_updates": 0.0,
+          "of_all_updates": 0.0,
+          "above_censor_level_of_braking_updates": 0.003459738145309002,
+          "of_braking_updates_strict": 0.0,
+          "plateau_band_bar": null
+        },
+        "tanda4-090826": {
+          "of_braking_updates": 0.0,
+          "of_all_updates": 0.0,
+          "above_censor_level_of_braking_updates": 0.00099626400996264,
+          "of_braking_updates_strict": 0.0,
+          "plateau_band_bar": null
+        }
+      },
+      "note": "A braking update is one reporting more than 1 bar. The plateau is the top-of-range band within 1 bar of the configured day-(b) saturation value, because the channel is quantised in steps of about 0.03 bar and does not pile up on a single code; of_braking_updates_strict applies the same test within 0.05 bar and is therefore much smaller. The censoring level applied to every session is the day-(a) maximum, the highest level at which both days are known to be uncensored. Read above_censor_level_of_braking_updates as the amount of day-(b) braking effort that censoring discards."
+    },
+    "suspension": {
+      "ranges_mm": {
+        "navarra_telemetry": {
+          "susp_front": {
+            "n_updates": 10775,
+            "min_mm": -97.099998,
+            "max_mm": 133.699997
+          },
+          "susp_rear": {
+            "n_updates": 10840,
+            "min_mm": -32.5,
+            "max_mm": 68.900002
+          }
+        },
+        "navarra-050926-tanda1": {
+          "susp_front": {
+            "n_updates": 6776,
+            "min_mm": -141.300003,
+            "max_mm": -0.1
+          },
+          "susp_rear": {
+            "n_updates": 8967,
+            "min_mm": -71.700005,
+            "max_mm": 0.2
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "susp_front": {
+            "n_updates": 14024,
+            "min_mm": -141.400009,
+            "max_mm": -4.0
+          },
+          "susp_rear": {
+            "n_updates": 18636,
+            "min_mm": -71.700005,
+            "max_mm": 0.0
+          }
+        },
+        "tanda3-090826": {
+          "susp_front": {
+            "n_updates": 29063,
+            "min_mm": -96.8,
+            "max_mm": 120.4
+          },
+          "susp_rear": {
+            "n_updates": 31387,
+            "min_mm": -85.1,
+            "max_mm": 68.9
+          }
+        },
+        "tanda4-090826": {
+          "susp_front": {
+            "n_updates": 9925,
+            "min_mm": -94.8,
+            "max_mm": 118.3
+          },
+          "susp_rear": {
+            "n_updates": 8602,
+            "min_mm": -69.6,
+            "max_mm": 69.1
+          }
+        }
+      },
+      "note": "Ranges are of the raw broadcast values. The two days do not share a convention and no calibration record exists to map one onto the other, so both channels are excluded from every between-day quantity."
+    },
+    "imu": {
+      "per_session": {
+        "navarra_telemetry": {
+          "ax": {
+            "n_updates": 13715,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -22682.0,
+            "value_max": 32300.0
+          },
+          "ay": {
+            "n_updates": 13715,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -7642.0,
+            "value_max": 31569.0
+          },
+          "az": {
+            "n_updates": 13715,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -32764.0,
+            "value_max": 32764.0
+          }
+        },
+        "navarra-050926-tanda1": {
+          "ax": {
+            "n_updates": 1958,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -17909.0,
+            "value_max": 30246.0
+          },
+          "ay": {
+            "n_updates": 1958,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -13301.0,
+            "value_max": 31117.0
+          },
+          "az": {
+            "n_updates": 1958,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -20745.0,
+            "value_max": 32764.0
+          }
+        },
+        "navarra-050926-tandas2-4": {
+          "ax": {
+            "n_updates": 3173,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -32764.0,
+            "value_max": 32764.0
+          },
+          "ay": {
+            "n_updates": 3173,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -28286.0,
+            "value_max": 32764.0
+          },
+          "az": {
+            "n_updates": 3173,
+            "median_period_s": 1.0,
+            "p10_period_s": 1.0,
+            "p90_period_s": 1.0,
+            "value_min": -32764.0,
+            "value_max": 32764.0
+          }
+        },
+        "tanda3-090826": {
+          "ax": {
+            "n_updates": 62876,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -30099.0,
+            "value_max": 32764.0
+          },
+          "ay": {
+            "n_updates": 62876,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -11941.0,
+            "value_max": 23276.0
+          },
+          "az": {
+            "n_updates": 62876,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -32764.0,
+            "value_max": 32764.0
+          }
+        },
+        "tanda4-090826": {
+          "ax": {
+            "n_updates": 14373,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -23350.0,
+            "value_max": 17762.0
+          },
+          "ay": {
+            "n_updates": 14373,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -11330.0,
+            "value_max": 21931.0
+          },
+          "az": {
+            "n_updates": 14373,
+            "median_period_s": null,
+            "p10_period_s": null,
+            "p90_period_s": null,
+            "value_min": -32764.0,
+            "value_max": 32764.0
+          }
+        }
+      },
+      "period_s": {
+        "day_a": 1.0,
+        "day_b": 1.0,
+        "circuit_b": null
+      },
+      "note": "Auxiliary inertial channels ax, ay, az: broadcast period and raw value range, scale factor unconfirmed."
+    },
+    "ats": {
+      "updates_and_range": {
+        "navarra_telemetry": {
+          "n_updates": 248,
+          "n_delta_updates": 0,
+          "value_min_C": 27.6,
+          "value_max_C": 36.0,
+          "median_period_s": 30.0
+        },
+        "navarra-050926-tanda1": {
+          "n_updates": 71,
+          "n_delta_updates": 12,
+          "value_min_C": 27.4,
+          "value_max_C": 34.400002,
+          "median_period_s": 30.0
+        },
+        "navarra-050926-tandas2-4": {
+          "n_updates": 101,
+          "n_delta_updates": 6,
+          "value_min_C": 35.900002,
+          "value_max_C": 41.0,
+          "median_period_s": 30.0
+        },
+        "tanda3-090826": {
+          "n_updates": 1954,
+          "n_delta_updates": 1954,
+          "value_min_C": 0.0,
+          "value_max_C": 37.8,
+          "median_period_s": 30.0
+        },
+        "tanda4-090826": {
+          "n_updates": 363,
+          "n_delta_updates": 363,
+          "value_min_C": 0.0,
+          "value_max_C": 33.7,
+          "median_period_s": 30.0
+        }
+      },
+      "note": "Air temperature. n_delta_updates counts the updates the logger marks with origin 'delta', that is, the ones it reports as a change of value; it is 0 on day (a), so on that day a repeated reading and a newly measured one cannot be told apart. The value itself does move on day (a) (value_min_C to value_max_C), and the within-day excursion is of the same order as the between-day offset, so this channel does not measure the between-day temperature difference well enough to be used as a covariate."
+    }
+  },
+  "runtime_seconds": 7.665170431137085
+}

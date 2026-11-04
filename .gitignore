@@ -1,0 +1,11 @@
+# Virtual environment and byte-code
+.venv/
+__pycache__/
+*.pyc
+
+# Resampled-segment cache: a pure function of the deposited CSVs, regenerated
+# by run_all.py on first use. Tens of megabytes; not worth versioning.
+results/cache/
+
+# Scratch
+*.tmp

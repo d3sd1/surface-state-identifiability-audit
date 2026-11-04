@@ -1,0 +1,858 @@
+{
+ "seed": 42,
+ "note": "added in revision R1; frozen detector unchanged",
+ "nominal_auc": 0.9895640074211502,
+ "counts": {
+  "segments_retained_by_day": {
+   "a": 3,
+   "b": 6
+  },
+  "episodes_retained_by_day": {
+   "a": 44,
+   "b": 294
+  },
+  "episodes_per_segment": {
+   "navarra-050926-tanda1#5": {
+    "day": "b",
+    "episodes": 96
+   },
+   "navarra-050926-tandas2-4#1": {
+    "day": "b",
+    "episodes": 66
+   },
+   "navarra-050926-tandas2-4#2": {
+    "day": "b",
+    "episodes": 10
+   },
+   "navarra-050926-tandas2-4#3": {
+    "day": "b",
+    "episodes": 35
+   },
+   "navarra-050926-tandas2-4#4": {
+    "day": "b",
+    "episodes": 34
+   },
+   "navarra-050926-tandas2-4#5": {
+    "day": "b",
+    "episodes": 53
+   },
+   "navarra_telemetry#11": {
+    "day": "a",
+    "episodes": 6
+   },
+   "navarra_telemetry#12": {
+    "day": "a",
+    "episodes": 5
+   },
+   "navarra_telemetry#7": {
+    "day": "a",
+    "episodes": 33
+   }
+  },
+  "segments_total_by_day": {
+   "a": 3,
+   "b": 6
+  },
+  "episodes_total_by_day": {
+   "a": 44,
+   "b": 294
+  },
+  "riding_seconds_above_40kmh_by_day": {
+   "a": 4815.7,
+   "b": 3342.8999999999996
+  },
+  "lap_period_s": 147.9,
+  "estimated_laps_by_day": {
+   "a": 32.560513860716696,
+   "b": 22.602434077079103
+  },
+  "longest_episodes": [
+   {
+    "day": "a",
+    "group": "navarra_telemetry#11",
+    "duration_s": 115.10000610351562,
+    "max_roll_gap_s": 7.699999999999989,
+    "peak_abs_lean_deg": 34.29999923706055,
+    "apex_min_speed_kmh": 68.31035614013672
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#7",
+    "duration_s": 110.7998046875,
+    "max_roll_gap_s": 5.631000000000313,
+    "peak_abs_lean_deg": 40.900001525878906,
+    "apex_min_speed_kmh": 70.71407318115234
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#12",
+    "duration_s": 65.29999542236328,
+    "max_roll_gap_s": 5.099999999999994,
+    "peak_abs_lean_deg": 38.5,
+    "apex_min_speed_kmh": 47.7161979675293
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#7",
+    "duration_s": 58.400146484375,
+    "max_roll_gap_s": 6.800000000000182,
+    "peak_abs_lean_deg": 33.29999923706055,
+    "apex_min_speed_kmh": 76.54751586914062
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#7",
+    "duration_s": 57.5,
+    "max_roll_gap_s": 4.299999999999727,
+    "peak_abs_lean_deg": 45.400001525878906,
+    "apex_min_speed_kmh": 48.53951644897461
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#7",
+    "duration_s": 56.69970703125,
+    "max_roll_gap_s": 5.199999999999818,
+    "peak_abs_lean_deg": 40.400001525878906,
+    "apex_min_speed_kmh": 49.58135986328125
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#7",
+    "duration_s": 53.10009765625,
+    "max_roll_gap_s": 6.899999999999636,
+    "peak_abs_lean_deg": 25.30000114440918,
+    "apex_min_speed_kmh": 86.06303405761719
+   },
+   {
+    "day": "a",
+    "group": "navarra_telemetry#12",
+    "duration_s": 47.20001220703125,
+    "max_roll_gap_s": 4.300000000000011,
+    "peak_abs_lean_deg": 33.900001525878906,
+    "apex_min_speed_kmh": 71.80379486083984
+   }
+  ],
+  "duration_quantiles_by_day": {
+   "a": {
+    "0.5": 20.050048828125,
+    "0.9": 57.259912109375,
+    "0.99": 113.2509194946289,
+    "1.0": 115.10000610351562
+   },
+   "b": {
+    "0.5": 3.800018310546875,
+    "0.9": 9.70001220703125,
+    "0.99": 12.806988220214842,
+    "1.0": 13.5
+   }
+  },
+  "max_roll_gap_quantiles_by_day": {
+   "a": {
+    "0.5": 4.299999999999864,
+    "0.9": 7.459999999999885,
+    "1.0": 8.600000000000023
+   },
+   "b": {
+    "0.5": 0.5,
+    "0.9": 0.8000000000001819,
+    "1.0": 1.4999880371093468
+   }
+  }
+ },
+ "missingness": {
+  "indicators": {
+   "peak_abs_lean_deg": {
+    "mechanism": "never missing",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   },
+   "lean_rate_entry_dps": {
+    "mechanism": "channel not received (fewer than two roll updates in the window)",
+    "by_day": {
+     "a": 0.3409090909090909,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.5,
+     "navarra_telemetry#12": 0.2,
+     "navarra_telemetry#7": 0.3333333333333333
+    },
+    "varies": true,
+    "varies_within_a_segment": true
+   },
+   "lean_rate_exit_dps": {
+    "mechanism": "channel not received (fewer than two roll updates in the window)",
+    "by_day": {
+     "a": 0.6136363636363636,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.3333333333333333,
+     "navarra_telemetry#12": 0.4,
+     "navarra_telemetry#7": 0.696969696969697
+    },
+    "varies": true,
+    "varies_within_a_segment": true
+   },
+   "apex_min_speed_kmh": {
+    "mechanism": "never missing",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   },
+   "tbi_censored": {
+    "mechanism": "event not occurring (no braking above the gate in the episode)",
+    "by_day": {
+     "a": 0.9318181818181818,
+     "b": 0.5714285714285714
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.4583333333333333,
+     "navarra-050926-tandas2-4#1": 0.5454545454545454,
+     "navarra-050926-tandas2-4#2": 0.5,
+     "navarra-050926-tandas2-4#3": 0.7428571428571429,
+     "navarra-050926-tandas2-4#4": 0.7058823529411765,
+     "navarra-050926-tandas2-4#5": 0.6226415094339622,
+     "navarra_telemetry#11": 1.0,
+     "navarra_telemetry#12": 0.8,
+     "navarra_telemetry#7": 0.9393939393939394
+    },
+    "varies": true,
+    "varies_within_a_segment": true
+   },
+   "lean_at_tps10_exit_deg": {
+    "mechanism": "event not occurring (no upward throttle crossing)",
+    "by_day": {
+     "a": 0.75,
+     "b": 0.6632653061224489
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.6458333333333334,
+     "navarra-050926-tandas2-4#1": 0.5757575757575758,
+     "navarra-050926-tandas2-4#2": 0.8,
+     "navarra-050926-tandas2-4#3": 0.7142857142857143,
+     "navarra-050926-tandas2-4#4": 0.6176470588235294,
+     "navarra-050926-tandas2-4#5": 0.7735849056603774,
+     "navarra_telemetry#11": 0.8333333333333334,
+     "navarra_telemetry#12": 0.8,
+     "navarra_telemetry#7": 0.7272727272727273
+    },
+    "varies": true,
+    "varies_within_a_segment": true
+   },
+   "speed_ratio_dev": {
+    "mechanism": "invalid measurement (no valid speed pair)",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   },
+   "vert_acc_mean": {
+    "mechanism": "channel not received (no vertical-acceleration value in the segment)",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   },
+   "vert_acc_p95": {
+    "mechanism": "channel not received (no vertical-acceleration value in the segment)",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   },
+   "duration_s": {
+    "mechanism": "never missing",
+    "by_day": {
+     "a": 0.0,
+     "b": 0.0
+    },
+    "by_segment": {
+     "navarra-050926-tanda1#5": 0.0,
+     "navarra-050926-tandas2-4#1": 0.0,
+     "navarra-050926-tandas2-4#2": 0.0,
+     "navarra-050926-tandas2-4#3": 0.0,
+     "navarra-050926-tandas2-4#4": 0.0,
+     "navarra-050926-tandas2-4#5": 0.0,
+     "navarra_telemetry#11": 0.0,
+     "navarra_telemetry#12": 0.0,
+     "navarra_telemetry#7": 0.0
+    },
+    "varies": false,
+    "varies_within_a_segment": false
+   }
+  },
+  "auc_by_mechanism": {
+   "channel not received": 0.9318181818181819,
+   "event not occurring": 0.6974335188620903,
+   "invalid measurement": null
+  },
+  "auc_all": 0.9255565862708721
+ },
+ "staleness": {
+  "2": {
+   "removed_by_day": {
+    "a": 35
+   },
+   "retained_episodes_by_day": {
+    "a": 7,
+    "b": 294
+   },
+   "retained_segments_by_day": {
+    "a": 1,
+    "b": 6
+   },
+   "auc": null,
+   "auc_duration_only": null
+  },
+  "5": {
+   "removed_by_day": {
+    "a": 18
+   },
+   "retained_episodes_by_day": {
+    "a": 24,
+    "b": 294
+   },
+   "retained_segments_by_day": {
+    "a": 2,
+    "b": 6
+   },
+   "auc": 0.9920634920634921,
+   "auc_duration_only": 0.8623866213151927
+  },
+  "10": {
+   "removed_by_day": {},
+   "retained_episodes_by_day": {
+    "a": 44,
+    "b": 294
+   },
+   "retained_segments_by_day": {
+    "a": 3,
+    "b": 6
+   },
+   "auc": 0.9895640074211502,
+   "auc_duration_only": 0.8572201607915894
+  }
+ },
+ "episodes_per_lap_by_day": {
+  "a": 1.3513300247108417,
+  "b": 13.00744862245356
+ },
+ "restricted": {
+  "features": [
+   "apex_min_speed_kmh",
+   "tbi_censored",
+   "lean_at_tps10_exit_deg",
+   "speed_ratio_dev"
+  ],
+  "auc": 0.8533549783549783,
+  "auc_with_duration": 0.9686147186147187,
+  "auc_no_x8_x9": 0.9998453927025356
+ },
+ "brake": {
+  "a": {
+   "braking_updates": 6790,
+   "q50": 4.83,
+   "q90": 10.929999,
+   "q99": 48.244197219999926,
+   "max": 55.759998,
+   "frac_above_55_76": 0.0,
+   "frac_at_saturation": 0.0
+  },
+  "b": {
+   "braking_updates": 6696,
+   "q50": 8.8,
+   "q90": 104.739998,
+   "q99": 106.209999,
+   "max": 106.269997,
+   "frac_above_55_76": 0.1335125448028674,
+   "frac_at_saturation": 0.08632019115890084
+  },
+  "detector_auc_uncensored": 0.9890228818800249,
+  "tbi_auc_uncensored": 0.20516388373531236,
+  "tbi_auc_censored": 0.5359461966604824
+ },
+ "wheel_delay": {
+  "-0.5": {
+   "median_by_day": {
+    "a": -0.018806099891662598,
+    "b": -0.04800613224506378
+   },
+   "single_feature_auc": 0.713126159554731,
+   "full_detector_auc": 0.9895640074211502
+  },
+  "-0.2": {
+   "median_by_day": {
+    "a": -0.016849130392074585,
+    "b": -0.03595314174890518
+   },
+   "single_feature_auc": 0.7452844774273346,
+   "full_detector_auc": 0.9957482993197279
+  },
+  "-0.1": {
+   "median_by_day": {
+    "a": -0.01607188582420349,
+    "b": -0.03178425133228302
+   },
+   "single_feature_auc": 0.7772881880024737,
+   "full_detector_auc": 0.9959029066171924
+  },
+  "+0.0": {
+   "median_by_day": {
+    "a": -0.016206055879592896,
+    "b": -0.024591103196144104
+   },
+   "single_feature_auc": 0.7825448361162647,
+   "full_detector_auc": 0.9895640074211502
+  },
+  "+0.1": {
+   "median_by_day": {
+    "a": -0.01538175344467163,
+    "b": -0.019835680723190308
+   },
+   "single_feature_auc": 0.7108070500927642,
+   "full_detector_auc": 0.9921150278293136
+  },
+  "+0.2": {
+   "median_by_day": {
+    "a": -0.01522362232208252,
+    "b": -0.01712539792060852
+   },
+   "single_feature_auc": 0.5820964749536177,
+   "full_detector_auc": 0.9935837971552257
+  },
+  "+0.5": {
+   "median_by_day": {
+    "a": -0.013118058443069458,
+    "b": -0.0029316097497940063
+   },
+   "single_feature_auc": 0.6149505256648113,
+   "full_detector_auc": 0.9940476190476191
+  }
+ },
+ "indexing": {
+  "sweep": {
+   "0.03": {
+    "recovery": 0.5976331360946746,
+    "monotonicity": 0.6428571428571429,
+    "recovery_by_day": {
+     "a": 0.3409090909090909,
+     "b": 0.6360544217687075
+    },
+    "latitude_ratio": 0.019832985386221295
+   },
+   "0.06": {
+    "recovery": 0.6331360946745562,
+    "monotonicity": 0.6875,
+    "recovery_by_day": {
+     "a": 0.5909090909090909,
+     "b": 0.6394557823129252
+    },
+    "latitude_ratio": 0.021030494216614088
+   },
+   "0.09": {
+    "recovery": 0.6390532544378699,
+    "monotonicity": 0.6875,
+    "recovery_by_day": {
+     "a": 0.6363636363636364,
+     "b": 0.6394557823129252
+    },
+    "latitude_ratio": 0.02107481559536354
+   },
+   "0.12": {
+    "recovery": 0.6420118343195266,
+    "monotonicity": 0.6875,
+    "recovery_by_day": {
+     "a": 0.6363636363636364,
+     "b": 0.6428571428571429
+    },
+    "latitude_ratio": 0.021578947368421055
+   }
+  },
+  "template_session": "navarra-050926-tanda1",
+  "template_day": "b",
+  "laps_checked": 16,
+  "template_corners": 14,
+  "omitted_identities_per_lap": 2.1875,
+  "repeated_identities_per_lap": 0.3125,
+  "order_violations_per_lap": 0.3125,
+  "phase_error_median": 0.00577631201326978
+ },
+ "matched_update_missingness": {
+  "episodes_compared": 338,
+  "per_feature": {
+   "peak_abs_lean_deg": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   },
+   "lean_rate_entry_dps": {
+    "nominal_missing": 15,
+    "matched_missing": 301,
+    "changed": 286
+   },
+   "lean_rate_exit_dps": {
+    "nominal_missing": 27,
+    "matched_missing": 311,
+    "changed": 284
+   },
+   "apex_min_speed_kmh": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   },
+   "tbi_censored": {
+    "nominal_missing": 209,
+    "matched_missing": 209,
+    "changed": 0
+   },
+   "lean_at_tps10_exit_deg": {
+    "nominal_missing": 228,
+    "matched_missing": 228,
+    "changed": 0
+   },
+   "speed_ratio_dev": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   },
+   "vert_acc_mean": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   },
+   "vert_acc_p95": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   },
+   "duration_s": {
+    "nominal_missing": 0,
+    "matched_missing": 0,
+    "changed": 0
+   }
+  }
+ },
+ "exact_label_perm": {
+  "n_segments": 9,
+  "n_positive_segments": 3,
+  "n_relabellings": 84,
+  "observed_auc": 0.9895640074211502,
+  "rank_of_observed": 1,
+  "exceedance_fraction": 0.011904761904761904,
+  "null_auc_mean": 0.40577803300101356,
+  "null_auc_sd": 0.1514046356398741,
+  "null_auc_quantiles": {
+   "0.05": 0.16852596515928556,
+   "0.25": 0.3052021567640339,
+   "0.5": 0.3890455753116697,
+   "0.75": 0.5172144855093709,
+   "0.95": 0.5930932625934203
+  },
+  "null_auc_max": 0.8223995480545159,
+  "null_auc_min": 0.05210988388558481,
+  "fraction_null_below_0_5": 0.6746987951807228,
+  "all_aucs": [
+   0.5928831605491734,
+   0.5931166072650034,
+   0.7005964357574015,
+   0.5687653620722253,
+   0.5023459383753501,
+   0.5305529292292608,
+   0.34746279361663973,
+   0.5053461496921914,
+   0.5818181818181818,
+   0.5040933206844453,
+   0.24600979772439951,
+   0.23967138945112515,
+   0.16640757745562343,
+   0.5911017691364512,
+   0.5517715979672502,
+   0.36972073936884925,
+   0.38777664531159,
+   0.2551513877207738,
+   0.5858981138727306,
+   0.5263177052999417,
+   0.5355227148330597,
+   0.32066608238387384,
+   0.3530407191961925,
+   0.358695652173913,
+   0.37323894054663287,
+   0.05210988388558481,
+   0.2290093048713738,
+   0.18759145449224465,
+   0.5699488034289797,
+   0.5557017543859649,
+   0.48748191832647153,
+   0.23046875,
+   0.3253590815199116,
+   0.22867673570770403,
+   0.5765371282612662,
+   0.5570652173913044,
+   0.39179512076708334,
+   0.42042127521145084,
+   0.33249195200468246,
+   0.47613495848789966,
+   0.45681522446324013,
+   0.5101573676680973,
+   0.33460480469466347,
+   0.22058215962441313,
+   0.2603632800723545,
+   0.35360073571024336,
+   0.11459421804249392,
+   0.3890455753116697,
+   0.3661242603550296,
+   0.5214798885684961,
+   0.5245748299319728,
+   0.35410261665641873,
+   0.3455555555555555,
+   0.4600098619329389,
+   0.43923514565598665,
+   0.2997222222222222,
+   0.3003318974648683,
+   0.13509479026720408,
+   0.43128064220677764,
+   0.4117647058823529,
+   0.49302685950413216,
+   0.6176956587051224,
+   0.8223995480545159,
+   0.8185344827586206,
+   0.4527170613236187,
+   0.3221799746514576,
+   0.3676801801801802,
+   0.18880857427716846,
+   0.43874258807115446,
+   0.38591178406846616,
+   0.5082454202688806,
+   0.22677188802858841,
+   0.5220618345618345,
+   0.5129490824502456,
+   0.31007241606319946,
+   0.23983739837398374,
+   0.2820336391437309,
+   0.1596511186954873,
+   0.3727578185577668,
+   0.35536758563074355,
+   0.21310447080291972,
+   0.47039589961117007,
+   0.46082662276994263,
+   0.9895640074211502
+  ]
+ },
+ "paired_folds": {
+  "pairs": [
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tanda1#5",
+    "n_a": 6,
+    "n_b": 96,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tandas2-4#1",
+    "n_a": 6,
+    "n_b": 66,
+    "auc": 0.9974747474747475
+   },
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tandas2-4#2",
+    "n_a": 6,
+    "n_b": 10,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tandas2-4#3",
+    "n_a": 6,
+    "n_b": 35,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tandas2-4#4",
+    "n_a": 6,
+    "n_b": 34,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#11",
+    "day_b_segment": "navarra-050926-tandas2-4#5",
+    "n_a": 6,
+    "n_b": 53,
+    "auc": 0.9937106918238994
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tanda1#5",
+    "n_a": 5,
+    "n_b": 96,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tandas2-4#1",
+    "n_a": 5,
+    "n_b": 66,
+    "auc": 0.9939393939393939
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tandas2-4#2",
+    "n_a": 5,
+    "n_b": 10,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tandas2-4#3",
+    "n_a": 5,
+    "n_b": 35,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tandas2-4#4",
+    "n_a": 5,
+    "n_b": 34,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#12",
+    "day_b_segment": "navarra-050926-tandas2-4#5",
+    "n_a": 5,
+    "n_b": 53,
+    "auc": 1.0
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tanda1#5",
+    "n_a": 33,
+    "n_b": 96,
+    "auc": 0.9996843434343434
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tandas2-4#1",
+    "n_a": 33,
+    "n_b": 66,
+    "auc": 0.9954086317722681
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tandas2-4#2",
+    "n_a": 33,
+    "n_b": 10,
+    "auc": 0.9969696969696971
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tandas2-4#3",
+    "n_a": 33,
+    "n_b": 35,
+    "auc": 0.9974025974025974
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tandas2-4#4",
+    "n_a": 33,
+    "n_b": 34,
+    "auc": 0.9973262032085561
+   },
+   {
+    "day_a_segment": "navarra_telemetry#7",
+    "day_b_segment": "navarra-050926-tandas2-4#5",
+    "n_a": 33,
+    "n_b": 53,
+    "auc": 0.9965694682675815
+   }
+  ],
+  "n_pairs": 18,
+  "auc_mean": 0.9982492096829491,
+  "auc_median": 0.9998421717171717,
+  "auc_min": 0.9937106918238994,
+  "auc_max": 1.0,
+  "fraction_pairs_auc_1": 0.5
+ }
+}

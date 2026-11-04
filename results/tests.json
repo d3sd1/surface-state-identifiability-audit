@@ -1,0 +1,311 @@
+{
+  "timestamp": "2026-09-28T20:07:41",
+  "checks": [
+    {
+      "name": "seeds_are_exactly_the_five_frozen_values",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "seeds = [42, 123, 456, 789, 1024]",
+      "seconds": 0.0
+    },
+    {
+      "name": "aggregate_stage_reuses_completed_seed_files",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "aggregation-only stage loads all five current completed seed files",
+      "seconds": 0.0
+    },
+    {
+      "name": "aggregate_stage_rejects_stale_seed_fingerprints",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "aggregation rejects a schema-compatible cache with a stale fingerprint",
+      "seconds": 0.0
+    },
+    {
+      "name": "model_and_hyperparameter_grid_unchanged",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "L2 logistic, balanced, C grid [0.01, 0.1, 1, 10]",
+      "seconds": 0.0
+    },
+    {
+      "name": "headline_replicate_counts_not_reduced",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "bootstrap 2000, permutation 10000, mde 400 simulations x 2000 intervals",
+      "seconds": 0.0
+    },
+    {
+      "name": "fold_unit_is_the_boot_segment",
+      "group": "frozen design",
+      "status": "pass",
+      "detail": "leave-one-boot_id-out over the Navarra corpus (groups = session x boot_id)",
+      "seconds": 0.0
+    },
+    {
+      "name": "interval_pool_never_differences_across_boot_segments",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "5283 within-boot intervals, 1 cross-boot differences excluded, median 0.90 s",
+      "seconds": 0.51
+    },
+    {
+      "name": "cadence_realisation_is_deterministic_in_the_seed",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "9 boot grids reproduce on seed 42 and move on 123",
+      "seconds": 0.82
+    },
+    {
+      "name": "one_realisation_is_shared_by_every_estimand",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "the same cadence object yields the same features",
+      "seconds": 1.8
+    },
+    {
+      "name": "grid_only_keeps_the_nominal_episode_table",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "338 episodes, identical boundaries in both fixed-corpus arms",
+      "seconds": 3.48
+    },
+    {
+      "name": "grid_only_leaves_roll_rates_bit_identical",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "roll rates bit-identical under the grid-only arm; peak roll moves on 272 episodes",
+      "seconds": 0.04
+    },
+    {
+      "name": "matched_update_flow_moves_the_roll_rates",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "lean_rate_entry_dps: 294 of 338 changed; lean_rate_exit_dps: 294 of 338 changed",
+      "seconds": 0.04
+    },
+    {
+      "name": "resegmentation_enters_before_the_episode_gate",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "nominal 338 episodes, resegmented 220, episode boundaries differ",
+      "seconds": 0.0
+    },
+    {
+      "name": "episode_matching_is_one_to_one_and_admits_unmatched",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "126 pairs, 212 nominal and 94 control episodes left unmatched, 0 label mismatches",
+      "seconds": 0.2
+    },
+    {
+      "name": "no_episode_crosses_a_boot_segment",
+      "group": "corpus integrity",
+      "status": "pass",
+      "detail": "every episode of every estimand lies inside one boot segment",
+      "seconds": 0.0
+    },
+    {
+      "name": "labels_stay_corpus_native",
+      "group": "corpus integrity",
+      "status": "pass",
+      "detail": "labels come from the session table in all five arms",
+      "seconds": 0.0
+    },
+    {
+      "name": "short_riding_stretches_still_produce_detector_episodes",
+      "group": "corpus integrity",
+      "status": "pass",
+      "detail": "124 episodes carry no corner identity and still enter the detector (0 indexed sessions)",
+      "seconds": 0.07
+    },
+    {
+      "name": "pressure_reference_uses_training_segments_only",
+      "group": "leakage",
+      "status": "pass",
+      "detail": "p_ref all segments 55.76 bar; 4 distinct outer-fold references",
+      "seconds": 0.37
+    },
+    {
+      "name": "detector_publishes_a_threshold_and_a_reference_per_fold",
+      "group": "leakage",
+      "status": "pass",
+      "detail": "9 folds, each with its own C, decision threshold and pressure reference",
+      "seconds": 1.93
+    },
+    {
+      "name": "tps_exit_needs_a_genuine_upward_crossing",
+      "group": "leakage",
+      "status": "pass",
+      "detail": "only an upward crossing counts; starting above threshold is missing",
+      "seconds": 0.0
+    },
+    {
+      "name": "contrast_ranks_the_physically_predicted_direction",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "a 6 deg roll reduction injected into corners 1 and 2 of the damp day puts exactly those corners on top of the D_k ranking",
+      "seconds": 0.35
+    },
+    {
+      "name": "heterogeneity_reports_references_and_no_p_value",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "H carries two reference distributions, one episode-level and one cluster-preserving, and no p-value",
+      "seconds": 0.18
+    },
+    {
+      "name": "segment_reference_preserves_whole_acquisition_clusters",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "the segment-level reference is wider than the episode-level one, as a clustered null must be",
+      "seconds": 0.25
+    },
+    {
+      "name": "mde_injects_a_reduction_and_enforces_distinct_episode_rankability",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "the injected effect is a reduction, and a corner with one damp-day episode stays unrankable at scale factor 2; no finite estimate is clipped",
+      "seconds": 0.07
+    },
+    {
+      "name": "finite_monte_carlo_estimate_is_unclipped_and_has_exact_interval",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "969/2000 = 0.4845 is retained above the 0.4667 probability bound; exact 95% MC interval contains the bound",
+      "seconds": 0.0
+    },
+    {
+      "name": "frozen_plan_corrections_are_recorded",
+      "group": "orientation and inference",
+      "status": "pass",
+      "detail": "3 departures from the frozen plan are recorded with reasons",
+      "seconds": 0.0
+    },
+    {
+      "name": "aggregate_keeps_probability_bound_separate_from_mc_estimate",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "aggregate preserves unclipped n=30 estimate, exact interval, and bound",
+      "seconds": 0.01
+    },
+    {
+      "name": "aggregate_carries_every_cadence_estimand",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "four estimands with baselines, ablations, matching and audits",
+      "seconds": 0.0
+    },
+    {
+      "name": "round3_audits_are_complete_and_self_consistent",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "round-3 audit has physical-scale, cadence, contrast and indexing evidence; no indexing sensitivity cell passes C1",
+      "seconds": 0.0
+    },
+    {
+      "name": "round4_audits_are_complete_and_self_consistent",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "round-4 post-hoc audit complete: 3 contrast estimators on one population, vertical arm moves only the vertical channel, 27 missingness grid cells per seed",
+      "seconds": 0.0
+    },
+    {
+      "name": "round4_audits_do_not_feed_the_frozen_pipeline",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "no frozen module reads round4_audits.json; run_all writes it and never consumes it",
+      "seconds": 0.0
+    },
+    {
+      "name": "vacc_override_is_inert_when_absent",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "vacc_override=None is bit-identical to the pre-existing call; supplied it moves only the two vertical features {'peak_abs_lean_deg': 0, 'lean_rate_entry_dps': 0, 'lean_rate_exit_dps': 0, 'apex_min_speed_kmh': 0, 'tbi_censored': 0, 'lean_at_tps10_exit_deg': 0, 'speed_ratio_dev': 0, 'vert_acc_mean': 294, 'vert_acc_p95': 288, 'duration_s': 0}",
+      "seconds": 2.3
+    },
+    {
+      "name": "vertical_interval_pool_counts_broadcast_updates_only",
+      "group": "cadence controls",
+      "status": "pass",
+      "detail": "vertical pool uses 8306 delta rows of 8553, 8295 accepted intervals, median 0.900 s",
+      "seconds": 0.48
+    },
+    {
+      "name": "round3_audits_reject_mismatched_artifact",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "round-3 audit comparison rejects changed artifact bytes",
+      "seconds": 0.0
+    },
+    {
+      "name": "round3_audits_reproduce_exactly",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "round-3 audit artifact reproduces exactly from the five configured seeds",
+      "seconds": 107.16
+    },
+    {
+      "name": "interval_condition_power_is_aggregated_and_reportable",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "the final MDE grid point retains interval-condition power and its per-seed equality with complete and rank-only power",
+      "seconds": 0.0
+    },
+    {
+      "name": "single_feature_choice_is_published_per_fold",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "the fold-selected feature is reported for the nominal arm and all four controls",
+      "seconds": 0.0
+    },
+    {
+      "name": "no_runtime_macro_in_the_manuscript_numbers",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "no wall-clock macro is generated or used",
+      "seconds": 0.0
+    },
+    {
+      "name": "figure_data_cache_is_fingerprinted",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "figure-only data matches current code, config and scientific aggregate",
+      "seconds": 0.2
+    },
+    {
+      "name": "no_absolute_dataset_path_in_the_package",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "paths are relative or come from TELEMETRY_ROOT",
+      "seconds": 0.0
+    },
+    {
+      "name": "manuscript_claims_day_discrimination_not_surface_detection",
+      "group": "reporting",
+      "status": "pass",
+      "detail": "no surface-detection claim in paper.tex",
+      "seconds": 0.0
+    },
+    {
+      "name": "figures_are_byte_reproducible",
+      "group": "determinism",
+      "status": "pass",
+      "detail": "7 figures, identical SHA-256 over two generations",
+      "seconds": 0.0
+    },
+    {
+      "name": "blind_version_is_generated_not_edited",
+      "group": "determinism",
+      "status": "pass",
+      "detail": "paper-blind.tex declares its generator",
+      "seconds": 0.0
+    }
+  ],
+  "summary": {
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0
+  }
+}

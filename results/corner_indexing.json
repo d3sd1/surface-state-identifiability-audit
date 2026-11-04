@@ -1,0 +1,704 @@
+{
+  "_fingerprint": "e91a18b709064578",
+  "navarra": {
+    "circuit": "navarra",
+    "lap_period_s": 147.9,
+    "lap_period_s_per_stretch": [
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 7,
+        "duration_s": 3170.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 7,
+        "duration_s": 129.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 8,
+        "duration_s": 4.5,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 8,
+        "duration_s": 116.7,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 11,
+        "duration_s": 838.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 12,
+        "duration_s": 573.9,
+        "lap_s": 163.2,
+        "acf_r": 0.341
+      },
+      {
+        "session": "navarra_telemetry",
+        "boot_id": 12,
+        "duration_s": 134.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra-050926-tanda1",
+        "boot_id": 4,
+        "duration_s": 4.0,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra-050926-tanda1",
+        "boot_id": 5,
+        "duration_s": 13.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra-050926-tanda1",
+        "boot_id": 5,
+        "duration_s": 1062.1,
+        "lap_s": 148.3,
+        "acf_r": 0.626
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 1,
+        "duration_s": 18.7,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 1,
+        "duration_s": 766.7,
+        "lap_s": 144.8,
+        "acf_r": 0.416
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 2,
+        "duration_s": 174.1,
+        "lap_s": 99.0,
+        "acf_r": 0.032
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 3,
+        "duration_s": 392.4,
+        "lap_s": 147.5,
+        "acf_r": 0.378
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 4,
+        "duration_s": 361.2,
+        "lap_s": 145.4,
+        "acf_r": 0.408
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 5,
+        "duration_s": 7.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "navarra-050926-tandas2-4",
+        "boot_id": 5,
+        "duration_s": 621.4,
+        "lap_s": 149.1,
+        "acf_r": 0.364
+      }
+    ],
+    "n_corners_template": 14,
+    "template_reference": {
+      "session": "navarra-050926-tanda1",
+      "boot_id": 5,
+      "acf_r": 0.626
+    },
+    "episodes_total": 338,
+    "recovery_rate": 0.6331360946745562,
+    "recovery_rate_per_session": {
+      "navarra-050926-tanda1": {
+        "recovery_rate": 0.71875,
+        "episodes": 96
+      },
+      "navarra-050926-tandas2-4": {
+        "recovery_rate": 0.601010101010101,
+        "episodes": 198
+      },
+      "navarra_telemetry": {
+        "recovery_rate": 0.5909090909090909,
+        "episodes": 44
+      }
+    },
+    "lap_sequence_monotonicity": 0.6875,
+    "n_laps_checked": 16,
+    "latitude_within_corner_mad_m": 3.5622399999999996,
+    "latitude_across_lap_mad_m": 169.384512,
+    "latitude_concentration_ratio": 0.021030494216614088,
+    "gate_passed": false
+  },
+  "talavera": {
+    "circuit": "talavera",
+    "lap_period_s": 199.4,
+    "lap_period_s_per_stretch": [
+      {
+        "session": "tanda3-090826",
+        "boot_id": 138,
+        "duration_s": 3.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 297,
+        "duration_s": 57.7,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 298,
+        "duration_s": 95.2,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 298,
+        "duration_s": 10.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 299,
+        "duration_s": 137.5,
+        "lap_s": 102.3,
+        "acf_r": 0.225
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 300,
+        "duration_s": 86.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 300,
+        "duration_s": 133.6,
+        "lap_s": 84.3,
+        "acf_r": 0.236
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 300,
+        "duration_s": 375.0,
+        "lap_s": 129.9,
+        "acf_r": 0.158
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 301,
+        "duration_s": 40.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 301,
+        "duration_s": 56.9,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 301,
+        "duration_s": 17.7,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 302,
+        "duration_s": 63.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 303,
+        "duration_s": 257.8,
+        "lap_s": 204.6,
+        "acf_r": 0.156
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 304,
+        "duration_s": 133.4,
+        "lap_s": 125.3,
+        "acf_r": 0.019
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 305,
+        "duration_s": 142.4,
+        "lap_s": 92.3,
+        "acf_r": 0.045
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 305,
+        "duration_s": 317.6,
+        "lap_s": 215.8,
+        "acf_r": 0.208
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 306,
+        "duration_s": 379.2,
+        "lap_s": 237.4,
+        "acf_r": 0.135
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 306,
+        "duration_s": 2.0,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 307,
+        "duration_s": 382.4,
+        "lap_s": 71.3,
+        "acf_r": 0.135
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 308,
+        "duration_s": 219.3,
+        "lap_s": 209.7,
+        "acf_r": 0.189
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 309,
+        "duration_s": 415.6,
+        "lap_s": 260.8,
+        "acf_r": 0.141
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 310,
+        "duration_s": 184.2,
+        "lap_s": 88.0,
+        "acf_r": 0.304
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 310,
+        "duration_s": 28.5,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 311,
+        "duration_s": 364.3,
+        "lap_s": 121.3,
+        "acf_r": 0.128
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 312,
+        "duration_s": 857.2,
+        "lap_s": 244.2,
+        "acf_r": 0.208
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 313,
+        "duration_s": 255.1,
+        "lap_s": 60.1,
+        "acf_r": 0.123
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 314,
+        "duration_s": 160.0,
+        "lap_s": 115.1,
+        "acf_r": 0.101
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 314,
+        "duration_s": 156.9,
+        "lap_s": 137.5,
+        "acf_r": 0.015
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 317,
+        "duration_s": 9.4,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 317,
+        "duration_s": 0.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 317,
+        "duration_s": 112.0,
+        "lap_s": 46.4,
+        "acf_r": 0.036
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 318,
+        "duration_s": 34.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 487,
+        "duration_s": 27.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 487,
+        "duration_s": 14.3,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 487,
+        "duration_s": 70.0,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 488,
+        "duration_s": 43.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 488,
+        "duration_s": 0.0,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 488,
+        "duration_s": 45.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 488,
+        "duration_s": 215.1,
+        "lap_s": 93.2,
+        "acf_r": 0.155
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 489,
+        "duration_s": 535.3,
+        "lap_s": 277.8,
+        "acf_r": 0.208
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 490,
+        "duration_s": 74.2,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 491,
+        "duration_s": 114.0,
+        "lap_s": 107.3,
+        "acf_r": 0.235
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 493,
+        "duration_s": 939.4,
+        "lap_s": 240.0,
+        "acf_r": 0.336
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 494,
+        "duration_s": 345.3,
+        "lap_s": 124.7,
+        "acf_r": 0.191
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 495,
+        "duration_s": 110.0,
+        "lap_s": 97.2,
+        "acf_r": 0.141
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 496,
+        "duration_s": 167.2,
+        "lap_s": 162.7,
+        "acf_r": 0.003
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 498,
+        "duration_s": 808.3,
+        "lap_s": 243.4,
+        "acf_r": 0.36
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 500,
+        "duration_s": 697.1,
+        "lap_s": 230.4,
+        "acf_r": 0.392
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 501,
+        "duration_s": 63.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 502,
+        "duration_s": 133.2,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 503,
+        "duration_s": 436.0,
+        "lap_s": 262.4,
+        "acf_r": 0.428
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 504,
+        "duration_s": 16.6,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 504,
+        "duration_s": 15.2,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 504,
+        "duration_s": 78.5,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 505,
+        "duration_s": 1.3,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda3-090826",
+        "boot_id": 505,
+        "duration_s": 0.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 414,
+        "duration_s": 305.1,
+        "lap_s": 192.6,
+        "acf_r": 0.065
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 414,
+        "duration_s": 104.6,
+        "lap_s": 97.3,
+        "acf_r": 0.058
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 416,
+        "duration_s": 90.5,
+        "lap_s": 49.7,
+        "acf_r": 0.13
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 416,
+        "duration_s": 673.5,
+        "lap_s": 278.6,
+        "acf_r": 0.274
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 416,
+        "duration_s": 203.8,
+        "lap_s": 129.2,
+        "acf_r": 0.155
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 417,
+        "duration_s": 135.3,
+        "lap_s": 92.3,
+        "acf_r": 0.17
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 418,
+        "duration_s": 220.4,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 420,
+        "duration_s": 320.9,
+        "lap_s": 261.7,
+        "acf_r": 0.174
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 421,
+        "duration_s": 240.4,
+        "lap_s": 104.0,
+        "acf_r": 0.031
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 238.3,
+        "lap_s": 116.9,
+        "acf_r": 0.28
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 0.1,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 29.2,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 142.0,
+        "lap_s": 76.3,
+        "acf_r": 0.269
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 57.8,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 423,
+        "duration_s": 288.3,
+        "lap_s": 199.4,
+        "acf_r": 0.233
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 424,
+        "duration_s": 36.5,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 424,
+        "duration_s": 0.0,
+        "lap_s": null,
+        "acf_r": null
+      },
+      {
+        "session": "tanda4-090826",
+        "boot_id": 425,
+        "duration_s": 0.0,
+        "lap_s": null,
+        "acf_r": null
+      }
+    ],
+    "n_corners_template": 4,
+    "template_reference": {
+      "session": "tanda3-090826",
+      "boot_id": 503,
+      "acf_r": 0.428
+    },
+    "episodes_total": 222,
+    "recovery_rate": 0.17117117117117117,
+    "recovery_rate_per_session": {
+      "tanda3-090826": {
+        "recovery_rate": 0.15384615384615385,
+        "episodes": 169
+      },
+      "tanda4-090826": {
+        "recovery_rate": 0.22641509433962265,
+        "episodes": 53
+      }
+    },
+    "lap_sequence_monotonicity": 1.0,
+    "n_laps_checked": 3,
+    "latitude_within_corner_mad_m": 27.785472,
+    "latitude_across_lap_mad_m": 49.337024,
+    "latitude_concentration_ratio": 0.5631768953068592,
+    "gate_passed": false
+  }
+}

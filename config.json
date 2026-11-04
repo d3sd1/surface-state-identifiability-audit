@@ -1,0 +1,336 @@
+{
+  "experiment_name": "Localised damp-surface state detectability from production-ECU motorcycle telemetry",
+  "paper_slug": "2026-surface-state-corner-contrast-eswa",
+  "target_venue": "Results in Engineering (Elsevier)",
+  "preregistration": {
+    "frozen_on": "2026-09-15",
+    "location": "drafts/ideas/2026-surface-state-corner-contrast-eswa/notes.md, section 'Pre-registro C2'",
+    "primary_rank_criterion": "NOT EVALUABLE: the two damp corners of day (a) are not declared by corner number anywhere in the corpus. Reported as such; the fallback design below is what is executed.",
+    "core_design": "D2, per-episode day detector with leave-one-boot-segment-out folds, reported as DAY discrimination and never as surface detection",
+    "exploratory_design": "D1, S_k per corner with full published ranking and the top-2 corners released as a falsifiable prediction",
+    "heterogeneity_statistic": "H = mean(S_(1), S_(2)) - median_k(S_k)",
+    "controls": "D3, the same H on the Talavera tanda3/tanda4 same-day pair, and a within-corner permutation of the day label",
+    "record_type": "INTERNALLY FROZEN ANALYSIS PLAN, not an independently registered one. The plan was written into the repository on the stated date and is dated only by that file and by the version history of this checkout; no immutable third-party registry holds it. The manuscript says 'internally frozen analysis plan' for that reason and makes no confirmatory claim that rests on the freeze alone.",
+    "corrections_after_freezing": [
+      {
+        "what": "contrast and MDE orientation",
+        "frozen": "rank S_k descending, take the two largest, inject +delta into day (a)",
+        "corrected": "rank D_k = -S_k descending, take the two largest, inject -delta into the raw day-(a) index",
+        "why": "the frozen direction searches the tail opposite to the stated physical hypothesis, which expects LESS peak roll on the declared damp day; the frozen plan was wrong and is corrected rather than honoured"
+      },
+      {
+        "what": "inference for H",
+        "frozen": "p-value from a permutation of the day label between episodes within each corner",
+        "corrected": "no p-value; two reference exceedance fractions, one episode-level and one cluster-preserving",
+        "why": "the day label is constant inside a boot segment and inside a day, so episodes are not exchangeable and the frozen null is anticonservative; with two days no valid randomisation of the surface exists"
+      },
+      {
+        "what": "rankability inside the MDE simulation",
+        "frozen": "a corner enters the ranking whenever the resample gives it two or more rows on each day",
+        "corrected": "a corner enters the ranking only with two or more DISTINCT episodes on each day",
+        "why": "duplicating a segment copied a single episode and let unrankable corners re-enter the ranking, which violated the stated distinct-episode rule. The corrected rule bounds the true conditional firing probability; a finite Monte Carlo estimate may still exceed that bound by simulation error."
+      }
+    ]
+  },
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1024
+  ],
+  "bootstrap_replicates": 2000,
+  "permutation_replicates": 10000,
+  "paths": {
+    "datasets_root": "../../../../datasets/telemetry",
+    "datasets_root_env_override": "TELEMETRY_ROOT",
+    "results": "results",
+    "figures": "figures",
+    "cache": "results/cache",
+    "logs": "logs"
+  },
+  "sessions": [
+    {
+      "slug": "navarra_telemetry",
+      "circuit": "navarra",
+      "day": "a",
+      "label": 1,
+      "surface": "damp in two corners, racing line dry, ~26 C",
+      "surface_provenance": "author declaration, recorded in the session metadata of the public deposit; the two corners are NOT identified",
+      "surface_is_assumption": false,
+      "zenodo_doi": "10.5281/zenodo.22755547"
+    },
+    {
+      "slug": "navarra-050926-tanda1",
+      "circuit": "navarra",
+      "day": "b",
+      "label": 0,
+      "surface": "dry",
+      "surface_provenance": "ASSUMED, no session metadata certifies it",
+      "surface_is_assumption": true,
+      "zenodo_doi": "10.5281/zenodo.22755547"
+    },
+    {
+      "slug": "navarra-050926-tandas2-4",
+      "circuit": "navarra",
+      "day": "b",
+      "label": 0,
+      "surface": "dry",
+      "surface_provenance": "ASSUMED, no session metadata certifies it; no stint marks inside the file",
+      "surface_is_assumption": true,
+      "zenodo_doi": "10.5281/zenodo.22755547"
+    },
+    {
+      "slug": "tanda3-090826",
+      "circuit": "talavera",
+      "day": "t3",
+      "label": 0,
+      "surface": "dry",
+      "surface_provenance": "ASSUMED; control only, never contrasted against Navarra",
+      "surface_is_assumption": true,
+      "zenodo_doi": "10.5281/zenodo.21872051"
+    },
+    {
+      "slug": "tanda4-090826",
+      "circuit": "talavera",
+      "day": "t4",
+      "label": 0,
+      "surface": "dry",
+      "surface_provenance": "ASSUMED; control only, never contrasted against Navarra",
+      "surface_is_assumption": true,
+      "zenodo_doi": "10.5281/zenodo.21872051"
+    }
+  ],
+  "resample_hz": 10.0,
+  "episode": {
+    "lean_deg": 15.0,
+    "min_duration_s": 1.0,
+    "speed_kmh": 40.0,
+    "cluster": "boot_id",
+    "note": "boot_id is the continuity segment. Episodes never cross a boot_id and ts is never differenced across files."
+  },
+  "sensitivity": {
+    "lean_deg": [
+      10.0,
+      15.0,
+      20.0
+    ],
+    "speed_kmh": [
+      30.0,
+      40.0,
+      50.0
+    ],
+    "censor_bar": [
+      40.0,
+      55.76,
+      106.27
+    ],
+    "permutation_replicates": 2000,
+    "bootstrap_replicates": 0,
+    "reduction_note": "ADDED BY run_all.py, 2026-09-15, and recorded in README.md. The sensitivity sweep is a full 3x3x3 factorial re-run of the whole pipeline, 27 cells per seed, 135 cells in total. Its reference distributions use 2000 draws instead of the configured 10000 and its cluster bootstrap is switched off, because no interval or reference exceedance fraction from the sensitivity grid is reported in the manuscript: the grid exists to show that the sign and the order of magnitude of the headline survive the episode thresholds and the censoring level. NO HEADLINE REPLICATE COUNT IS REDUCED: the detector, the missingness baseline, the contrast, H and its two reference distributions, the controls, and the MDE all run at bootstrap_replicates = 2000, permutation_replicates = 10000, and mde.replicates = 400 on every one of the five seeds. The nested detector refits inside detector_baselines (20 permuted-feature refits and 50 permuted-label refits) and inside feature_ablation (20 refits) also run with the bootstrap switched off; only their point estimates are reported, and the missingness-pattern baseline is recomputed separately with the full bootstrap because it is a headline number."
+  },
+  "censoring": {
+    "brake_front_bar": 55.76,
+    "rationale": "The front-brake transducer saturates at 106.27 bar on day (b) (5 Sep) but never exceeds 55.76 bar on day (a). To compare days at all, pressure is right-censored at 55.76 bar in EVERY session. The estimation-under-censoring method is not developed here.",
+    "saturation_bar_day_b": 106.27
+  },
+  "validity_gate": {
+    "rpm_min": 800.0,
+    "rpm_min_fraction_of_episode": 0.9,
+    "gear_note": "gear is emitted 56 times in the whole of day (a) and cannot gate anything there; it is not used."
+  },
+  "corner_indexing": {
+    "riding_speed_kmh": 30.0,
+    "merge_gap_s": 5.0,
+    "lap_band_s": {
+      "navarra": [
+        80.0,
+        250.0
+      ],
+      "talavera": [
+        40.0,
+        300.0
+      ]
+    },
+    "min_acf_peak": 0.15,
+    "min_stretch_laps": 2.0,
+    "phase_tolerance_fraction": 0.06,
+    "latitude_valid_range_1e7deg": [
+      300000000.0,
+      450000000.0
+    ],
+    "latitude_note": "adu_gps_lat_2d is used ONLY as an independent geometric check of the alignment. It is never a feature. adu_gps_lon_2d is out of range in every Navarra session and is not read.",
+    "fundamental_fraction": 0.8,
+    "lap_band_note": "Wide bands with fundamental-period selection: the autocorrelation of a roll trace peaks at the lap and at every multiple of it, and the multiple is frequently the taller peak. The shortest lag reaching 80 percent of the tallest peak is taken as the lap."
+  },
+  "features": {
+    "list": [
+      "peak_abs_lean_deg",
+      "lean_rate_entry_dps",
+      "lean_rate_exit_dps",
+      "apex_min_speed_kmh",
+      "tbi_censored",
+      "lean_at_tps10_exit_deg",
+      "speed_ratio_dev",
+      "vert_acc_mean",
+      "vert_acc_p95",
+      "duration_s"
+    ],
+    "primary_index": "peak_abs_lean_deg",
+    "lean_rate_window_s": 1.0,
+    "lean_rate_method": "OLS slope of absolute roll angle against native or cadence-control update timestamps in the symmetric window boundary_time +/- lean_rate_window_s; at least three updates are required",
+    "speed_ratio_median_window_s": 1.0,
+    "tps_exit_threshold_pct": 10.0,
+    "tps_exit_crossing_rule": "first in-episode transition from tps < threshold to tps >= threshold; starting above threshold is not a crossing and is missing",
+    "tbi": {
+      "source": "Trail-Braking Index, defined in full in the manuscript (Section: Features); dimensionless, normalised by a fold-local reference pressure and by the episode roll maximum.",
+      "kappa_p": 0.05,
+      "gamma": 1.0,
+      "g_form": "identity",
+      "p_ref_rule": "Q95 of censored front-brake pressure over braking samples in the current outer or inner training boot segments only; recomputed for every fitted fold"
+    }
+  },
+  "excluded_channels": {
+    "adu_gps_lon_2d": "out of range in every Navarra session",
+    "adu_gps_speed": "+/-3276, garbage",
+    "adu_track_lap_time": "wraps at +/-327.68, dead counter",
+    "lap_time": "dead",
+    "lap_info": "dead",
+    "ax_ay_az": "MBL raw IMU at ~1 Hz with unconfirmed scale; useless for corner dynamics",
+    "susp_front": "convention changes between days (day a -97.1..+133.7 mm, day b -141.3..-0.1 mm); no calibration maps one day onto the other; excluded from any between-day analysis",
+    "susp_rear": "same as susp_front",
+    "ats": "248 logger emissions on day (a), none marked origin=delta; values span 27.6--36.0 degC, so the stream is neither absent nor constant. Origin metadata cannot distinguish a repeated reading from a newly measured value. Reported descriptively, never a covariate.",
+    "brake_rear": "dead",
+    "torque_rear": "dead"
+  },
+  "detector": {
+    "model": "logistic regression, L2 penalty, class_weight=balanced, standardised features",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "C_selection": "inner leave-one-group-out on the training folds only",
+    "folds": "leave-one-boot_id-out over the Navarra corpus (groups = session x boot_id)",
+    "threshold_rule": "for each outer fold, maximise balanced accuracy on inner leave-one-boot-segment-out predictions from that outer training set and apply that fold-specific threshold only to its held-out outer fold",
+    "min_episodes_per_group": 3,
+    "reliability_bins": 5,
+    "baselines": [
+      "majority_class",
+      "best_single_feature_threshold",
+      "permuted_features"
+    ]
+  },
+  "contrast": {
+    "min_episodes_per_corner_per_day": 3,
+    "standardisation": "pooled within-corner standard deviation (Cohen's d, day a minus day b)",
+    "heterogeneity": "H = mean of the two largest D_k minus the median D_k",
+    "rank_criterion_k": 3,
+    "rank_criterion_m": 2,
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k. The ranking, the released corners, H and the minimum detectable effect are formed on D_k, so that the searched tail is the one the physical hypothesis predicts: a rider who perceives reduced grip leans LESS, so a damp corner of day (a) shows a lower peak roll and a larger D_k. The analysis plan frozen on 2026-09-15 ranked S_k descending and injected a positive shift, which searches the opposite tail; that is recorded here as an error of the frozen plan and corrected, not as a post hoc choice of direction.",
+    "inference": "H carries NO p-value. The day label is constant inside a boot segment and inside a day, and the corpus holds two days, so no randomisation distribution of the surface label exists. Two reference exceedance fractions are published instead: an episode-level shuffle within corner, which is the frozen one and is anticonservative, and a cluster-preserving shuffle of whole boot segments."
+  },
+  "mde": {
+    "power": 0.8,
+    "delta_grid_deg": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0
+    ],
+    "replicates": 400,
+    "bootstrap_replicates_per_simulation": 2000,
+    "simulation_rule": "resample whole boot segments with replacement within day, inject a roll REDUCTION of delta degrees into all sampled day-(a) episodes of two target corners, then require both targets to rank in the top three of D_k = -S_k and each target's cluster-bootstrap percentile interval to exclude the median D_k of the remaining corners",
+    "episodes_per_corner_grid": [
+      3,
+      5,
+      8,
+      12,
+      20,
+      30
+    ],
+    "rankability_rule": "a corner may enter the ranking of a simulated sample only when the sample holds at least two DISTINCT episodes of that corner on each day; a duplicated segment copies values and supplies no within-corner information, so the structural ceiling bounds the true conditional firing probability at every scale factor. A finite Monte Carlo estimate may exceed that probability bound by simulation error and is not truncated.",
+    "versus_n_status": "diagnostic only, never prospective campaign sizing: every scenario draws from the same realised segments and the same two days; every finite Monte Carlo power estimate must carry binomial uncertainty and remain distinct from the theoretical probability ceiling"
+  },
+  "cadence_control": {
+    "enabled": true,
+    "status": "Added after the internally frozen plan as an acquisition-confound audit; every variant is reported without selection.",
+    "source_session": "navarra_telemetry",
+    "target_sessions": [
+      "navarra-050926-tanda1",
+      "navarra-050926-tandas2-4"
+    ],
+    "interval_pool": {
+      "channel": "bike_lean_angle",
+      "origin": "delta where the field exists",
+      "group_by": [
+        "session",
+        "boot_id"
+      ],
+      "minimum_interval_s_exclusive": 0.0,
+      "maximum_interval_s_exclusive": 30.0,
+      "sampling": "independent draws with replacement from all accepted within-boot intervals of the source session"
+    },
+    "schedule": {
+      "first_update": "first 10 Hz grid timestamp of each target boot segment",
+      "subsequent_updates": "previous synthetic update time plus one sampled source interval; stop before the first draw beyond the target boot end",
+      "value_at_update": "linear interpolation of the target boot's native reconstructed 10 Hz roll trace at the synthetic update time",
+      "grid_reconstruction": "causal sample-and-hold from the synthetic update stream onto the unchanged 10 Hz boot grid",
+      "random_stream": "one NumPy PCG64 stream per configured seed, consumed in target_sessions order and ascending boot_id order"
+    },
+    "variants": {
+      "grid_only": "Fixed nominal episode corpus. Replace the day-(b) 10 Hz roll grid during feature construction, but retain native roll updates for the two roll-rate features. This is the original partial control.",
+      "roll_rate_matched": "Fixed nominal episode corpus. Apply the grid-only substitution and also calculate both roll-rate features from the same synthetic decimated update stream.",
+      "resegmented": "Pass the cadence-matched 10 Hz roll trace into lap-period estimation, reference-template construction, phase alignment and episode extraction before calculating every feature on the resulting corpus. Retain native roll updates for roll-rate calculation so this isolates the corpus-changing estimand.",
+      "combined": "Use the resegmented corpus and calculate the two roll-rate features from the same synthetic decimated update stream. This combines the corpus-changing and update-flow estimands."
+    },
+    "episode_matching": {
+      "same_session": true,
+      "same_boot_id": true,
+      "same_roll_sign": true,
+      "minimum_temporal_iou": 0.5,
+      "maximum_midpoint_distance_s": 2.0,
+      "assignment": "Sort admissible pairs by descending temporal intersection-over-union, then ascending absolute midpoint distance, nominal row index and control row index; greedily retain a pair only when neither episode was already assigned. Leave all remaining episodes unmatched."
+    },
+    "description": "DEVIATION FROM THE FROZEN ANALYSIS PLAN, added after inspection of the instrument and reported as such. The day-(b) roll channel is cadence-matched to the empirical within-boot update-interval distribution of day (a). Grid-only, fixed-corpus update-flow, resegmentation and combined estimands are separate and all are reported."
+  },
+  "reproducibility": {
+    "source_date_epoch": 1789430400,
+    "source_date_utc": "2026-09-15T00:00:00Z",
+    "pdf_metadata_rule": "SOURCE_DATE_EPOCH and explicit fixed CreationDate/ModDate for programmatic figures"
+  },
+  "assumed_parameters": {
+    "note": "No unmeasured physical parameter of the motorcycle is required by this pipeline. The TBI is dimensionless and normalised; no mass, wheelbase, centre-of-gravity height or rake value enters any equation here.",
+    "kappa_p": {
+      "value": 0.05,
+      "status": "fixed a priori at the frozen value, not tuned on this corpus"
+    },
+    "surface_dry_day_b": {
+      "value": "dry",
+      "status": "assumed"
+    },
+    "surface_dry_talavera": {
+      "value": "dry",
+      "status": "assumed"
+    },
+    "tyre_compound_navarra": {
+      "value": "unknown",
+      "status": "not measured"
+    },
+    "session_dates": {
+      "value": "from folder labels and the author",
+      "status": "utc_unix = 0 in every file; no wall clock exists in the data"
+    }
+  }
+}

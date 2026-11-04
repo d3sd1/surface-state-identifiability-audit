@@ -1,0 +1,5888 @@
+{
+  "seed": 1024,
+  "not_evaluable": [
+    {
+      "what": "detector.leave_one_session_out",
+      "reason": "day (a) contributes exactly one session, so holding that session out leaves a single-class training set and holding any other out leaves a single-class test set; no pooled out-of-fold AUC exists at session level. The frozen fold unit is the boot segment and that is what detector.loso.auc reports."
+    },
+    {
+      "what": "contrast.rank_criterion (the frozen PRIMARY criterion)",
+      "reason": "NOT EVALUABLE: the two damp corners of day (a) are not declared by corner number anywhere in the corpus. Reported as such; the fallback design below is what is executed."
+    }
+  ],
+  "result_schema": 3,
+  "_fingerprint": "69fb46d19c5a1324",
+  "corpus_episodes": {
+    "navarra": {
+      "by_session": {
+        "navarra-050926-tanda1": 96,
+        "navarra-050926-tandas2-4": 198,
+        "navarra_telemetry": 44
+      },
+      "by_day": {
+        "a": 44,
+        "b": 294
+      },
+      "by_session_day": {
+        "navarra-050926-tanda1|b": 96,
+        "navarra-050926-tandas2-4|b": 198,
+        "navarra_telemetry|a": 44
+      },
+      "indexed_by_day": {
+        "a": 26,
+        "b": 188
+      },
+      "unindexed_by_day": {
+        "a": 18,
+        "b": 106
+      },
+      "per_corner_per_day": {
+        "-1": {
+          "a": 18,
+          "b": 106
+        },
+        "0": {
+          "a": 2,
+          "b": 11
+        },
+        "1": {
+          "a": 2,
+          "b": 13
+        },
+        "2": {
+          "a": 2,
+          "b": 13
+        },
+        "3": {
+          "a": 3,
+          "b": 9
+        },
+        "4": {
+          "a": 1,
+          "b": 13
+        },
+        "5": {
+          "a": 0,
+          "b": 15
+        },
+        "6": {
+          "a": 4,
+          "b": 15
+        },
+        "7": {
+          "a": 0,
+          "b": 14
+        },
+        "8": {
+          "a": 3,
+          "b": 14
+        },
+        "9": {
+          "a": 7,
+          "b": 16
+        },
+        "10": {
+          "a": 1,
+          "b": 14
+        },
+        "11": {
+          "a": 0,
+          "b": 14
+        },
+        "12": {
+          "a": 0,
+          "b": 14
+        },
+        "13": {
+          "a": 1,
+          "b": 13
+        }
+      },
+      "total": 338,
+      "valid_fraction": 1.0
+    },
+    "talavera": {
+      "by_session": {
+        "tanda3-090826": 169,
+        "tanda4-090826": 53
+      },
+      "per_corner_per_session": {
+        "tanda3-090826|-1": 143,
+        "tanda3-090826|0": 6,
+        "tanda3-090826|1": 11,
+        "tanda3-090826|2": 2,
+        "tanda3-090826|3": 7,
+        "tanda4-090826|-1": 41,
+        "tanda4-090826|0": 4,
+        "tanda4-090826|1": 4,
+        "tanda4-090826|2": 1,
+        "tanda4-090826|3": 3
+      },
+      "total": 222
+    }
+  },
+  "cadence_control": {
+    "realisation": {
+      "seed": 1024,
+      "source_session": "navarra_telemetry",
+      "source_interval_count": 5283,
+      "source_interval_median_s": 0.9000000000005457,
+      "diagnostics": {
+        "navarra-050926-tanda1#2": {
+          "n_updates": 59,
+          "median_interval_s": 0.900000000000091,
+          "first_update_s": 37.13100051879883,
+          "last_update_s": 143.0310005187947
+        },
+        "navarra-050926-tanda1#3": {
+          "n_updates": 95,
+          "median_interval_s": 0.900000000000091,
+          "first_update_s": 1209.6309814453125,
+          "last_update_s": 1390.433981445312
+        },
+        "navarra-050926-tanda1#4": {
+          "n_updates": 38,
+          "median_interval_s": 1.699999999999818,
+          "first_update_s": 1618.8310546875,
+          "last_update_s": 1706.7430546874998
+        },
+        "navarra-050926-tanda1#5": {
+          "n_updates": 685,
+          "median_interval_s": 0.9000000000005457,
+          "first_update_s": 9.130999565124512,
+          "last_update_s": 1528.05499956512
+        },
+        "navarra-050926-tandas2-4#1": {
+          "n_updates": 422,
+          "median_interval_s": 1.699999999999818,
+          "first_update_s": 48.03099822998047,
+          "last_update_s": 1121.0999982299777
+        },
+        "navarra-050926-tandas2-4#2": {
+          "n_updates": 98,
+          "median_interval_s": 0.9000000000005457,
+          "first_update_s": 1354.73095703125,
+          "last_update_s": 1534.2249570312526
+        },
+        "navarra-050926-tandas2-4#3": {
+          "n_updates": 248,
+          "median_interval_s": 0.9000000000005457,
+          "first_update_s": 91.53099822998047,
+          "last_update_s": 687.2659982299731
+        },
+        "navarra-050926-tandas2-4#4": {
+          "n_updates": 160,
+          "median_interval_s": 1.6999999999999886,
+          "first_update_s": 1.3309999704360962,
+          "last_update_s": 365.92699997044144
+        },
+        "navarra-050926-tandas2-4#5": {
+          "n_updates": 371,
+          "median_interval_s": 0.9000000000005457,
+          "first_update_s": 10.130999565124512,
+          "last_update_s": 929.5339995651292
+        }
+      }
+    },
+    "corpus": {
+      "nominal": {
+        "total": 338,
+        "by_day": {
+          "a": 44,
+          "b": 294
+        },
+        "by_label": {
+          "0": 294,
+          "1": 44
+        },
+        "by_session": {
+          "navarra-050926-tanda1": 96,
+          "navarra-050926-tandas2-4": 198,
+          "navarra_telemetry": 44
+        },
+        "indexed": 214,
+        "unindexed": 124,
+        "valid": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "detector_retained": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "retained_groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "n_retained_groups": 9,
+        "duration_s": {
+          "mean": 7.536098742273432,
+          "median": 4.04998779296875,
+          "min": 1.0,
+          "max": 115.10000610351562
+        }
+      },
+      "grid_only": {
+        "total": 338,
+        "by_day": {
+          "a": 44,
+          "b": 294
+        },
+        "by_label": {
+          "0": 294,
+          "1": 44
+        },
+        "by_session": {
+          "navarra-050926-tanda1": 96,
+          "navarra-050926-tandas2-4": 198,
+          "navarra_telemetry": 44
+        },
+        "indexed": 214,
+        "unindexed": 124,
+        "valid": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "detector_retained": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "retained_groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "n_retained_groups": 9,
+        "duration_s": {
+          "mean": 7.536098742273432,
+          "median": 4.04998779296875,
+          "min": 1.0,
+          "max": 115.10000610351562
+        }
+      },
+      "roll_rate_matched": {
+        "total": 338,
+        "by_day": {
+          "a": 44,
+          "b": 294
+        },
+        "by_label": {
+          "0": 294,
+          "1": 44
+        },
+        "by_session": {
+          "navarra-050926-tanda1": 96,
+          "navarra-050926-tandas2-4": 198,
+          "navarra_telemetry": 44
+        },
+        "indexed": 214,
+        "unindexed": 124,
+        "valid": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "detector_retained": {
+          "total": 338,
+          "by_day": {
+            "a": 44,
+            "b": 294
+          },
+          "by_label": {
+            "0": 294,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 96,
+            "navarra-050926-tandas2-4": 198,
+            "navarra_telemetry": 44
+          }
+        },
+        "retained_groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "n_retained_groups": 9,
+        "duration_s": {
+          "mean": 7.536098742273432,
+          "median": 4.04998779296875,
+          "min": 1.0,
+          "max": 115.10000610351562
+        }
+      },
+      "resegmented": {
+        "total": 236,
+        "by_day": {
+          "a": 44,
+          "b": 192
+        },
+        "by_label": {
+          "0": 192,
+          "1": 44
+        },
+        "by_session": {
+          "navarra-050926-tanda1": 70,
+          "navarra-050926-tandas2-4": 122,
+          "navarra_telemetry": 44
+        },
+        "indexed": 133,
+        "unindexed": 103,
+        "valid": {
+          "total": 236,
+          "by_day": {
+            "a": 44,
+            "b": 192
+          },
+          "by_label": {
+            "0": 192,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 70,
+            "navarra-050926-tandas2-4": 122,
+            "navarra_telemetry": 44
+          }
+        },
+        "detector_retained": {
+          "total": 236,
+          "by_day": {
+            "a": 44,
+            "b": 192
+          },
+          "by_label": {
+            "0": 192,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 70,
+            "navarra-050926-tandas2-4": 122,
+            "navarra_telemetry": 44
+          }
+        },
+        "retained_groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "n_retained_groups": 9,
+        "duration_s": {
+          "mean": 11.192799776792526,
+          "median": 6.79998779296875,
+          "min": 1.5,
+          "max": 115.10000610351562
+        }
+      },
+      "combined": {
+        "total": 236,
+        "by_day": {
+          "a": 44,
+          "b": 192
+        },
+        "by_label": {
+          "0": 192,
+          "1": 44
+        },
+        "by_session": {
+          "navarra-050926-tanda1": 70,
+          "navarra-050926-tandas2-4": 122,
+          "navarra_telemetry": 44
+        },
+        "indexed": 133,
+        "unindexed": 103,
+        "valid": {
+          "total": 236,
+          "by_day": {
+            "a": 44,
+            "b": 192
+          },
+          "by_label": {
+            "0": 192,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 70,
+            "navarra-050926-tandas2-4": 122,
+            "navarra_telemetry": 44
+          }
+        },
+        "detector_retained": {
+          "total": 236,
+          "by_day": {
+            "a": 44,
+            "b": 192
+          },
+          "by_label": {
+            "0": 192,
+            "1": 44
+          },
+          "by_session": {
+            "navarra-050926-tanda1": 70,
+            "navarra-050926-tandas2-4": 122,
+            "navarra_telemetry": 44
+          }
+        },
+        "retained_groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "n_retained_groups": 9,
+        "duration_s": {
+          "mean": 11.192799776792526,
+          "median": 6.79998779296875,
+          "min": 1.5,
+          "max": 115.10000610351562
+        }
+      }
+    },
+    "episode_matching": {
+      "resegmented": {
+        "rule": {
+          "same_session": true,
+          "same_boot_id": true,
+          "same_roll_sign": true,
+          "minimum_temporal_iou": 0.5,
+          "maximum_midpoint_distance_s": 2.0,
+          "assignment": "Sort admissible pairs by descending temporal intersection-over-union, then ascending absolute midpoint distance, nominal row index and control row index; greedily retain a pair only when neither episode was already assigned. Leave all remaining episodes unmatched."
+        },
+        "n_nominal": 338,
+        "n_control": 236,
+        "n_matched": 127,
+        "n_unmatched_nominal": 211,
+        "n_unmatched_control": 109,
+        "unmatched_nominal_indices": [
+          44,
+          46,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          83,
+          84,
+          86,
+          87,
+          89,
+          90,
+          91,
+          92,
+          93,
+          95,
+          98,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          116,
+          117,
+          118,
+          120,
+          122,
+          124,
+          126,
+          127,
+          128,
+          130,
+          131,
+          132,
+          133,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          153,
+          154,
+          155,
+          156,
+          157,
+          159,
+          160,
+          161,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          173,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          182,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          206,
+          207,
+          208,
+          210,
+          214,
+          216,
+          217,
+          218,
+          219,
+          220,
+          222,
+          224,
+          227,
+          228,
+          229,
+          230,
+          231,
+          233,
+          236,
+          237,
+          238,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          253,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          265,
+          267,
+          268,
+          270,
+          271,
+          272,
+          273,
+          275,
+          277,
+          278,
+          279,
+          280,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          292,
+          293,
+          294,
+          297,
+          298,
+          299,
+          300,
+          301,
+          303,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          314,
+          315,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          331,
+          334,
+          335,
+          336,
+          337
+        ],
+        "unmatched_control_indices": [
+          44,
+          45,
+          49,
+          50,
+          51,
+          53,
+          54,
+          55,
+          58,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          75,
+          76,
+          77,
+          79,
+          80,
+          81,
+          83,
+          87,
+          88,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98,
+          100,
+          102,
+          105,
+          107,
+          108,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          122,
+          123,
+          125,
+          126,
+          131,
+          132,
+          135,
+          136,
+          137,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          153,
+          155,
+          160,
+          162,
+          164,
+          167,
+          168,
+          172,
+          175,
+          176,
+          177,
+          178,
+          179,
+          185,
+          186,
+          187,
+          189,
+          191,
+          193,
+          194,
+          195,
+          198,
+          200,
+          201,
+          202,
+          204,
+          205,
+          208,
+          209,
+          210,
+          211,
+          215,
+          216,
+          217,
+          218,
+          221,
+          225,
+          226,
+          227,
+          228,
+          229,
+          231,
+          234,
+          235
+        ],
+        "label_mismatches": 0,
+        "by_day": {
+          "a": {
+            "nominal": 44,
+            "control": 44,
+            "matched": 44
+          },
+          "b": {
+            "nominal": 294,
+            "control": 192,
+            "matched": 83
+          }
+        },
+        "matched_duration_delta_s": {
+          "mean": 0.29527337344612664,
+          "median": 0.0,
+          "mean_absolute": 0.666925289499478,
+          "min": -3.0999755859375,
+          "max": 4.800048828125
+        },
+        "pairs_file": "episode_matching_resegmented_seed_1024.csv",
+        "pairs_note": "one row per matched pair; written per seed because it is per-episode detail, not an aggregate quantity"
+      },
+      "combined": {
+        "rule": {
+          "same_session": true,
+          "same_boot_id": true,
+          "same_roll_sign": true,
+          "minimum_temporal_iou": 0.5,
+          "maximum_midpoint_distance_s": 2.0,
+          "assignment": "Sort admissible pairs by descending temporal intersection-over-union, then ascending absolute midpoint distance, nominal row index and control row index; greedily retain a pair only when neither episode was already assigned. Leave all remaining episodes unmatched."
+        },
+        "n_nominal": 338,
+        "n_control": 236,
+        "n_matched": 127,
+        "n_unmatched_nominal": 211,
+        "n_unmatched_control": 109,
+        "unmatched_nominal_indices": [
+          44,
+          46,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63,
+          64,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          83,
+          84,
+          86,
+          87,
+          89,
+          90,
+          91,
+          92,
+          93,
+          95,
+          98,
+          100,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          116,
+          117,
+          118,
+          120,
+          122,
+          124,
+          126,
+          127,
+          128,
+          130,
+          131,
+          132,
+          133,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          153,
+          154,
+          155,
+          156,
+          157,
+          159,
+          160,
+          161,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          173,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          182,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          206,
+          207,
+          208,
+          210,
+          214,
+          216,
+          217,
+          218,
+          219,
+          220,
+          222,
+          224,
+          227,
+          228,
+          229,
+          230,
+          231,
+          233,
+          236,
+          237,
+          238,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          253,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          265,
+          267,
+          268,
+          270,
+          271,
+          272,
+          273,
+          275,
+          277,
+          278,
+          279,
+          280,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          292,
+          293,
+          294,
+          297,
+          298,
+          299,
+          300,
+          301,
+          303,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          314,
+          315,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          331,
+          334,
+          335,
+          336,
+          337
+        ],
+        "unmatched_control_indices": [
+          44,
+          45,
+          49,
+          50,
+          51,
+          53,
+          54,
+          55,
+          58,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          72,
+          73,
+          75,
+          76,
+          77,
+          79,
+          80,
+          81,
+          83,
+          87,
+          88,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98,
+          100,
+          102,
+          105,
+          107,
+          108,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          122,
+          123,
+          125,
+          126,
+          131,
+          132,
+          135,
+          136,
+          137,
+          141,
+          142,
+          143,
+          145,
+          146,
+          147,
+          148,
+          153,
+          155,
+          160,
+          162,
+          164,
+          167,
+          168,
+          172,
+          175,
+          176,
+          177,
+          178,
+          179,
+          185,
+          186,
+          187,
+          189,
+          191,
+          193,
+          194,
+          195,
+          198,
+          200,
+          201,
+          202,
+          204,
+          205,
+          208,
+          209,
+          210,
+          211,
+          215,
+          216,
+          217,
+          218,
+          221,
+          225,
+          226,
+          227,
+          228,
+          229,
+          231,
+          234,
+          235
+        ],
+        "label_mismatches": 0,
+        "by_day": {
+          "a": {
+            "nominal": 44,
+            "control": 44,
+            "matched": 44
+          },
+          "b": {
+            "nominal": 294,
+            "control": 192,
+            "matched": 83
+          }
+        },
+        "matched_duration_delta_s": {
+          "mean": 0.29527337344612664,
+          "median": 0.0,
+          "mean_absolute": 0.666925289499478,
+          "min": -3.0999755859375,
+          "max": 4.800048828125
+        },
+        "pairs_file": "episode_matching_combined_seed_1024.csv",
+        "pairs_note": "one row per matched pair; written per seed because it is per-episode detail, not an aggregate quantity"
+      }
+    },
+    "feature_changes": {
+      "grid_only_fixed_corpus": {
+        "peak_abs_lean_deg": {
+          "n_pairs": 338,
+          "n_bit_identical": 72,
+          "n_value_identical_treating_nan_equal": 72,
+          "n_changed": 266,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 7.201216832790447,
+          "max_absolute_change": 55.49591733692949
+        },
+        "lean_rate_entry_dps": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 323,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "lean_rate_exit_dps": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 311,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "apex_min_speed_kmh": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "tbi_censored": {
+          "n_pairs": 338,
+          "n_bit_identical": 212,
+          "n_value_identical_treating_nan_equal": 212,
+          "n_changed": 126,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 129,
+          "mean_absolute_change": 0.21388609733285088,
+          "max_absolute_change": 0.7365068372806981
+        },
+        "lean_at_tps10_exit_deg": {
+          "n_pairs": 338,
+          "n_bit_identical": 239,
+          "n_value_identical_treating_nan_equal": 239,
+          "n_changed": 99,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 110,
+          "mean_absolute_change": 9.406720111279082,
+          "max_absolute_change": 47.22710968231377
+        },
+        "speed_ratio_dev": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "vert_acc_mean": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "vert_acc_p95": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "duration_s": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        }
+      },
+      "roll_rate_matched_fixed_corpus": {
+        "peak_abs_lean_deg": {
+          "n_pairs": 338,
+          "n_bit_identical": 72,
+          "n_value_identical_treating_nan_equal": 72,
+          "n_changed": 266,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 7.201216832790447,
+          "max_absolute_change": 55.49591733692949
+        },
+        "lean_rate_entry_dps": {
+          "n_pairs": 338,
+          "n_bit_identical": 44,
+          "n_value_identical_treating_nan_equal": 44,
+          "n_changed": 294,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 36,
+          "mean_absolute_change": 0.16900484059634094,
+          "max_absolute_change": 3.1714507332277737
+        },
+        "lean_rate_exit_dps": {
+          "n_pairs": 338,
+          "n_bit_identical": 44,
+          "n_value_identical_treating_nan_equal": 44,
+          "n_changed": 294,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 24,
+          "mean_absolute_change": 0.48065840089360173,
+          "max_absolute_change": 3.647746476097389
+        },
+        "apex_min_speed_kmh": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "tbi_censored": {
+          "n_pairs": 338,
+          "n_bit_identical": 212,
+          "n_value_identical_treating_nan_equal": 212,
+          "n_changed": 126,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 129,
+          "mean_absolute_change": 0.21388609733285088,
+          "max_absolute_change": 0.7365068372806981
+        },
+        "lean_at_tps10_exit_deg": {
+          "n_pairs": 338,
+          "n_bit_identical": 239,
+          "n_value_identical_treating_nan_equal": 239,
+          "n_changed": 99,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 110,
+          "mean_absolute_change": 9.406720111279082,
+          "max_absolute_change": 47.22710968231377
+        },
+        "speed_ratio_dev": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "vert_acc_mean": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "vert_acc_p95": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        },
+        "duration_s": {
+          "n_pairs": 338,
+          "n_bit_identical": 338,
+          "n_value_identical_treating_nan_equal": 338,
+          "n_changed": 0,
+          "bit_identical": true,
+          "value_identical_treating_nan_equal": true,
+          "n_finite_pairs": 338,
+          "mean_absolute_change": 0.0,
+          "max_absolute_change": 0.0
+        }
+      },
+      "resegmented_matched_episodes": {
+        "peak_abs_lean_deg": {
+          "n_pairs": 127,
+          "n_bit_identical": 58,
+          "n_value_identical_treating_nan_equal": 58,
+          "n_changed": 69,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 2.4181586497454557,
+          "max_absolute_change": 29.900208651311274
+        },
+        "lean_rate_entry_dps": {
+          "n_pairs": 127,
+          "n_bit_identical": 53,
+          "n_value_identical_treating_nan_equal": 53,
+          "n_changed": 74,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 112,
+          "mean_absolute_change": 2.7258082332701994,
+          "max_absolute_change": 27.78049623975678
+        },
+        "lean_rate_exit_dps": {
+          "n_pairs": 127,
+          "n_bit_identical": 51,
+          "n_value_identical_treating_nan_equal": 51,
+          "n_changed": 76,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 100,
+          "mean_absolute_change": 6.2836876156772625,
+          "max_absolute_change": 35.73142884826377
+        },
+        "apex_min_speed_kmh": {
+          "n_pairs": 127,
+          "n_bit_identical": 80,
+          "n_value_identical_treating_nan_equal": 80,
+          "n_changed": 47,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 2.195149489275114,
+          "max_absolute_change": 24.407997131347656
+        },
+        "tbi_censored": {
+          "n_pairs": 127,
+          "n_bit_identical": 90,
+          "n_value_identical_treating_nan_equal": 90,
+          "n_changed": 37,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 33,
+          "mean_absolute_change": 0.12909267697269028,
+          "max_absolute_change": 0.4967670687330439
+        },
+        "lean_at_tps10_exit_deg": {
+          "n_pairs": 127,
+          "n_bit_identical": 82,
+          "n_value_identical_treating_nan_equal": 82,
+          "n_changed": 45,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 36,
+          "mean_absolute_change": 5.465271073264204,
+          "max_absolute_change": 25.499583396971648
+        },
+        "speed_ratio_dev": {
+          "n_pairs": 127,
+          "n_bit_identical": 51,
+          "n_value_identical_treating_nan_equal": 51,
+          "n_changed": 76,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.0019237922401878777,
+          "max_absolute_change": 0.02278447151184082
+        },
+        "vert_acc_mean": {
+          "n_pairs": 127,
+          "n_bit_identical": 45,
+          "n_value_identical_treating_nan_equal": 45,
+          "n_changed": 82,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.2870772053876261,
+          "max_absolute_change": 1.2808609008789062
+        },
+        "vert_acc_p95": {
+          "n_pairs": 127,
+          "n_bit_identical": 55,
+          "n_value_identical_treating_nan_equal": 55,
+          "n_changed": 72,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.1141653060913086,
+          "max_absolute_change": 2.322000503540039
+        },
+        "duration_s": {
+          "n_pairs": 127,
+          "n_bit_identical": 48,
+          "n_value_identical_treating_nan_equal": 48,
+          "n_changed": 79,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.666925289499478,
+          "max_absolute_change": 4.800048828125
+        }
+      },
+      "combined_matched_episodes": {
+        "peak_abs_lean_deg": {
+          "n_pairs": 127,
+          "n_bit_identical": 58,
+          "n_value_identical_treating_nan_equal": 58,
+          "n_changed": 69,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 2.4181586497454557,
+          "max_absolute_change": 29.900208651311274
+        },
+        "lean_rate_entry_dps": {
+          "n_pairs": 127,
+          "n_bit_identical": 44,
+          "n_value_identical_treating_nan_equal": 44,
+          "n_changed": 83,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 45,
+          "mean_absolute_change": 0.5423675007834425,
+          "max_absolute_change": 3.7303372239070978
+        },
+        "lean_rate_exit_dps": {
+          "n_pairs": 127,
+          "n_bit_identical": 44,
+          "n_value_identical_treating_nan_equal": 44,
+          "n_changed": 83,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 33,
+          "mean_absolute_change": 2.5652361164303192,
+          "max_absolute_change": 11.938791229843673
+        },
+        "apex_min_speed_kmh": {
+          "n_pairs": 127,
+          "n_bit_identical": 80,
+          "n_value_identical_treating_nan_equal": 80,
+          "n_changed": 47,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 2.195149489275114,
+          "max_absolute_change": 24.407997131347656
+        },
+        "tbi_censored": {
+          "n_pairs": 127,
+          "n_bit_identical": 90,
+          "n_value_identical_treating_nan_equal": 90,
+          "n_changed": 37,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 33,
+          "mean_absolute_change": 0.12909267697269028,
+          "max_absolute_change": 0.4967670687330439
+        },
+        "lean_at_tps10_exit_deg": {
+          "n_pairs": 127,
+          "n_bit_identical": 82,
+          "n_value_identical_treating_nan_equal": 82,
+          "n_changed": 45,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 36,
+          "mean_absolute_change": 5.465271073264204,
+          "max_absolute_change": 25.499583396971648
+        },
+        "speed_ratio_dev": {
+          "n_pairs": 127,
+          "n_bit_identical": 51,
+          "n_value_identical_treating_nan_equal": 51,
+          "n_changed": 76,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.0019237922401878777,
+          "max_absolute_change": 0.02278447151184082
+        },
+        "vert_acc_mean": {
+          "n_pairs": 127,
+          "n_bit_identical": 45,
+          "n_value_identical_treating_nan_equal": 45,
+          "n_changed": 82,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.2870772053876261,
+          "max_absolute_change": 1.2808609008789062
+        },
+        "vert_acc_p95": {
+          "n_pairs": 127,
+          "n_bit_identical": 55,
+          "n_value_identical_treating_nan_equal": 55,
+          "n_changed": 72,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.1141653060913086,
+          "max_absolute_change": 2.322000503540039
+        },
+        "duration_s": {
+          "n_pairs": 127,
+          "n_bit_identical": 48,
+          "n_value_identical_treating_nan_equal": 48,
+          "n_changed": 79,
+          "bit_identical": false,
+          "value_identical_treating_nan_equal": false,
+          "n_finite_pairs": 127,
+          "mean_absolute_change": 0.666925289499478,
+          "max_absolute_change": 4.800048828125
+        }
+      }
+    },
+    "estimands": {
+      "grid_only": "Fixed nominal episode corpus. Replace the day-(b) 10 Hz roll grid during feature construction, but retain native roll updates for the two roll-rate features. This is the original partial control.",
+      "roll_rate_matched": "Fixed nominal episode corpus. Apply the grid-only substitution and also calculate both roll-rate features from the same synthetic decimated update stream.",
+      "resegmented": "Pass the cadence-matched 10 Hz roll trace into lap-period estimation, reference-template construction, phase alignment and episode extraction before calculating every feature on the resulting corpus. Retain native roll updates for roll-rate calculation so this isolates the corpus-changing estimand.",
+      "combined": "Use the resegmented corpus and calculate the two roll-rate features from the same synthetic decimated update stream. This combines the corpus-changing and update-flow estimands."
+    }
+  },
+  "detector_nominal": {
+    "status": "ok",
+    "n_episodes": 338,
+    "n_episodes_positive": 44,
+    "n_groups": 9,
+    "groups": [
+      "navarra-050926-tanda1#5",
+      "navarra-050926-tandas2-4#1",
+      "navarra-050926-tandas2-4#2",
+      "navarra-050926-tandas2-4#3",
+      "navarra-050926-tandas2-4#4",
+      "navarra-050926-tandas2-4#5",
+      "navarra_telemetry#11",
+      "navarra_telemetry#12",
+      "navarra_telemetry#7"
+    ],
+    "threshold_per_fold": [
+      0.4201,
+      0.4128,
+      0.4311,
+      0.4555,
+      0.4148,
+      0.1293,
+      0.1421,
+      0.5375,
+      0.177
+    ],
+    "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+    "C_per_fold": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      10.0,
+      10.0,
+      0.1,
+      10.0
+    ],
+    "p_ref_bar_per_fold": [
+      47.509979248046875,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332
+    ],
+    "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+    "AUC": 0.9895640074211502,
+    "AUC_ci95": [
+      0.9851633372997133,
+      0.999673185892698
+    ],
+    "balanced_accuracy": 0.9636672850958565,
+    "balanced_accuracy_ci95": [
+      0.9441047992536826,
+      1.0
+    ],
+    "brier": 0.022045386690148158,
+    "brier_ci95": [
+      0.0068576274890786776,
+      0.040521176767103484
+    ],
+    "reliability": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.2,
+        "n": 276,
+        "mean_predicted": 0.01532581762565868,
+        "observed_frequency": 0.007246376811594203
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.4,
+        "n": 15,
+        "mean_predicted": 0.26870733747364056,
+        "observed_frequency": 0.06666666666666667
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.6000000000000001,
+        "n": 2,
+        "mean_predicted": 0.4682331285550274,
+        "observed_frequency": 0.0
+      },
+      {
+        "bin_lo": 0.6000000000000001,
+        "bin_hi": 0.8,
+        "n": 3,
+        "mean_predicted": 0.7271961524855511,
+        "observed_frequency": 0.6666666666666666
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 1.0,
+        "n": 42,
+        "mean_predicted": 0.9811152098179935,
+        "observed_frequency": 0.9285714285714286
+      }
+    ],
+    "fold_unit": "boot segment (group = session#boot_id)",
+    "reading": "DAY discrimination, not surface detection: with one damp day in the corpus, day and surface are the same factor"
+  },
+  "per_corner_evidence": {
+    "per_corner": {
+      "0": {
+        "n_day_a": 2,
+        "n_day_b": 11,
+        "mean_model_score_day_a": 0.9980621880623545,
+        "mean_model_score_day_b": 0.02707305821721849,
+        "within_corner_auc": 1.0
+      },
+      "1": {
+        "n_day_a": 2,
+        "n_day_b": 13,
+        "mean_model_score_day_a": 0.9970612750996328,
+        "mean_model_score_day_b": 0.009432217877863424,
+        "within_corner_auc": 1.0
+      },
+      "2": {
+        "n_day_a": 2,
+        "n_day_b": 13,
+        "mean_model_score_day_a": 0.9725960101462081,
+        "mean_model_score_day_b": 0.06848041214606661,
+        "within_corner_auc": 1.0
+      },
+      "3": {
+        "n_day_a": 3,
+        "n_day_b": 9,
+        "mean_model_score_day_a": 0.9884314333400687,
+        "mean_model_score_day_b": 0.0871865819693087,
+        "within_corner_auc": 1.0
+      },
+      "4": {
+        "n_day_a": 1,
+        "n_day_b": 13,
+        "mean_model_score_day_a": 0.9998871878636915,
+        "mean_model_score_day_b": 0.02167912903285416,
+        "within_corner_auc": null
+      },
+      "5": {
+        "n_day_a": 0,
+        "n_day_b": 15,
+        "mean_model_score_day_a": null,
+        "mean_model_score_day_b": 0.00869661502395887,
+        "within_corner_auc": null
+      },
+      "6": {
+        "n_day_a": 4,
+        "n_day_b": 15,
+        "mean_model_score_day_a": 0.9435252860188621,
+        "mean_model_score_day_b": 0.001040246535927994,
+        "within_corner_auc": 1.0
+      },
+      "7": {
+        "n_day_a": 0,
+        "n_day_b": 14,
+        "mean_model_score_day_a": null,
+        "mean_model_score_day_b": 0.020917788457229736,
+        "within_corner_auc": null
+      },
+      "8": {
+        "n_day_a": 3,
+        "n_day_b": 14,
+        "mean_model_score_day_a": 0.9772877276524361,
+        "mean_model_score_day_b": 0.009044598313281985,
+        "within_corner_auc": 1.0
+      },
+      "9": {
+        "n_day_a": 7,
+        "n_day_b": 16,
+        "mean_model_score_day_a": 0.9993715093314294,
+        "mean_model_score_day_b": 0.007331602894864864,
+        "within_corner_auc": 1.0
+      },
+      "10": {
+        "n_day_a": 1,
+        "n_day_b": 14,
+        "mean_model_score_day_a": 0.999999999410895,
+        "mean_model_score_day_b": 0.0005909957411842469,
+        "within_corner_auc": null
+      },
+      "11": {
+        "n_day_a": 0,
+        "n_day_b": 14,
+        "mean_model_score_day_a": null,
+        "mean_model_score_day_b": 0.01606167029609629,
+        "within_corner_auc": null
+      },
+      "12": {
+        "n_day_a": 0,
+        "n_day_b": 14,
+        "mean_model_score_day_a": null,
+        "mean_model_score_day_b": 0.00024051172117140745,
+        "within_corner_auc": null
+      },
+      "13": {
+        "n_day_a": 1,
+        "n_day_b": 13,
+        "mean_model_score_day_a": 0.9998680691081373,
+        "mean_model_score_day_b": 0.04904770535273457,
+        "within_corner_auc": null
+      }
+    },
+    "n_corners_with_both_days": 7,
+    "within_corner_auc_spread": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "interpretation": "evidence spread evenly over corners is evidence that the detector learned the day, not a localised surface state"
+  },
+  "detector_true_loso": {
+    "status": "not evaluable",
+    "reason": "day (a) contributes exactly one session, so holding that session out leaves a single-class training set and holding any other out leaves a single-class test set; no pooled out-of-fold AUC exists at session level. The frozen fold unit is the boot segment and that is what detector.loso.auc reports.",
+    "sessions_per_class": {
+      "1": 1,
+      "0": 2
+    }
+  },
+  "detector_cadence_controls": {
+    "grid_only": {
+      "status": "ok",
+      "n_episodes": 338,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.5325,
+        0.522,
+        0.4789,
+        0.4172,
+        0.4763,
+        0.4967,
+        0.2714,
+        0.5215,
+        0.4616
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1,
+        0.1
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.9924242424242424,
+      "AUC_ci95": [
+        0.9811327635494987,
+        1.0
+      ],
+      "balanced_accuracy": 0.9750309214594929,
+      "balanced_accuracy_ci95": [
+        0.9609970129960008,
+        0.9959078995692965
+      ],
+      "brier": 0.023612314725550827,
+      "brier_ci95": [
+        0.007695470690906465,
+        0.041671071970643896
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 274,
+          "mean_predicted": 0.019771900457034815,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 9,
+          "mean_predicted": 0.29361417608880863,
+          "observed_frequency": 0.1111111111111111
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 6,
+          "mean_predicted": 0.46665188847133593,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 10,
+          "mean_predicted": 0.7027894346291713,
+          "observed_frequency": 0.7
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 39,
+          "mean_predicted": 0.9311825557706601,
+          "observed_frequency": 0.9230769230769231
+        }
+      ],
+      "delta_AUC_vs_nominal": -0.002860235003092182,
+      "estimand": "Fixed nominal episode corpus. Replace the day-(b) 10 Hz roll grid during feature construction, but retain native roll updates for the two roll-rate features. This is the original partial control."
+    },
+    "roll_rate_matched": {
+      "status": "ok",
+      "n_episodes": 338,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.6014,
+        0.5537,
+        0.5819,
+        0.5826,
+        0.5716,
+        0.705,
+        0.1885,
+        0.5995,
+        0.0635
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        10.0,
+        1.0,
+        10.0
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.9907235621521335,
+      "AUC_ci95": [
+        0.9842740727100732,
+        0.9997081184182247
+      ],
+      "balanced_accuracy": 0.9784322820037106,
+      "balanced_accuracy_ci95": [
+        0.967974478736978,
+        0.9964349037487336
+      ],
+      "brier": 0.024090203536099426,
+      "brier_ci95": [
+        0.011155646073762125,
+        0.040501680740585765
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 274,
+          "mean_predicted": 0.02642680786859302,
+          "observed_frequency": 0.0036496350364963502
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 9,
+          "mean_predicted": 0.2828348645396585,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 8,
+          "mean_predicted": 0.5051141608555197,
+          "observed_frequency": 0.125
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 5,
+          "mean_predicted": 0.7068922728849423,
+          "observed_frequency": 0.4
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 42,
+          "mean_predicted": 0.9848962596069885,
+          "observed_frequency": 0.9523809523809523
+        }
+      ],
+      "delta_AUC_vs_nominal": -0.001159554730983281,
+      "estimand": "Fixed nominal episode corpus. Apply the grid-only substitution and also calculate both roll-rate features from the same synthetic decimated update stream."
+    },
+    "resegmented": {
+      "status": "ok",
+      "n_episodes": 236,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.4269,
+        0.2553,
+        0.3222,
+        0.3663,
+        0.2534,
+        0.315,
+        0.3705,
+        0.3638,
+        0.3939
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.95703125,
+      "AUC_ci95": [
+        0.9440336435178821,
+        0.9816880769397455
+      ],
+      "balanced_accuracy": 0.8982007575757576,
+      "balanced_accuracy_ci95": [
+        0.8689137084838603,
+        0.9706947996589941
+      ],
+      "brier": 0.0745711606763639,
+      "brier_ci95": [
+        0.04748046729266722,
+        0.09141095497572765
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 158,
+          "mean_predicted": 0.030706620413808044,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 14,
+          "mean_predicted": 0.2928614949632568,
+          "observed_frequency": 0.21428571428571427
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 16,
+          "mean_predicted": 0.4912963897536986,
+          "observed_frequency": 0.4375
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 11,
+          "mean_predicted": 0.6943843854903474,
+          "observed_frequency": 0.45454545454545453
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 37,
+          "mean_predicted": 0.9474826862505581,
+          "observed_frequency": 0.7837837837837838
+        }
+      ],
+      "delta_AUC_vs_nominal": 0.03253275742115025,
+      "estimand": "Pass the cadence-matched 10 Hz roll trace into lap-period estimation, reference-template construction, phase alignment and episode extraction before calculating every feature on the resulting corpus. Retain native roll updates for roll-rate calculation so this isolates the corpus-changing estimand."
+    },
+    "combined": {
+      "status": "ok",
+      "n_episodes": 236,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.3884,
+        0.374,
+        0.3103,
+        0.3378,
+        0.2991,
+        0.3569,
+        0.4067,
+        0.2328,
+        0.3931
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        1.0,
+        10.0,
+        10.0,
+        1.0,
+        1.0,
+        1.0,
+        0.1,
+        1.0,
+        0.1
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.9583333333333334,
+      "AUC_ci95": [
+        0.9433379033760226,
+        0.9838554903877484
+      ],
+      "balanced_accuracy": 0.9060132575757576,
+      "balanced_accuracy_ci95": [
+        0.8852874634754115,
+        0.959721568165764
+      ],
+      "brier": 0.07368694092741415,
+      "brier_ci95": [
+        0.04988039675425105,
+        0.09199325423088019
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 149,
+          "mean_predicted": 0.04565989843915925,
+          "observed_frequency": 0.0
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 25,
+          "mean_predicted": 0.2795159320057384,
+          "observed_frequency": 0.16
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 19,
+          "mean_predicted": 0.4949804469201889,
+          "observed_frequency": 0.5263157894736842
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 14,
+          "mean_predicted": 0.704577639162527,
+          "observed_frequency": 0.42857142857142855
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 29,
+          "mean_predicted": 0.934861464928705,
+          "observed_frequency": 0.8275862068965517
+        }
+      ],
+      "delta_AUC_vs_nominal": 0.03123067408781688,
+      "estimand": "Use the resegmented corpus and calculate the two roll-rate features from the same synthetic decimated update stream. This combines the corpus-changing and update-flow estimands."
+    }
+  },
+  "detector_cadence_matched": {
+    "status": "ok",
+    "n_episodes": 338,
+    "n_episodes_positive": 44,
+    "n_groups": 9,
+    "groups": [
+      "navarra-050926-tanda1#5",
+      "navarra-050926-tandas2-4#1",
+      "navarra-050926-tandas2-4#2",
+      "navarra-050926-tandas2-4#3",
+      "navarra-050926-tandas2-4#4",
+      "navarra-050926-tandas2-4#5",
+      "navarra_telemetry#11",
+      "navarra_telemetry#12",
+      "navarra_telemetry#7"
+    ],
+    "threshold_per_fold": [
+      0.5325,
+      0.522,
+      0.4789,
+      0.4172,
+      0.4763,
+      0.4967,
+      0.2714,
+      0.5215,
+      0.4616
+    ],
+    "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+    "C_per_fold": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.1,
+      0.1
+    ],
+    "p_ref_bar_per_fold": [
+      47.509979248046875,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332
+    ],
+    "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+    "AUC": 0.9924242424242424,
+    "AUC_ci95": [
+      0.9811327635494987,
+      1.0
+    ],
+    "balanced_accuracy": 0.9750309214594929,
+    "balanced_accuracy_ci95": [
+      0.9609970129960008,
+      0.9959078995692965
+    ],
+    "brier": 0.023612314725550827,
+    "brier_ci95": [
+      0.007695470690906465,
+      0.041671071970643896
+    ],
+    "reliability": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.2,
+        "n": 274,
+        "mean_predicted": 0.019771900457034815,
+        "observed_frequency": 0.0
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.4,
+        "n": 9,
+        "mean_predicted": 0.29361417608880863,
+        "observed_frequency": 0.1111111111111111
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.6000000000000001,
+        "n": 6,
+        "mean_predicted": 0.46665188847133593,
+        "observed_frequency": 0.0
+      },
+      {
+        "bin_lo": 0.6000000000000001,
+        "bin_hi": 0.8,
+        "n": 10,
+        "mean_predicted": 0.7027894346291713,
+        "observed_frequency": 0.7
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 1.0,
+        "n": 39,
+        "mean_predicted": 0.9311825557706601,
+        "observed_frequency": 0.9230769230769231
+      }
+    ],
+    "delta_AUC_vs_nominal": -0.002860235003092182,
+    "estimand": "Fixed nominal episode corpus. Replace the day-(b) 10 Hz roll grid during feature construction, but retain native roll updates for the two roll-rate features. This is the original partial control."
+  },
+  "detector_baselines": {
+    "majority_class": {
+      "AUC": 0.5,
+      "balanced_accuracy": 0.5,
+      "brier": 0.11323132943524383,
+      "note": "predicts the majority class for every episode"
+    },
+    "best_single_feature_score": {
+      "status": "ok",
+      "AUC": 0.8141233766233766,
+      "features_chosen_per_fold": [
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps"
+      ],
+      "feature_selection_counts": {
+        "lean_rate_entry_dps": 5,
+        "lean_rate_exit_dps": 4
+      },
+      "n_folds_scored": 9,
+      "feature_selected_in_every_fold": null,
+      "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+    },
+    "best_single_feature_threshold": {
+      "status": "ok",
+      "AUC": 0.8141233766233766,
+      "features_chosen_per_fold": [
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps"
+      ],
+      "feature_selection_counts": {
+        "lean_rate_entry_dps": 5,
+        "lean_rate_exit_dps": 4
+      },
+      "n_folds_scored": 9,
+      "feature_selected_in_every_fold": null,
+      "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set",
+      "compatibility_note": "legacy key; this is a continuous score, not a binary threshold classifier"
+    },
+    "permuted_features": {
+      "AUC_mean": 0.4199791280148423,
+      "AUC_std": 0.11504748934633703,
+      "n_repeats": 20,
+      "note": "feature rows shuffled across episodes; the label structure is untouched"
+    },
+    "permuted_day_labels_by_segment": {
+      "AUC_mean": 0.4097418149332025,
+      "AUC_std": 0.16058541580649865,
+      "AUC_p95": 0.581582934568089,
+      "n_repeats": 50,
+      "p_value": 0.02,
+      "note": "day labels permuted over whole boot segments; this is the null the cluster structure actually allows"
+    },
+    "missingness_only": {
+      "status": "ok",
+      "n_episodes": 338,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.3491,
+        0.3652,
+        0.31,
+        0.3272,
+        0.3201,
+        0.3272,
+        0.3241,
+        0.2873,
+        0.3939
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.9255565862708721,
+      "AUC_ci95": [
+        0.5996452702702703,
+        0.983124220725096
+      ],
+      "balanced_accuracy": 0.8863636363636364,
+      "balanced_accuracy_ci95": [
+        0.7,
+        0.9242424242424243
+      ],
+      "brier": 0.06187736584763503,
+      "brier_ci95": [
+        0.050183405438389214,
+        0.09551365091499012
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 128,
+          "mean_predicted": 0.1015214266134371,
+          "observed_frequency": 0.015625
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 176,
+          "mean_predicted": 0.2858533669778561,
+          "observed_frequency": 0.045454545454545456
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 2,
+          "mean_predicted": 0.403350984385746,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_frequency": null
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 32,
+          "mean_predicted": 0.9971939288777572,
+          "observed_frequency": 1.0
+        }
+      ],
+      "missing_fraction_overall": {
+        "peak_abs_lean_deg": 0.0,
+        "lean_rate_entry_dps": 0.04437869822485207,
+        "lean_rate_exit_dps": 0.07988165680473373,
+        "apex_min_speed_kmh": 0.0,
+        "tbi_censored": 0.6183431952662722,
+        "lean_at_tps10_exit_deg": 0.6745562130177515,
+        "speed_ratio_dev": 0.0,
+        "vert_acc_mean": 0.0,
+        "vert_acc_p95": 0.0,
+        "duration_s": 0.0
+      },
+      "missing_fraction_by_day": {
+        "a": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.3409090909090909,
+          "lean_rate_exit_dps": 0.6136363636363636,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.9318181818181818,
+          "lean_at_tps10_exit_deg": 0.75,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "b": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.0,
+          "lean_rate_exit_dps": 0.0,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.5714285714285714,
+          "lean_at_tps10_exit_deg": 0.6632653061224489,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        }
+      },
+      "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+    },
+    "_bootstrap_note": "The nested refits of permuted_features and permuted_day_labels_by_segment are run with the cluster bootstrap switched off; their point estimates are unaffected and no interval from them is reported. missingness_only is recomputed separately with the full configured bootstrap because it is a headline number."
+  },
+  "detector_baselines_cadence_controls": {
+    "grid_only": {
+      "missingness_only": {
+        "status": "ok",
+        "n_episodes": 338,
+        "n_episodes_positive": 44,
+        "n_groups": 9,
+        "groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "threshold_per_fold": [
+          0.3491,
+          0.3652,
+          0.31,
+          0.3272,
+          0.3201,
+          0.3272,
+          0.3241,
+          0.2873,
+          0.3939
+        ],
+        "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+        "C_per_fold": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "p_ref_bar_per_fold": [
+          47.509979248046875,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332
+        ],
+        "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+        "AUC": 0.9255565862708721,
+        "AUC_ci95": [
+          0.5996452702702703,
+          0.983124220725096
+        ],
+        "balanced_accuracy": 0.8863636363636364,
+        "balanced_accuracy_ci95": [
+          0.7,
+          0.9242424242424243
+        ],
+        "brier": 0.06187736584763503,
+        "brier_ci95": [
+          0.050183405438389214,
+          0.09551365091499012
+        ],
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.2,
+            "n": 128,
+            "mean_predicted": 0.1015214266134371,
+            "observed_frequency": 0.015625
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.4,
+            "n": 176,
+            "mean_predicted": 0.2858533669778561,
+            "observed_frequency": 0.045454545454545456
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.6000000000000001,
+            "n": 2,
+            "mean_predicted": 0.403350984385746,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.8,
+            "n": 0,
+            "mean_predicted": null,
+            "observed_frequency": null
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 1.0,
+            "n": 32,
+            "mean_predicted": 0.9971939288777572,
+            "observed_frequency": 1.0
+          }
+        ],
+        "missing_fraction_overall": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.04437869822485207,
+          "lean_rate_exit_dps": 0.07988165680473373,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.6183431952662722,
+          "lean_at_tps10_exit_deg": 0.6745562130177515,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "missing_fraction_by_day": {
+          "a": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.3409090909090909,
+            "lean_rate_exit_dps": 0.6136363636363636,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.9318181818181818,
+            "lean_at_tps10_exit_deg": 0.75,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          },
+          "b": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.0,
+            "lean_rate_exit_dps": 0.0,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.5714285714285714,
+            "lean_at_tps10_exit_deg": 0.6632653061224489,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          }
+        },
+        "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+      },
+      "best_single_feature_score": {
+        "status": "ok",
+        "AUC": 0.8141233766233766,
+        "features_chosen_per_fold": [
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_exit_dps",
+          "lean_rate_exit_dps",
+          "lean_rate_exit_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_exit_dps",
+          "lean_rate_entry_dps"
+        ],
+        "feature_selection_counts": {
+          "lean_rate_entry_dps": 5,
+          "lean_rate_exit_dps": 4
+        },
+        "n_folds_scored": 9,
+        "feature_selected_in_every_fold": null,
+        "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+      }
+    },
+    "roll_rate_matched": {
+      "missingness_only": {
+        "status": "ok",
+        "n_episodes": 338,
+        "n_episodes_positive": 44,
+        "n_groups": 9,
+        "groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "threshold_per_fold": [
+          0.2969,
+          0.3203,
+          0.3229,
+          0.317,
+          0.3079,
+          0.3191,
+          0.3209,
+          0.3158,
+          0.48
+        ],
+        "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+        "C_per_fold": [
+          10.0,
+          1.0,
+          10.0,
+          1.0,
+          10.0,
+          10.0,
+          1.0,
+          10.0,
+          10.0
+        ],
+        "p_ref_bar_per_fold": [
+          47.509979248046875,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332
+        ],
+        "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+        "AUC": 0.9191403834260976,
+        "AUC_ci95": [
+          0.9009841506708329,
+          0.9678946270341916
+        ],
+        "balanced_accuracy": 0.7349257884972171,
+        "balanced_accuracy_ci95": [
+          0.6154084876500782,
+          0.8482181903170886
+        ],
+        "brier": 0.08964664276085389,
+        "brier_ci95": [
+          0.06736070972578213,
+          0.127194276892281
+        ],
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.2,
+            "n": 123,
+            "mean_predicted": 0.012222236862021679,
+            "observed_frequency": 0.024390243902439025
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.4,
+            "n": 168,
+            "mean_predicted": 0.2853734605909991,
+            "observed_frequency": 0.047619047619047616
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.6000000000000001,
+            "n": 7,
+            "mean_predicted": 0.46295898427713666,
+            "observed_frequency": 0.5714285714285714
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.8,
+            "n": 3,
+            "mean_predicted": 0.6404376980440613,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 1.0,
+            "n": 37,
+            "mean_predicted": 0.9682430049149001,
+            "observed_frequency": 0.7837837837837838
+          }
+        ],
+        "missing_fraction_overall": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.893491124260355,
+          "lean_rate_exit_dps": 0.9289940828402367,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.6183431952662722,
+          "lean_at_tps10_exit_deg": 0.6745562130177515,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "missing_fraction_by_day": {
+          "a": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.3409090909090909,
+            "lean_rate_exit_dps": 0.6136363636363636,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.9318181818181818,
+            "lean_at_tps10_exit_deg": 0.75,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          },
+          "b": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.9761904761904762,
+            "lean_rate_exit_dps": 0.9761904761904762,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.5714285714285714,
+            "lean_at_tps10_exit_deg": 0.6632653061224489,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          }
+        },
+        "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+      },
+      "best_single_feature_score": {
+        "status": "ok",
+        "AUC": 0.4153138528138528,
+        "features_chosen_per_fold": [
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps"
+        ],
+        "feature_selection_counts": {
+          "lean_rate_entry_dps": 9
+        },
+        "n_folds_scored": 9,
+        "feature_selected_in_every_fold": "lean_rate_entry_dps",
+        "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+      }
+    },
+    "resegmented": {
+      "missingness_only": {
+        "status": "ok",
+        "n_episodes": 236,
+        "n_episodes_positive": 44,
+        "n_groups": 9,
+        "groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "threshold_per_fold": [
+          0.4331,
+          0.3842,
+          0.3714,
+          0.4766,
+          0.471,
+          0.382,
+          0.3632,
+          0.3571,
+          0.5242
+        ],
+        "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+        "C_per_fold": [
+          1.0,
+          1.0,
+          1.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          1.0,
+          1.0
+        ],
+        "p_ref_bar_per_fold": [
+          47.509979248046875,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332
+        ],
+        "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+        "AUC": 0.9308712121212122,
+        "AUC_ci95": [
+          0.6268301855256562,
+          0.9852594477594477
+        ],
+        "balanced_accuracy": 0.8584280303030303,
+        "balanced_accuracy_ci95": [
+          0.69398947139911,
+          0.8900254548228913
+        ],
+        "brier": 0.07555167071365754,
+        "brier_ci95": [
+          0.06311794069089205,
+          0.10867694737976799
+        ],
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.2,
+            "n": 111,
+            "mean_predicted": 0.07469774313050741,
+            "observed_frequency": 0.018018018018018018
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.4,
+            "n": 85,
+            "mean_predicted": 0.3572967226423141,
+            "observed_frequency": 0.047058823529411764
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.6000000000000001,
+            "n": 6,
+            "mean_predicted": 0.46669951299139756,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.8,
+            "n": 1,
+            "mean_predicted": 0.7784257342268598,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 1.0,
+            "n": 33,
+            "mean_predicted": 0.9703593415658621,
+            "observed_frequency": 0.9393939393939394
+          }
+        ],
+        "missing_fraction_overall": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.0635593220338983,
+          "lean_rate_exit_dps": 0.1228813559322034,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.5211864406779662,
+          "lean_at_tps10_exit_deg": 0.6398305084745762,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "missing_fraction_by_day": {
+          "a": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.3409090909090909,
+            "lean_rate_exit_dps": 0.6136363636363636,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.9318181818181818,
+            "lean_at_tps10_exit_deg": 0.75,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          },
+          "b": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.0,
+            "lean_rate_exit_dps": 0.010416666666666666,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.4270833333333333,
+            "lean_at_tps10_exit_deg": 0.6145833333333334,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          }
+        },
+        "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+      },
+      "best_single_feature_score": {
+        "status": "ok",
+        "AUC": 0.8421519886363636,
+        "features_chosen_per_fold": [
+          "tbi_censored",
+          "duration_s",
+          "duration_s",
+          "tbi_censored",
+          "tbi_censored",
+          "duration_s",
+          "duration_s",
+          "tbi_censored",
+          "duration_s"
+        ],
+        "feature_selection_counts": {
+          "duration_s": 5,
+          "tbi_censored": 4
+        },
+        "n_folds_scored": 9,
+        "feature_selected_in_every_fold": null,
+        "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+      }
+    },
+    "combined": {
+      "missingness_only": {
+        "status": "ok",
+        "n_episodes": 236,
+        "n_episodes_positive": 44,
+        "n_groups": 9,
+        "groups": [
+          "navarra-050926-tanda1#5",
+          "navarra-050926-tandas2-4#1",
+          "navarra-050926-tandas2-4#2",
+          "navarra-050926-tandas2-4#3",
+          "navarra-050926-tandas2-4#4",
+          "navarra-050926-tandas2-4#5",
+          "navarra_telemetry#11",
+          "navarra_telemetry#12",
+          "navarra_telemetry#7"
+        ],
+        "threshold_per_fold": [
+          0.5217,
+          0.5361,
+          0.5391,
+          0.4094,
+          0.4094,
+          0.5246,
+          0.4265,
+          0.4897,
+          0.3715
+        ],
+        "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+        "C_per_fold": [
+          0.1,
+          0.1,
+          0.1,
+          1.0,
+          1.0,
+          0.1,
+          0.1,
+          0.1,
+          1.0
+        ],
+        "p_ref_bar_per_fold": [
+          47.509979248046875,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332,
+          55.7599983215332
+        ],
+        "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+        "AUC": 0.8387784090909092,
+        "AUC_ci95": [
+          0.8063872255489022,
+          0.9455045216563541
+        ],
+        "balanced_accuracy": 0.8177083333333333,
+        "balanced_accuracy_ci95": [
+          0.7927815525670456,
+          0.8713052657724789
+        ],
+        "brier": 0.14097027972188145,
+        "brier_ci95": [
+          0.1169754611245976,
+          0.17014427979703814
+        ],
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.2,
+            "n": 91,
+            "mean_predicted": 0.0788517413560818,
+            "observed_frequency": 0.03296703296703297
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.4,
+            "n": 43,
+            "mean_predicted": 0.3476372377040325,
+            "observed_frequency": 0.13953488372093023
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.6000000000000001,
+            "n": 53,
+            "mean_predicted": 0.42749543431306475,
+            "observed_frequency": 0.1320754716981132
+          },
+          {
+            "bin_lo": 0.6000000000000001,
+            "bin_hi": 0.8,
+            "n": 17,
+            "mean_predicted": 0.6935513767183241,
+            "observed_frequency": 0.17647058823529413
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 1.0,
+            "n": 32,
+            "mean_predicted": 0.8958948786482739,
+            "observed_frequency": 0.78125
+          }
+        ],
+        "missing_fraction_overall": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.7584745762711864,
+          "lean_rate_exit_dps": 0.826271186440678,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.5211864406779662,
+          "lean_at_tps10_exit_deg": 0.6398305084745762,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "missing_fraction_by_day": {
+          "a": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.3409090909090909,
+            "lean_rate_exit_dps": 0.6136363636363636,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.9318181818181818,
+            "lean_at_tps10_exit_deg": 0.75,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          },
+          "b": {
+            "peak_abs_lean_deg": 0.0,
+            "lean_rate_entry_dps": 0.8541666666666666,
+            "lean_rate_exit_dps": 0.875,
+            "apex_min_speed_kmh": 0.0,
+            "tbi_censored": 0.4270833333333333,
+            "lean_at_tps10_exit_deg": 0.6145833333333334,
+            "speed_ratio_dev": 0.0,
+            "vert_acc_mean": 0.0,
+            "vert_acc_p95": 0.0,
+            "duration_s": 0.0
+          }
+        },
+        "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+      },
+      "best_single_feature_score": {
+        "status": "ok",
+        "AUC": 0.6203243371212122,
+        "features_chosen_per_fold": [
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_exit_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps",
+          "lean_rate_entry_dps"
+        ],
+        "feature_selection_counts": {
+          "lean_rate_entry_dps": 8,
+          "lean_rate_exit_dps": 1
+        },
+        "n_folds_scored": 9,
+        "feature_selected_in_every_fold": null,
+        "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+      }
+    }
+  },
+  "detector_baselines_cadence_matched": {
+    "missingness_only": {
+      "status": "ok",
+      "n_episodes": 338,
+      "n_episodes_positive": 44,
+      "n_groups": 9,
+      "groups": [
+        "navarra-050926-tanda1#5",
+        "navarra-050926-tandas2-4#1",
+        "navarra-050926-tandas2-4#2",
+        "navarra-050926-tandas2-4#3",
+        "navarra-050926-tandas2-4#4",
+        "navarra-050926-tandas2-4#5",
+        "navarra_telemetry#11",
+        "navarra_telemetry#12",
+        "navarra_telemetry#7"
+      ],
+      "threshold_per_fold": [
+        0.3491,
+        0.3652,
+        0.31,
+        0.3272,
+        0.3201,
+        0.3272,
+        0.3241,
+        0.2873,
+        0.3939
+      ],
+      "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+      "C_per_fold": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p_ref_bar_per_fold": [
+        47.509979248046875,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332,
+        55.7599983215332
+      ],
+      "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+      "AUC": 0.9255565862708721,
+      "AUC_ci95": [
+        0.5996452702702703,
+        0.983124220725096
+      ],
+      "balanced_accuracy": 0.8863636363636364,
+      "balanced_accuracy_ci95": [
+        0.7,
+        0.9242424242424243
+      ],
+      "brier": 0.06187736584763503,
+      "brier_ci95": [
+        0.050183405438389214,
+        0.09551365091499012
+      ],
+      "reliability": [
+        {
+          "bin_lo": 0.0,
+          "bin_hi": 0.2,
+          "n": 128,
+          "mean_predicted": 0.1015214266134371,
+          "observed_frequency": 0.015625
+        },
+        {
+          "bin_lo": 0.2,
+          "bin_hi": 0.4,
+          "n": 176,
+          "mean_predicted": 0.2858533669778561,
+          "observed_frequency": 0.045454545454545456
+        },
+        {
+          "bin_lo": 0.4,
+          "bin_hi": 0.6000000000000001,
+          "n": 2,
+          "mean_predicted": 0.403350984385746,
+          "observed_frequency": 1.0
+        },
+        {
+          "bin_lo": 0.6000000000000001,
+          "bin_hi": 0.8,
+          "n": 0,
+          "mean_predicted": null,
+          "observed_frequency": null
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 1.0,
+          "n": 32,
+          "mean_predicted": 0.9971939288777572,
+          "observed_frequency": 1.0
+        }
+      ],
+      "missing_fraction_overall": {
+        "peak_abs_lean_deg": 0.0,
+        "lean_rate_entry_dps": 0.04437869822485207,
+        "lean_rate_exit_dps": 0.07988165680473373,
+        "apex_min_speed_kmh": 0.0,
+        "tbi_censored": 0.6183431952662722,
+        "lean_at_tps10_exit_deg": 0.6745562130177515,
+        "speed_ratio_dev": 0.0,
+        "vert_acc_mean": 0.0,
+        "vert_acc_p95": 0.0,
+        "duration_s": 0.0
+      },
+      "missing_fraction_by_day": {
+        "a": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.3409090909090909,
+          "lean_rate_exit_dps": 0.6136363636363636,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.9318181818181818,
+          "lean_at_tps10_exit_deg": 0.75,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        },
+        "b": {
+          "peak_abs_lean_deg": 0.0,
+          "lean_rate_entry_dps": 0.0,
+          "lean_rate_exit_dps": 0.0,
+          "apex_min_speed_kmh": 0.0,
+          "tbi_censored": 0.5714285714285714,
+          "lean_at_tps10_exit_deg": 0.6632653061224489,
+          "speed_ratio_dev": 0.0,
+          "vert_acc_mean": 0.0,
+          "vert_acc_p95": 0.0,
+          "duration_s": 0.0
+        }
+      },
+      "note": "the detector is given ONLY which features are missing, not their values; its score shows that channel presence suffices for day discrimination, but does not identify whether the pattern arose from logger configuration, behaviour, or another day-level change"
+    },
+    "best_single_feature_score": {
+      "status": "ok",
+      "AUC": 0.8141233766233766,
+      "features_chosen_per_fold": [
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_entry_dps",
+        "lean_rate_exit_dps",
+        "lean_rate_entry_dps"
+      ],
+      "feature_selection_counts": {
+        "lean_rate_entry_dps": 5,
+        "lean_rate_exit_dps": 4
+      },
+      "n_folds_scored": 9,
+      "feature_selected_in_every_fold": null,
+      "note": "one continuous feature score; feature, direction, TBI reference and imputation value are fixed on each outer training set"
+    }
+  },
+  "ablation": {
+    "leave_one_feature_out": {
+      "peak_abs_lean_deg": {
+        "AUC_without": 0.9919604205318491,
+        "delta_AUC": -0.002396413110698825
+      },
+      "lean_rate_entry_dps": {
+        "AUC_without": 0.9892547928262214,
+        "delta_AUC": 0.0003092145949288305
+      },
+      "lean_rate_exit_dps": {
+        "AUC_without": 0.9940476190476191,
+        "delta_AUC": -0.00448361162646882
+      },
+      "apex_min_speed_kmh": {
+        "AUC_without": 0.9919604205318492,
+        "delta_AUC": -0.002396413110698936
+      },
+      "tbi_censored": {
+        "AUC_without": 0.9887909709338282,
+        "delta_AUC": 0.0007730364873220763
+      },
+      "lean_at_tps10_exit_deg": {
+        "AUC_without": 0.9897959183673469,
+        "delta_AUC": -0.0002319109461966784
+      },
+      "speed_ratio_dev": {
+        "AUC_without": 0.9920377241805813,
+        "delta_AUC": -0.0024737167594310883
+      },
+      "vert_acc_mean": {
+        "AUC_without": 0.9960575139146567,
+        "delta_AUC": -0.00649350649350644
+      },
+      "vert_acc_p95": {
+        "AUC_without": 0.9917285095856525,
+        "delta_AUC": -0.0021645021645022577
+      },
+      "duration_s": {
+        "AUC_without": 0.934369202226345,
+        "delta_AUC": 0.05519480519480524
+      }
+    },
+    "single_feature_auc": {
+      "peak_abs_lean_deg": 0.7717996289424861,
+      "lean_rate_entry_dps": 0.8043444650587506,
+      "lean_rate_exit_dps": 0.6170377241805813,
+      "apex_min_speed_kmh": 0.641156462585034,
+      "tbi_censored": 0.5359461966604824,
+      "lean_at_tps10_exit_deg": 0.30032467532467527,
+      "speed_ratio_dev": 0.7825448361162647,
+      "vert_acc_mean": 0.87708719851577,
+      "vert_acc_p95": 0.8225108225108224,
+      "duration_s": 0.8572201607915894
+    }
+  },
+  "ablation_cadence_controls": {
+    "grid_only": {
+      "leave_one_feature_out": {
+        "peak_abs_lean_deg": {
+          "AUC_without": 0.9919604205318491,
+          "delta_AUC": 0.0004638218923933568
+        },
+        "lean_rate_entry_dps": {
+          "AUC_without": 0.994047619047619,
+          "delta_AUC": -0.0016233766233765268
+        },
+        "lean_rate_exit_dps": {
+          "AUC_without": 0.9927334570191713,
+          "delta_AUC": -0.0003092145949288305
+        },
+        "apex_min_speed_kmh": {
+          "AUC_without": 0.9923469387755102,
+          "delta_AUC": 7.730364873226314e-05
+        },
+        "tbi_censored": {
+          "AUC_without": 0.9925015460729746,
+          "delta_AUC": -7.730364873215212e-05
+        },
+        "lean_at_tps10_exit_deg": {
+          "AUC_without": 0.9924242424242424,
+          "delta_AUC": 0.0
+        },
+        "speed_ratio_dev": {
+          "AUC_without": 0.9901824366110081,
+          "delta_AUC": 0.002241805813234299
+        },
+        "vert_acc_mean": {
+          "AUC_without": 0.9912646876932591,
+          "delta_AUC": 0.001159554730983281
+        },
+        "vert_acc_p95": {
+          "AUC_without": 0.9934291898577613,
+          "delta_AUC": -0.0010049474335188657
+        },
+        "duration_s": {
+          "AUC_without": 0.9461193568336426,
+          "delta_AUC": 0.046304885590599865
+        }
+      },
+      "single_feature_auc": {
+        "peak_abs_lean_deg": 0.5391156462585034,
+        "lean_rate_entry_dps": 0.8043444650587506,
+        "lean_rate_exit_dps": 0.6170377241805813,
+        "apex_min_speed_kmh": 0.641156462585034,
+        "tbi_censored": 0.41535250463821893,
+        "lean_at_tps10_exit_deg": 0.34392393320964754,
+        "speed_ratio_dev": 0.7825448361162647,
+        "vert_acc_mean": 0.87708719851577,
+        "vert_acc_p95": 0.8225108225108224,
+        "duration_s": 0.8572201607915894
+      }
+    },
+    "roll_rate_matched": {
+      "leave_one_feature_out": {
+        "peak_abs_lean_deg": {
+          "AUC_without": 0.9908781694495981,
+          "delta_AUC": -0.00015460729746452628
+        },
+        "lean_rate_entry_dps": {
+          "AUC_without": 0.9942022263450835,
+          "delta_AUC": -0.003478664192949954
+        },
+        "lean_rate_exit_dps": {
+          "AUC_without": 0.9844619666048237,
+          "delta_AUC": 0.006261595547309873
+        },
+        "apex_min_speed_kmh": {
+          "AUC_without": 0.9888682745825603,
+          "delta_AUC": 0.0018552875695732052
+        },
+        "tbi_censored": {
+          "AUC_without": 0.9908781694495981,
+          "delta_AUC": -0.00015460729746452628
+        },
+        "lean_at_tps10_exit_deg": {
+          "AUC_without": 0.9908008658008658,
+          "delta_AUC": -7.730364873226314e-05
+        },
+        "speed_ratio_dev": {
+          "AUC_without": 0.9942795299938157,
+          "delta_AUC": -0.003555967841682217
+        },
+        "vert_acc_mean": {
+          "AUC_without": 0.9942022263450835,
+          "delta_AUC": -0.003478664192949954
+        },
+        "vert_acc_p95": {
+          "AUC_without": 0.9812925170068028,
+          "delta_AUC": 0.009431045145330774
+        },
+        "duration_s": {
+          "AUC_without": 0.8833487940630798,
+          "delta_AUC": 0.10737476808905377
+        }
+      },
+      "single_feature_auc": {
+        "peak_abs_lean_deg": 0.5391156462585034,
+        "lean_rate_entry_dps": 0.5542671614100185,
+        "lean_rate_exit_dps": 0.3568336425479283,
+        "apex_min_speed_kmh": 0.641156462585034,
+        "tbi_censored": 0.41535250463821893,
+        "lean_at_tps10_exit_deg": 0.34392393320964754,
+        "speed_ratio_dev": 0.7825448361162647,
+        "vert_acc_mean": 0.87708719851577,
+        "vert_acc_p95": 0.8225108225108224,
+        "duration_s": 0.8572201607915894
+      }
+    },
+    "resegmented": {
+      "leave_one_feature_out": {
+        "peak_abs_lean_deg": {
+          "AUC_without": 0.8940577651515152,
+          "delta_AUC": 0.06297348484848475
+        },
+        "lean_rate_entry_dps": {
+          "AUC_without": 0.9566761363636364,
+          "delta_AUC": 0.00035511363636364646
+        },
+        "lean_rate_exit_dps": {
+          "AUC_without": 0.9564393939393939,
+          "delta_AUC": 0.0005918560606060774
+        },
+        "apex_min_speed_kmh": {
+          "AUC_without": 0.9591619318181819,
+          "delta_AUC": -0.0021306818181818787
+        },
+        "tbi_censored": {
+          "AUC_without": 0.9505208333333334,
+          "delta_AUC": 0.00651041666666663
+        },
+        "lean_at_tps10_exit_deg": {
+          "AUC_without": 0.9543087121212122,
+          "delta_AUC": 0.002722537878787845
+        },
+        "speed_ratio_dev": {
+          "AUC_without": 0.9543087121212122,
+          "delta_AUC": 0.002722537878787845
+        },
+        "vert_acc_mean": {
+          "AUC_without": 0.9507575757575758,
+          "delta_AUC": 0.006273674242424199
+        },
+        "vert_acc_p95": {
+          "AUC_without": 0.9389204545454545,
+          "delta_AUC": 0.018110795454545525
+        },
+        "duration_s": {
+          "AUC_without": 0.8501420454545455,
+          "delta_AUC": 0.10688920454545447
+        }
+      },
+      "single_feature_auc": {
+        "peak_abs_lean_deg": 0.5404829545454546,
+        "lean_rate_entry_dps": 0.6368371212121211,
+        "lean_rate_exit_dps": 0.5883049242424242,
+        "apex_min_speed_kmh": 0.5134943181818181,
+        "tbi_censored": 0.6654829545454545,
+        "lean_at_tps10_exit_deg": 0.310842803030303,
+        "speed_ratio_dev": 0.671875,
+        "vert_acc_mean": 0.5087594696969697,
+        "vert_acc_p95": 0.6828835227272727,
+        "duration_s": 0.7649147727272727
+      }
+    },
+    "combined": {
+      "leave_one_feature_out": {
+        "peak_abs_lean_deg": {
+          "AUC_without": 0.9391571969696969,
+          "delta_AUC": 0.019176136363636465
+        },
+        "lean_rate_entry_dps": {
+          "AUC_without": 0.9442471590909091,
+          "delta_AUC": 0.01408617424242431
+        },
+        "lean_rate_exit_dps": {
+          "AUC_without": 0.9506392045454545,
+          "delta_AUC": 0.0076941287878788955
+        },
+        "apex_min_speed_kmh": {
+          "AUC_without": 0.9573863636363636,
+          "delta_AUC": 0.0009469696969697239
+        },
+        "tbi_censored": {
+          "AUC_without": 0.9545454545454546,
+          "delta_AUC": 0.0037878787878787845
+        },
+        "lean_at_tps10_exit_deg": {
+          "AUC_without": 0.9534801136363636,
+          "delta_AUC": 0.004853219696969724
+        },
+        "speed_ratio_dev": {
+          "AUC_without": 0.9686316287878788,
+          "delta_AUC": -0.010298295454545414
+        },
+        "vert_acc_mean": {
+          "AUC_without": 0.9557291666666667,
+          "delta_AUC": 0.0026041666666666297
+        },
+        "vert_acc_p95": {
+          "AUC_without": 0.9354876893939393,
+          "delta_AUC": 0.022845643939394034
+        },
+        "duration_s": {
+          "AUC_without": 0.8973721590909091,
+          "delta_AUC": 0.06096117424242431
+        }
+      },
+      "single_feature_auc": {
+        "peak_abs_lean_deg": 0.5404829545454546,
+        "lean_rate_entry_dps": 0.6476089015151516,
+        "lean_rate_exit_dps": 0.4738399621212121,
+        "apex_min_speed_kmh": 0.5134943181818181,
+        "tbi_censored": 0.6654829545454545,
+        "lean_at_tps10_exit_deg": 0.310842803030303,
+        "speed_ratio_dev": 0.671875,
+        "vert_acc_mean": 0.5087594696969697,
+        "vert_acc_p95": 0.6828835227272727,
+        "duration_s": 0.7649147727272727
+      }
+    }
+  },
+  "ablation_cadence_matched": {
+    "leave_one_feature_out": {
+      "peak_abs_lean_deg": {
+        "AUC_without": 0.9919604205318491,
+        "delta_AUC": 0.0004638218923933568
+      },
+      "lean_rate_entry_dps": {
+        "AUC_without": 0.994047619047619,
+        "delta_AUC": -0.0016233766233765268
+      },
+      "lean_rate_exit_dps": {
+        "AUC_without": 0.9927334570191713,
+        "delta_AUC": -0.0003092145949288305
+      },
+      "apex_min_speed_kmh": {
+        "AUC_without": 0.9923469387755102,
+        "delta_AUC": 7.730364873226314e-05
+      },
+      "tbi_censored": {
+        "AUC_without": 0.9925015460729746,
+        "delta_AUC": -7.730364873215212e-05
+      },
+      "lean_at_tps10_exit_deg": {
+        "AUC_without": 0.9924242424242424,
+        "delta_AUC": 0.0
+      },
+      "speed_ratio_dev": {
+        "AUC_without": 0.9901824366110081,
+        "delta_AUC": 0.002241805813234299
+      },
+      "vert_acc_mean": {
+        "AUC_without": 0.9912646876932591,
+        "delta_AUC": 0.001159554730983281
+      },
+      "vert_acc_p95": {
+        "AUC_without": 0.9934291898577613,
+        "delta_AUC": -0.0010049474335188657
+      },
+      "duration_s": {
+        "AUC_without": 0.9461193568336426,
+        "delta_AUC": 0.046304885590599865
+      }
+    },
+    "single_feature_auc": {
+      "peak_abs_lean_deg": 0.5391156462585034,
+      "lean_rate_entry_dps": 0.8043444650587506,
+      "lean_rate_exit_dps": 0.6170377241805813,
+      "apex_min_speed_kmh": 0.641156462585034,
+      "tbi_censored": 0.41535250463821893,
+      "lean_at_tps10_exit_deg": 0.34392393320964754,
+      "speed_ratio_dev": 0.7825448361162647,
+      "vert_acc_mean": 0.87708719851577,
+      "vert_acc_p95": 0.8225108225108224,
+      "duration_s": 0.8572201607915894
+    }
+  },
+  "detector_control_pseudo_day": {
+    "status": "ok",
+    "n_episodes": 294,
+    "n_episodes_positive": 215,
+    "n_groups": 6,
+    "groups": [
+      "navarra-050926-tanda1#5",
+      "navarra-050926-tandas2-4#1",
+      "navarra-050926-tandas2-4#2",
+      "navarra-050926-tandas2-4#3",
+      "navarra-050926-tandas2-4#4",
+      "navarra-050926-tandas2-4#5"
+    ],
+    "threshold_per_fold": [
+      0.3681,
+      0.0519,
+      0.4272,
+      0.4569,
+      0.4798,
+      0.3542
+    ],
+    "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+    "C_per_fold": [
+      0.01,
+      10.0,
+      0.1,
+      0.01,
+      0.01,
+      0.1
+    ],
+    "p_ref_bar_per_fold": [
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332,
+      55.7599983215332
+    ],
+    "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+    "AUC": 0.3994701206947307,
+    "AUC_ci95": [
+      0.3662091503267974,
+      0.44286447929505435
+    ],
+    "balanced_accuracy": 0.5506329113924051,
+    "balanced_accuracy_ci95": [
+      0.5285714285714286,
+      0.5735294117647058
+    ],
+    "brier": 0.2656821082631072,
+    "brier_ci95": [
+      0.254622264810438,
+      0.28339580982522555
+    ],
+    "reliability": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.2,
+        "n": 3,
+        "mean_predicted": 0.17399608768636302,
+        "observed_frequency": 1.0
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.4,
+        "n": 18,
+        "mean_predicted": 0.33194534943590487,
+        "observed_frequency": 0.9444444444444444
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.6000000000000001,
+        "n": 259,
+        "mean_predicted": 0.5026739383866166,
+        "observed_frequency": 0.7027027027027027
+      },
+      {
+        "bin_lo": 0.6000000000000001,
+        "bin_hi": 0.8,
+        "n": 13,
+        "mean_predicted": 0.6271302086087279,
+        "observed_frequency": 0.9230769230769231
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 1.0,
+        "n": 1,
+        "mean_predicted": 0.8218683188398275,
+        "observed_frequency": 1.0
+      }
+    ],
+    "construction": "day (b) boot segments split at random into two pseudo-days; no surface change exists between them by construction",
+    "n_segments_p1": 3,
+    "n_segments_p2": 3
+  },
+  "detector_control_circuitB": {
+    "status": "ok",
+    "n_episodes": 209,
+    "n_episodes_positive": 157,
+    "n_groups": 29,
+    "groups": [
+      "tanda3-090826#298",
+      "tanda3-090826#300",
+      "tanda3-090826#303",
+      "tanda3-090826#304",
+      "tanda3-090826#305",
+      "tanda3-090826#306",
+      "tanda3-090826#307",
+      "tanda3-090826#308",
+      "tanda3-090826#309",
+      "tanda3-090826#311",
+      "tanda3-090826#312",
+      "tanda3-090826#313",
+      "tanda3-090826#314",
+      "tanda3-090826#488",
+      "tanda3-090826#489",
+      "tanda3-090826#491",
+      "tanda3-090826#493",
+      "tanda3-090826#494",
+      "tanda3-090826#496",
+      "tanda3-090826#498",
+      "tanda3-090826#500",
+      "tanda3-090826#502",
+      "tanda3-090826#503",
+      "tanda4-090826#414",
+      "tanda4-090826#416",
+      "tanda4-090826#418",
+      "tanda4-090826#420",
+      "tanda4-090826#421",
+      "tanda4-090826#423"
+    ],
+    "threshold_per_fold": [
+      0.4963,
+      0.5171,
+      0.528,
+      0.5186,
+      0.5205,
+      0.5278,
+      0.5208,
+      0.5215,
+      0.5262,
+      0.5238,
+      0.5221,
+      0.528,
+      0.5199,
+      0.5248,
+      0.5172,
+      0.4955,
+      0.4988,
+      0.5048,
+      0.5273,
+      0.524,
+      0.5247,
+      0.5214,
+      0.5048,
+      0.512,
+      0.5014,
+      0.5223,
+      0.5062,
+      0.4888,
+      0.5147
+    ],
+    "threshold_rule": "maximise balanced accuracy on inner OOF scores within each outer training set",
+    "C_per_fold": [
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      10.0
+    ],
+    "p_ref_bar_per_fold": [
+      11.892000198364258,
+      11.75825023651123,
+      11.91100025177002,
+      11.899999618530273,
+      11.922800064086914,
+      11.899999618530273,
+      11.899999618530273,
+      11.920249938964844,
+      11.946499824523926,
+      11.800000190734863,
+      11.958000183105469,
+      11.899999618530273,
+      11.964399337768555,
+      11.904000282287598,
+      11.957300186157227,
+      11.899999618530273,
+      11.956399917602539,
+      11.899999618530273,
+      11.892000198364258,
+      11.562000274658203,
+      11.699999809265137,
+      11.899999618530273,
+      11.906000137329102,
+      11.899999618530273,
+      12.0,
+      11.899999618530273,
+      11.975500106811523,
+      11.941200256347656,
+      11.757499694824219
+    ],
+    "p_ref_rule": "Q95 of censored braking pressure from outer training boot segments only",
+    "AUC": 0.49412052915237625,
+    "AUC_ci95": [
+      0.35495691044333577,
+      0.6273022190404006
+    ],
+    "balanced_accuracy": 0.479421852033317,
+    "balanced_accuracy_ci95": [
+      0.3607076861891566,
+      0.6034482779439266
+    ],
+    "brier": 0.2579594742927339,
+    "brier_ci95": [
+      0.2436720150527528,
+      0.274719659950315
+    ],
+    "reliability": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.2,
+        "n": 1,
+        "mean_predicted": 0.08613112865492654,
+        "observed_frequency": 0.0
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.4,
+        "n": 8,
+        "mean_predicted": 0.34342729952663276,
+        "observed_frequency": 0.625
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.6000000000000001,
+        "n": 189,
+        "mean_predicted": 0.505991550922784,
+        "observed_frequency": 0.7936507936507936
+      },
+      {
+        "bin_lo": 0.6000000000000001,
+        "bin_hi": 0.8,
+        "n": 9,
+        "mean_predicted": 0.6370916691081114,
+        "observed_frequency": 0.2222222222222222
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 1.0,
+        "n": 2,
+        "mean_predicted": 0.9187475950491846,
+        "observed_frequency": 0.0
+      }
+    ],
+    "construction": "two sessions of the SAME day at the second circuit, labelled against each other; a score comparable to Navarra's would mean the detector reads session-level nuisance"
+  },
+  "contrast_navarra": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "min_per_corner": 3,
+    "n_corners_evaluable": 4,
+    "n_corners_template": 14,
+    "S_k": {
+      "3": -0.9302385427975942,
+      "6": -5.118211908105283,
+      "8": -1.2537558487864813,
+      "9": -3.917388220699576
+    },
+    "S_k_ci95": {
+      "3": [
+        -1.8746236471632565,
+        -0.45576034308789637
+      ],
+      "6": [
+        -8.989530058612788,
+        -4.327525895947731
+      ],
+      "8": [
+        -3.5507885527164165,
+        -0.08362196786694667
+      ],
+      "9": [
+        -6.465246142630234,
+        -2.8950992740283747
+      ]
+    },
+    "D_k": {
+      "3": 0.9302385427975942,
+      "6": 5.118211908105283,
+      "8": 1.2537558487864813,
+      "9": 3.917388220699576
+    },
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+    "ranking_desc": [
+      6,
+      9,
+      8,
+      3
+    ],
+    "top2_corners": [
+      6,
+      9
+    ],
+    "S_median": -2.5855720347430284,
+    "D_median": 2.5855720347430284,
+    "H": 1.932228029659401,
+    "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+    "H_reference_episode_shuffle": {
+      "exceedance_fraction": 0.00019998000199980003,
+      "null_mean": 0.42443174980286985,
+      "null_p95": 0.9282686915467991,
+      "n_replicates": 10000,
+      "unit": "episode within corner",
+      "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+    },
+    "H_reference_segment_shuffle": {
+      "exceedance_fraction": 0.010798920107989201,
+      "null_mean": 0.42163531372622526,
+      "null_p95": 0.9123584080020242,
+      "n_replicates": 10000,
+      "n_replicates_finite": 10000,
+      "n_segments": 9,
+      "unit": "whole boot segment, day label exchanged between segments",
+      "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+    },
+    "per_corner_counts": {
+      "0": {
+        "n_pos": 2,
+        "n_neg": 11
+      },
+      "1": {
+        "n_pos": 2,
+        "n_neg": 13
+      },
+      "2": {
+        "n_pos": 2,
+        "n_neg": 13
+      },
+      "3": {
+        "n_pos": 3,
+        "n_neg": 9
+      },
+      "4": {
+        "n_pos": 1,
+        "n_neg": 13
+      },
+      "5": {
+        "n_pos": 0,
+        "n_neg": 15
+      },
+      "6": {
+        "n_pos": 4,
+        "n_neg": 15
+      },
+      "7": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "8": {
+        "n_pos": 3,
+        "n_neg": 14
+      },
+      "9": {
+        "n_pos": 7,
+        "n_neg": 16
+      },
+      "10": {
+        "n_pos": 1,
+        "n_neg": 14
+      },
+      "11": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "12": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "13": {
+        "n_pos": 1,
+        "n_neg": 13
+      }
+    }
+  },
+  "contrast_navarra_cadence_controls": {
+    "grid_only": {
+      "status": "ok",
+      "index": "peak_abs_lean_deg",
+      "min_per_corner": 3,
+      "n_corners_evaluable": 4,
+      "n_corners_template": 14,
+      "S_k": {
+        "3": 0.3987731184317028,
+        "6": -1.6573251877179382,
+        "8": 0.16386032539371412,
+        "9": -0.8506602369905737
+      },
+      "S_k_ci95": {
+        "3": [
+          -0.6266442888459866,
+          1.0993860757290406
+        ],
+        "6": [
+          -4.169454444304524,
+          -0.4697210658895595
+        ],
+        "8": [
+          -0.4446670758845683,
+          0.9780056446805583
+        ],
+        "9": [
+          -4.029055670280388,
+          -0.2882474317293954
+        ]
+      },
+      "D_k": {
+        "3": -0.3987731184317028,
+        "6": 1.6573251877179382,
+        "8": -0.16386032539371412,
+        "9": 0.8506602369905737
+      },
+      "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+      "ranking_desc": [
+        6,
+        9,
+        8,
+        3
+      ],
+      "top2_corners": [
+        6,
+        9
+      ],
+      "S_median": -0.3433999557984298,
+      "D_median": 0.3433999557984298,
+      "H": 0.9105927565558263,
+      "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+      "H_reference_episode_shuffle": {
+        "exceedance_fraction": 0.05679432056794321,
+        "null_mean": 0.4295288394186111,
+        "null_p95": 0.9440617581667923,
+        "n_replicates": 10000,
+        "unit": "episode within corner",
+        "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+      },
+      "H_reference_segment_shuffle": {
+        "exceedance_fraction": 0.058994100589941006,
+        "null_mean": 0.43482735977739884,
+        "null_p95": 0.9105927565558263,
+        "n_replicates": 10000,
+        "n_replicates_finite": 10000,
+        "n_segments": 9,
+        "unit": "whole boot segment, day label exchanged between segments",
+        "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+      },
+      "per_corner_counts": {
+        "0": {
+          "n_pos": 2,
+          "n_neg": 11
+        },
+        "1": {
+          "n_pos": 2,
+          "n_neg": 13
+        },
+        "2": {
+          "n_pos": 2,
+          "n_neg": 13
+        },
+        "3": {
+          "n_pos": 3,
+          "n_neg": 9
+        },
+        "4": {
+          "n_pos": 1,
+          "n_neg": 13
+        },
+        "5": {
+          "n_pos": 0,
+          "n_neg": 15
+        },
+        "6": {
+          "n_pos": 4,
+          "n_neg": 15
+        },
+        "7": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "8": {
+          "n_pos": 3,
+          "n_neg": 14
+        },
+        "9": {
+          "n_pos": 7,
+          "n_neg": 16
+        },
+        "10": {
+          "n_pos": 1,
+          "n_neg": 14
+        },
+        "11": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "12": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "13": {
+          "n_pos": 1,
+          "n_neg": 13
+        }
+      }
+    },
+    "roll_rate_matched": {
+      "status": "ok",
+      "index": "peak_abs_lean_deg",
+      "min_per_corner": 3,
+      "n_corners_evaluable": 4,
+      "n_corners_template": 14,
+      "S_k": {
+        "3": 0.3987731184317028,
+        "6": -1.6573251877179382,
+        "8": 0.16386032539371412,
+        "9": -0.8506602369905737
+      },
+      "S_k_ci95": {
+        "3": [
+          -0.6266442888459866,
+          1.0993860757290406
+        ],
+        "6": [
+          -4.169454444304524,
+          -0.4697210658895595
+        ],
+        "8": [
+          -0.4446670758845683,
+          0.9780056446805583
+        ],
+        "9": [
+          -4.029055670280388,
+          -0.2882474317293954
+        ]
+      },
+      "D_k": {
+        "3": -0.3987731184317028,
+        "6": 1.6573251877179382,
+        "8": -0.16386032539371412,
+        "9": 0.8506602369905737
+      },
+      "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+      "ranking_desc": [
+        6,
+        9,
+        8,
+        3
+      ],
+      "top2_corners": [
+        6,
+        9
+      ],
+      "S_median": -0.3433999557984298,
+      "D_median": 0.3433999557984298,
+      "H": 0.9105927565558263,
+      "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+      "H_reference_episode_shuffle": {
+        "exceedance_fraction": 0.05679432056794321,
+        "null_mean": 0.4295288394186111,
+        "null_p95": 0.9440617581667923,
+        "n_replicates": 10000,
+        "unit": "episode within corner",
+        "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+      },
+      "H_reference_segment_shuffle": {
+        "exceedance_fraction": 0.058994100589941006,
+        "null_mean": 0.43482735977739884,
+        "null_p95": 0.9105927565558263,
+        "n_replicates": 10000,
+        "n_replicates_finite": 10000,
+        "n_segments": 9,
+        "unit": "whole boot segment, day label exchanged between segments",
+        "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+      },
+      "per_corner_counts": {
+        "0": {
+          "n_pos": 2,
+          "n_neg": 11
+        },
+        "1": {
+          "n_pos": 2,
+          "n_neg": 13
+        },
+        "2": {
+          "n_pos": 2,
+          "n_neg": 13
+        },
+        "3": {
+          "n_pos": 3,
+          "n_neg": 9
+        },
+        "4": {
+          "n_pos": 1,
+          "n_neg": 13
+        },
+        "5": {
+          "n_pos": 0,
+          "n_neg": 15
+        },
+        "6": {
+          "n_pos": 4,
+          "n_neg": 15
+        },
+        "7": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "8": {
+          "n_pos": 3,
+          "n_neg": 14
+        },
+        "9": {
+          "n_pos": 7,
+          "n_neg": 16
+        },
+        "10": {
+          "n_pos": 1,
+          "n_neg": 14
+        },
+        "11": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "12": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "13": {
+          "n_pos": 1,
+          "n_neg": 13
+        }
+      }
+    },
+    "resegmented": {
+      "status": "not evaluable",
+      "reason": "only 1 corners carry at least 3 episodes on both sides of the contrast",
+      "n_corners_evaluable": 1,
+      "per_corner_counts": {
+        "0": {
+          "n_pos": 1,
+          "n_neg": 8
+        },
+        "1": {
+          "n_pos": 2,
+          "n_neg": 6
+        },
+        "2": {
+          "n_pos": 2,
+          "n_neg": 6
+        },
+        "3": {
+          "n_pos": 2,
+          "n_neg": 11
+        },
+        "4": {
+          "n_pos": 2,
+          "n_neg": 15
+        },
+        "5": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "6": {
+          "n_pos": 11,
+          "n_neg": 14
+        },
+        "7": {
+          "n_pos": 0,
+          "n_neg": 10
+        },
+        "8": {
+          "n_pos": 0,
+          "n_neg": 9
+        },
+        "9": {
+          "n_pos": 1,
+          "n_neg": 14
+        },
+        "10": {
+          "n_pos": 1,
+          "n_neg": 4
+        }
+      },
+      "index": "peak_abs_lean_deg",
+      "min_per_corner": 3
+    },
+    "combined": {
+      "status": "not evaluable",
+      "reason": "only 1 corners carry at least 3 episodes on both sides of the contrast",
+      "n_corners_evaluable": 1,
+      "per_corner_counts": {
+        "0": {
+          "n_pos": 1,
+          "n_neg": 8
+        },
+        "1": {
+          "n_pos": 2,
+          "n_neg": 6
+        },
+        "2": {
+          "n_pos": 2,
+          "n_neg": 6
+        },
+        "3": {
+          "n_pos": 2,
+          "n_neg": 11
+        },
+        "4": {
+          "n_pos": 2,
+          "n_neg": 15
+        },
+        "5": {
+          "n_pos": 0,
+          "n_neg": 14
+        },
+        "6": {
+          "n_pos": 11,
+          "n_neg": 14
+        },
+        "7": {
+          "n_pos": 0,
+          "n_neg": 10
+        },
+        "8": {
+          "n_pos": 0,
+          "n_neg": 9
+        },
+        "9": {
+          "n_pos": 1,
+          "n_neg": 14
+        },
+        "10": {
+          "n_pos": 1,
+          "n_neg": 4
+        }
+      },
+      "index": "peak_abs_lean_deg",
+      "min_per_corner": 3
+    }
+  },
+  "contrast_navarra_cadence_matched": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "min_per_corner": 3,
+    "n_corners_evaluable": 4,
+    "n_corners_template": 14,
+    "S_k": {
+      "3": 0.3987731184317028,
+      "6": -1.6573251877179382,
+      "8": 0.16386032539371412,
+      "9": -0.8506602369905737
+    },
+    "S_k_ci95": {
+      "3": [
+        -0.6266442888459866,
+        1.0993860757290406
+      ],
+      "6": [
+        -4.169454444304524,
+        -0.4697210658895595
+      ],
+      "8": [
+        -0.4446670758845683,
+        0.9780056446805583
+      ],
+      "9": [
+        -4.029055670280388,
+        -0.2882474317293954
+      ]
+    },
+    "D_k": {
+      "3": -0.3987731184317028,
+      "6": 1.6573251877179382,
+      "8": -0.16386032539371412,
+      "9": 0.8506602369905737
+    },
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+    "ranking_desc": [
+      6,
+      9,
+      8,
+      3
+    ],
+    "top2_corners": [
+      6,
+      9
+    ],
+    "S_median": -0.3433999557984298,
+    "D_median": 0.3433999557984298,
+    "H": 0.9105927565558263,
+    "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+    "H_reference_episode_shuffle": {
+      "exceedance_fraction": 0.05679432056794321,
+      "null_mean": 0.4295288394186111,
+      "null_p95": 0.9440617581667923,
+      "n_replicates": 10000,
+      "unit": "episode within corner",
+      "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+    },
+    "H_reference_segment_shuffle": {
+      "exceedance_fraction": 0.058994100589941006,
+      "null_mean": 0.43482735977739884,
+      "null_p95": 0.9105927565558263,
+      "n_replicates": 10000,
+      "n_replicates_finite": 10000,
+      "n_segments": 9,
+      "unit": "whole boot segment, day label exchanged between segments",
+      "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+    },
+    "per_corner_counts": {
+      "0": {
+        "n_pos": 2,
+        "n_neg": 11
+      },
+      "1": {
+        "n_pos": 2,
+        "n_neg": 13
+      },
+      "2": {
+        "n_pos": 2,
+        "n_neg": 13
+      },
+      "3": {
+        "n_pos": 3,
+        "n_neg": 9
+      },
+      "4": {
+        "n_pos": 1,
+        "n_neg": 13
+      },
+      "5": {
+        "n_pos": 0,
+        "n_neg": 15
+      },
+      "6": {
+        "n_pos": 4,
+        "n_neg": 15
+      },
+      "7": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "8": {
+        "n_pos": 3,
+        "n_neg": 14
+      },
+      "9": {
+        "n_pos": 7,
+        "n_neg": 16
+      },
+      "10": {
+        "n_pos": 1,
+        "n_neg": 14
+      },
+      "11": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "12": {
+        "n_pos": 0,
+        "n_neg": 14
+      },
+      "13": {
+        "n_pos": 1,
+        "n_neg": 13
+      }
+    }
+  },
+  "rank_criterion": {
+    "status": "not evaluable",
+    "reason": "NOT EVALUABLE: the two damp corners of day (a) are not declared by corner number anywhere in the corpus. Reported as such; the fallback design below is what is executed.",
+    "exact_p_at_n_corners_evaluable": 0.5,
+    "n_corners_evaluable": 4,
+    "exact_p_at_n_corners_template": 0.03296703296703297,
+    "n_corners_template": 14,
+    "formula": "Pr(both declared corners in the top three) = 6 / (Nc (Nc-1))"
+  },
+  "contrast_control_pseudo_day": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "min_per_corner": 3,
+    "n_corners_evaluable": 13,
+    "n_corners_template": 14,
+    "S_k": {
+      "0": -0.06503071056975677,
+      "1": -0.2950749286009739,
+      "2": 1.2232947877772187,
+      "4": 0.008985600853095134,
+      "5": -1.2985903008720112,
+      "6": -0.6258734185326394,
+      "7": 0.0013695973434743227,
+      "8": 0.748621220573325,
+      "9": 0.4295275489575751,
+      "10": 0.12958242537594497,
+      "11": -0.3153112157778439,
+      "12": -1.2961146804939039,
+      "13": 0.7473272592781401
+    },
+    "S_k_ci95": {
+      "0": [
+        -1.6602856507741268,
+        1.4685575696785813
+      ],
+      "1": [
+        -0.8147192332432597,
+        0.7335076439451933
+      ],
+      "2": [
+        0.6410310137031056,
+        2.0418512041301766
+      ],
+      "4": [
+        -0.46338924213346844,
+        0.5257346548183625
+      ],
+      "5": [
+        -1.9621416752433822,
+        -0.9052978850339998
+      ],
+      "6": [
+        -1.161448916491831,
+        -0.2566763541269572
+      ],
+      "7": [
+        -0.7552152558622887,
+        1.1262334111100127
+      ],
+      "8": [
+        0.018330101459584133,
+        2.1612840505166058
+      ],
+      "9": [
+        -0.13724573810101837,
+        1.4899174652033054
+      ],
+      "10": [
+        -0.5867780715470867,
+        1.2153458171650409
+      ],
+      "11": [
+        -0.9109473989641049,
+        0.7112829995901027
+      ],
+      "12": [
+        -2.1211136762179246,
+        -0.46502850815292723
+      ],
+      "13": [
+        -0.23337450749268418,
+        2.295214222338201
+      ]
+    },
+    "D_k": {
+      "0": 0.06503071056975677,
+      "1": 0.2950749286009739,
+      "2": -1.2232947877772187,
+      "4": -0.008985600853095134,
+      "5": 1.2985903008720112,
+      "6": 0.6258734185326394,
+      "7": -0.0013695973434743227,
+      "8": -0.748621220573325,
+      "9": -0.4295275489575751,
+      "10": -0.12958242537594497,
+      "11": 0.3153112157778439,
+      "12": 1.2961146804939039,
+      "13": -0.7473272592781401
+    },
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+    "ranking_desc": [
+      5,
+      12,
+      6,
+      11,
+      1,
+      0,
+      7,
+      4,
+      10,
+      9,
+      13,
+      8,
+      2
+    ],
+    "top2_corners": [
+      5,
+      12
+    ],
+    "S_median": 0.0013695973434743227,
+    "D_median": -0.0013695973434743227,
+    "H": 1.2987220880264319,
+    "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+    "H_reference_episode_shuffle": {
+      "exceedance_fraction": 0.10738926107389261,
+      "null_mean": 0.884251508952076,
+      "null_p95": 1.4740821964001205,
+      "n_replicates": 10000,
+      "unit": "episode within corner",
+      "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+    },
+    "H_reference_segment_shuffle": {
+      "exceedance_fraction": 0.6634264884568651,
+      "null_mean": 1.4520776200018073,
+      "null_p95": 2.2402322476432284,
+      "n_replicates": 4937,
+      "n_replicates_finite": 4937,
+      "n_segments": 6,
+      "unit": "whole boot segment, day label exchanged between segments",
+      "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+    },
+    "per_corner_counts": {
+      "0": {
+        "n_pos": 5,
+        "n_neg": 6
+      },
+      "1": {
+        "n_pos": 5,
+        "n_neg": 8
+      },
+      "2": {
+        "n_pos": 6,
+        "n_neg": 7
+      },
+      "3": {
+        "n_pos": 1,
+        "n_neg": 8
+      },
+      "4": {
+        "n_pos": 5,
+        "n_neg": 8
+      },
+      "5": {
+        "n_pos": 6,
+        "n_neg": 9
+      },
+      "6": {
+        "n_pos": 6,
+        "n_neg": 9
+      },
+      "7": {
+        "n_pos": 5,
+        "n_neg": 9
+      },
+      "8": {
+        "n_pos": 5,
+        "n_neg": 9
+      },
+      "9": {
+        "n_pos": 5,
+        "n_neg": 11
+      },
+      "10": {
+        "n_pos": 5,
+        "n_neg": 9
+      },
+      "11": {
+        "n_pos": 5,
+        "n_neg": 9
+      },
+      "12": {
+        "n_pos": 5,
+        "n_neg": 9
+      },
+      "13": {
+        "n_pos": 5,
+        "n_neg": 8
+      }
+    },
+    "construction": "same day (b), same circuit: stint-1 archive against the stints-2-4 archive"
+  },
+  "contrast_control_pseudo_day_random": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "min_per_corner": 3,
+    "n_corners_evaluable": 10,
+    "n_corners_template": 14,
+    "S_k": {
+      "2": 1.238522669280265,
+      "3": 0.028905225464186786,
+      "5": -0.8568891402064557,
+      "6": -0.8142959606664897,
+      "7": 1.0835270693430423,
+      "8": 0.8525720427515663,
+      "9": 0.8257171757715417,
+      "10": 1.1029411128600177,
+      "11": 0.18761451597515624,
+      "12": -0.15152822407279595
+    },
+    "S_k_ci95": {
+      "2": [
+        0.029129991992706734,
+        3.172541597809929
+      ],
+      "3": [
+        -2.0123019456638773,
+        2.222336209669882
+      ],
+      "5": [
+        -1.9891944807878033,
+        0.2997843471165825
+      ],
+      "6": [
+        -1.3060264008658649,
+        -0.33287095862589694
+      ],
+      "7": [
+        -0.16723588635350092,
+        2.8001885734923664
+      ],
+      "8": [
+        -0.3173866014281611,
+        2.6232141895392633
+      ],
+      "9": [
+        0.05437842073933216,
+        2.1458091419372503
+      ],
+      "10": [
+        -1.2633728420972834,
+        4.063923580167568
+      ],
+      "11": [
+        -1.761973759851651,
+        2.752319293097631
+      ],
+      "12": [
+        -1.3211913141671547,
+        2.2371839721233964
+      ]
+    },
+    "D_k": {
+      "2": -1.238522669280265,
+      "3": -0.028905225464186786,
+      "5": 0.8568891402064557,
+      "6": 0.8142959606664897,
+      "7": -1.0835270693430423,
+      "8": -0.8525720427515663,
+      "9": -0.8257171757715417,
+      "10": -1.1029411128600177,
+      "11": -0.18761451597515624,
+      "12": 0.15152822407279595
+    },
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+    "ranking_desc": [
+      5,
+      6,
+      12,
+      3,
+      11,
+      9,
+      8,
+      7,
+      10,
+      2
+    ],
+    "top2_corners": [
+      5,
+      6
+    ],
+    "S_median": 0.506665845873349,
+    "D_median": -0.506665845873349,
+    "H": 1.3422583963098216,
+    "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+    "H_reference_episode_shuffle": {
+      "exceedance_fraction": 0.08259174082591741,
+      "null_mean": 0.8554811967400583,
+      "null_p95": 1.4736965176517958,
+      "n_replicates": 10000,
+      "unit": "episode within corner",
+      "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+    },
+    "H_reference_segment_shuffle": {
+      "exceedance_fraction": 0.20037996200379962,
+      "null_mean": 0.9089972224783925,
+      "null_p95": 1.52452257596998,
+      "n_replicates": 10000,
+      "n_replicates_finite": 10000,
+      "n_segments": 6,
+      "unit": "whole boot segment, day label exchanged between segments",
+      "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+    },
+    "per_corner_counts": {
+      "0": {
+        "n_pos": 9,
+        "n_neg": 2
+      },
+      "1": {
+        "n_pos": 11,
+        "n_neg": 2
+      },
+      "2": {
+        "n_pos": 10,
+        "n_neg": 3
+      },
+      "3": {
+        "n_pos": 6,
+        "n_neg": 3
+      },
+      "4": {
+        "n_pos": 11,
+        "n_neg": 2
+      },
+      "5": {
+        "n_pos": 12,
+        "n_neg": 3
+      },
+      "6": {
+        "n_pos": 12,
+        "n_neg": 3
+      },
+      "7": {
+        "n_pos": 11,
+        "n_neg": 3
+      },
+      "8": {
+        "n_pos": 11,
+        "n_neg": 3
+      },
+      "9": {
+        "n_pos": 12,
+        "n_neg": 4
+      },
+      "10": {
+        "n_pos": 11,
+        "n_neg": 3
+      },
+      "11": {
+        "n_pos": 11,
+        "n_neg": 3
+      },
+      "12": {
+        "n_pos": 11,
+        "n_neg": 3
+      },
+      "13": {
+        "n_pos": 11,
+        "n_neg": 2
+      }
+    },
+    "construction": "same day (b), same circuit: boot segments split at random into two pseudo-days, drawn per seed"
+  },
+  "contrast_control_circuitB": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "min_per_corner": 3,
+    "n_corners_evaluable": 3,
+    "n_corners_template": 4,
+    "S_k": {
+      "0": 0.5352078851216296,
+      "1": 2.598659044285476,
+      "3": -0.37866669543785286
+    },
+    "S_k_ci95": {
+      "0": [
+        -0.6310484073449524,
+        1.5926388317823994
+      ],
+      "1": [
+        1.2392740460503806,
+        7.51628576465312
+      ],
+      "3": [
+        -1.6515226798722638,
+        0.983553232014384
+      ]
+    },
+    "D_k": {
+      "0": -0.5352078851216296,
+      "1": -2.598659044285476,
+      "3": 0.37866669543785286
+    },
+    "orientation": "D_k = -S_k = (m_b - m_a)/s_k is the oriented roll-reduction score: a larger D_k means the declared damp day was ridden with LESS peak roll in corner k, which is the direction the stated physical hypothesis predicts. Ranking, the released corners and H are formed on D_k; S_k is published unchanged so either orientation can be recovered.",
+    "ranking_desc": [
+      3,
+      0,
+      1
+    ],
+    "top2_corners": [
+      3,
+      0
+    ],
+    "S_median": 0.5352078851216296,
+    "D_median": -0.5352078851216296,
+    "H": 0.4569372902797413,
+    "H_inference_status": "DESCRIPTIVE. The day label is constant within a boot segment and within a day, and the corpus holds two days, so no valid randomisation distribution of the surface label exists. The two exceedance fractions below are reference distributions, not p-values, and no inferential claim is made from them.",
+    "H_reference_episode_shuffle": {
+      "exceedance_fraction": 0.21457854214578542,
+      "null_mean": 0.2950654563013942,
+      "null_p95": 0.7251877174548776,
+      "n_replicates": 10000,
+      "unit": "episode within corner",
+      "validity": "assumes episodes are exchangeable within a corner, which the acquisition design violates; retained because it is what the frozen plan specified, and reported as anticonservative"
+    },
+    "H_reference_segment_shuffle": {
+      "exceedance_fraction": 0.3333333333333333,
+      "null_mean": 0.3660075927789409,
+      "null_p95": 0.9162716604270706,
+      "n_replicates": 7631,
+      "n_replicates_finite": 7631,
+      "n_segments": 18,
+      "unit": "whole boot segment, day label exchanged between segments",
+      "validity": "preserves the dependence unit, but the surface state was set once per day rather than per segment, so it is still not a randomisation test of the surface"
+    },
+    "per_corner_counts": {
+      "0": {
+        "n_pos": 6,
+        "n_neg": 4
+      },
+      "1": {
+        "n_pos": 11,
+        "n_neg": 4
+      },
+      "2": {
+        "n_pos": 2,
+        "n_neg": 1
+      },
+      "3": {
+        "n_pos": 7,
+        "n_neg": 3
+      }
+    },
+    "construction": "same-day session pair at the second circuit; this is the frozen control, and it inherits the poor corner recovery of that circuit"
+  },
+  "mde": {
+    "status": "ok",
+    "index": "peak_abs_lean_deg",
+    "episodes_per_corner_day_a": 2,
+    "episodes_per_corner_day_a_realised": 2,
+    "episodes_per_corner_day_b": 13,
+    "corpus_scale_factor": 1,
+    "episodes_per_corner_scenario_note": "a scenario with more episodes per corner is produced by drawing corpus_scale_factor times as many boot segments from the SAME realised pool; it adds sampling, not independent riding",
+    "n_corners": 10,
+    "n_segments_day_a": 3,
+    "n_segments_day_b": 6,
+    "power_curve": [
+      {
+        "delta_deg": 0.0,
+        "power": 0.0525,
+        "rank_only_power": 0.055,
+        "interval_condition_power": 0.0525
+      },
+      {
+        "delta_deg": 1.0,
+        "power": 0.0575,
+        "rank_only_power": 0.0575,
+        "interval_condition_power": 0.0575
+      },
+      {
+        "delta_deg": 2.0,
+        "power": 0.05,
+        "rank_only_power": 0.0575,
+        "interval_condition_power": 0.05
+      },
+      {
+        "delta_deg": 3.0,
+        "power": 0.0875,
+        "rank_only_power": 0.0925,
+        "interval_condition_power": 0.0875
+      },
+      {
+        "delta_deg": 4.0,
+        "power": 0.12,
+        "rank_only_power": 0.135,
+        "interval_condition_power": 0.12
+      },
+      {
+        "delta_deg": 5.0,
+        "power": 0.145,
+        "rank_only_power": 0.15,
+        "interval_condition_power": 0.145
+      },
+      {
+        "delta_deg": 6.0,
+        "power": 0.1525,
+        "rank_only_power": 0.1625,
+        "interval_condition_power": 0.1525
+      },
+      {
+        "delta_deg": 8.0,
+        "power": 0.22,
+        "rank_only_power": 0.225,
+        "interval_condition_power": 0.22
+      },
+      {
+        "delta_deg": 10.0,
+        "power": 0.2675,
+        "rank_only_power": 0.2725,
+        "interval_condition_power": 0.2675
+      },
+      {
+        "delta_deg": 12.0,
+        "power": 0.2975,
+        "rank_only_power": 0.3025,
+        "interval_condition_power": 0.2975
+      },
+      {
+        "delta_deg": 15.0,
+        "power": 0.29,
+        "rank_only_power": 0.29,
+        "interval_condition_power": 0.29
+      },
+      {
+        "delta_deg": 20.0,
+        "power": 0.2625,
+        "rank_only_power": 0.2625,
+        "interval_condition_power": 0.2625
+      },
+      {
+        "delta_deg": 25.0,
+        "power": 0.275,
+        "rank_only_power": 0.275,
+        "interval_condition_power": 0.275
+      },
+      {
+        "delta_deg": 30.0,
+        "power": 0.3075,
+        "rank_only_power": 0.3075,
+        "interval_condition_power": 0.3075
+      }
+    ],
+    "mde_deg": null,
+    "mde_standardised": null,
+    "reference_sd_deg": 12.919260448955388,
+    "criterion": "both target corners rank among the highest 3 of the oriented score D_k = -S_k AND each target's cluster-bootstrap 95 percent interval excludes the median oriented contrast of the remaining corners",
+    "orientation": "the injected effect is a roll REDUCTION of delta degrees on the declared damp day, and the ranking is formed on D_k = -S_k, because the stated physical hypothesis is that reduced grip is ridden with less peak roll",
+    "rankability_rule": "a corner enters the ranking of a simulated sample only when that sample contains at least two DISTINCT episodes of the corner on each day; duplicating one segment does not create within-corner information, so a corner with a single realised day-(a) episode stays unrankable at every scale factor. This bounds the true conditional firing probability, not each finite Monte Carlo estimate of that probability",
+    "resampling_unit": "boot segment, sampled with replacement within day",
+    "interval_resampling_unit": "boot segment of the simulated sample, sampled with replacement without stratifying by day, as in evaluate.cluster_bootstrap",
+    "bootstrap_replicates_per_simulation": 2000,
+    "replicates": 400,
+    "power_target": 0.8
+  },
+  "mde_versus_n": [
+    {
+      "episodes_per_corner_requested": 3,
+      "episodes_per_corner_attained_day_a": 4,
+      "corpus_scale_factor": 2,
+      "mde_deg": null,
+      "power_at_max_delta": 0.45,
+      "status": "ok"
+    },
+    {
+      "episodes_per_corner_requested": 5,
+      "episodes_per_corner_attained_day_a": 6,
+      "corpus_scale_factor": 3,
+      "mde_deg": null,
+      "power_at_max_delta": 0.515,
+      "status": "ok"
+    },
+    {
+      "episodes_per_corner_requested": 8,
+      "episodes_per_corner_attained_day_a": 8,
+      "corpus_scale_factor": 4,
+      "mde_deg": null,
+      "power_at_max_delta": 0.48,
+      "status": "ok"
+    },
+    {
+      "episodes_per_corner_requested": 12,
+      "episodes_per_corner_attained_day_a": 12,
+      "corpus_scale_factor": 6,
+      "mde_deg": null,
+      "power_at_max_delta": 0.425,
+      "status": "ok"
+    },
+    {
+      "episodes_per_corner_requested": 20,
+      "episodes_per_corner_attained_day_a": 20,
+      "corpus_scale_factor": 10,
+      "mde_deg": null,
+      "power_at_max_delta": 0.415,
+      "status": "ok"
+    },
+    {
+      "episodes_per_corner_requested": 30,
+      "episodes_per_corner_attained_day_a": 30,
+      "corpus_scale_factor": 15,
+      "mde_deg": null,
+      "power_at_max_delta": 0.4375,
+      "status": "ok"
+    }
+  ],
+  "sensitivity": {
+    "grid": [
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 40.0,
+        "n_episodes": 422,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9989165763813651,
+        "balanced_accuracy": 0.9880823401950163,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 55.76,
+        "n_episodes": 422,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9988732394366197,
+        "balanced_accuracy": 0.9880823401950163,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 106.27,
+        "n_episodes": 422,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9983965330444203,
+        "balanced_accuracy": 0.9712892741061756,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 40.0,
+        "n_episodes": 419,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9988082627118644,
+        "balanced_accuracy": 0.9787252824858756,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 55.76,
+        "n_episodes": 419,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9988965395480226,
+        "balanced_accuracy": 0.9851253531073446,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 106.27,
+        "n_episodes": 419,
+        "n_indexed": 256,
+        "detector_status": "ok",
+        "AUC": 0.9987199858757062,
+        "balanced_accuracy": 0.9666754943502824,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 5,
+        "H": 1.3354937690311486,
+        "H_reference_episode_shuffle_exceedance": 0.014492753623188406,
+        "H_reference_segment_shuffle_exceedance": 0.026986506746626688,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 40.0,
+        "n_episodes": 423,
+        "n_indexed": 257,
+        "detector_status": "ok",
+        "AUC": 0.9499618795393443,
+        "balanced_accuracy": 0.9206291882348221,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 6,
+        "H": 2.35701835085126,
+        "H_reference_episode_shuffle_exceedance": 0.0024987506246876563,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 55.76,
+        "n_episodes": 423,
+        "n_indexed": 257,
+        "detector_status": "ok",
+        "AUC": 0.9500822599414149,
+        "balanced_accuracy": 0.9206291882348221,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 6,
+        "H": 2.35701835085126,
+        "H_reference_episode_shuffle_exceedance": 0.0024987506246876563,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 10.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 106.27,
+        "n_episodes": 423,
+        "n_indexed": 257,
+        "detector_status": "ok",
+        "AUC": 0.9497211187352034,
+        "balanced_accuracy": 0.9220536896593234,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 6,
+        "H": 2.35701835085126,
+        "H_reference_episode_shuffle_exceedance": 0.0024987506246876563,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          13
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 40.0,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.989486703772418,
+        "balanced_accuracy": 0.9653679653679654,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 55.76,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.9895640074211502,
+        "balanced_accuracy": 0.9636672850958565,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 106.27,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.9890228818800249,
+        "balanced_accuracy": 0.9653679653679654,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 40.0,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.989486703772418,
+        "balanced_accuracy": 0.9653679653679654,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 55.76,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.9895640074211502,
+        "balanced_accuracy": 0.9636672850958565,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 106.27,
+        "n_episodes": 338,
+        "n_indexed": 214,
+        "detector_status": "ok",
+        "AUC": 0.9890228818800249,
+        "balanced_accuracy": 0.9653679653679654,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.932228029659401,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.010494752623688156,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 40.0,
+        "n_episodes": 347,
+        "n_indexed": 216,
+        "detector_status": "ok",
+        "AUC": 0.8892311641637787,
+        "balanced_accuracy": 0.9135541008856373,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.7146632506598953,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.011494252873563218,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 55.76,
+        "n_episodes": 347,
+        "n_indexed": 216,
+        "detector_status": "ok",
+        "AUC": 0.8893595173918625,
+        "balanced_accuracy": 0.9041201386214863,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.7146632506598953,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.011494252873563218,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 15.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 106.27,
+        "n_episodes": 347,
+        "n_indexed": 216,
+        "detector_status": "ok",
+        "AUC": 0.8894236940059043,
+        "balanced_accuracy": 0.9135541008856373,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 1.7146632506598953,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.011494252873563218,
+        "top2_corners": [
+          6,
+          9
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 40.0,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9936342592592593,
+        "balanced_accuracy": 0.95,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 55.76,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9936342592592593,
+        "balanced_accuracy": 0.9618055555555556,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 30.0,
+        "censor_bar": 106.27,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9930555555555556,
+        "balanced_accuracy": 0.9659722222222222,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 40.0,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9936342592592593,
+        "balanced_accuracy": 0.95,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 55.76,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9936342592592593,
+        "balanced_accuracy": 0.9618055555555556,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 40.0,
+        "censor_bar": 106.27,
+        "n_episodes": 276,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9930555555555556,
+        "balanced_accuracy": 0.9659722222222222,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 40.0,
+        "n_episodes": 281,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9026422764227642,
+        "balanced_accuracy": 0.8729674796747967,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 55.76,
+        "n_episodes": 281,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9057926829268292,
+        "balanced_accuracy": 0.8851626016260162,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      },
+      {
+        "lean_deg": 20.0,
+        "speed_kmh": 50.0,
+        "censor_bar": 106.27,
+        "n_episodes": 281,
+        "n_indexed": 171,
+        "detector_status": "ok",
+        "AUC": 0.9065040650406504,
+        "balanced_accuracy": 0.8851626016260162,
+        "contrast_status": "ok",
+        "n_corners_evaluable": 4,
+        "H": 4.469676523271354,
+        "H_reference_episode_shuffle_exceedance": 0.0004997501249375312,
+        "H_reference_segment_shuffle_exceedance": 0.013993003498250875,
+        "top2_corners": [
+          9,
+          5
+        ]
+      }
+    ],
+    "reduction": {
+      "permutation_replicates_used": 2000,
+      "permutation_replicates_configured": 10000,
+      "bootstrap_replicates_used": 0,
+      "bootstrap_replicates_configured": 2000,
+      "why": "secondary sweep, 27 cells per seed; no interval from the sensitivity grid is reported in the manuscript and no headline replicate count is affected"
+    }
+  },
+  "runtime_seconds": 579.0811071395874
+}
