@@ -583,8 +583,8 @@ def fig2_envelope(A: dict, D: dict, cfg: dict) -> None:
     a1.set_ylabel("Empirical CDF", labelpad=2)
     a1.set_ylim(0, 1.03)
     a1.set_xlim(0, 118)
-    a1.legend(loc="upper left", frameon=False, handlelength=1.4,
-              borderpad=0.2)
+    a1.legend(loc="center left", bbox_to_anchor=(0.56, 0.36), frameon=False,
+              handlelength=1.4, borderpad=0.2)
     panel(a1, "a", "Brake pressure")
 
     # (b) suspension travel ranges per day
