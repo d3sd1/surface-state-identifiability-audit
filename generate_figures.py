@@ -573,12 +573,6 @@ def fig2_envelope(A: dict, D: dict, cfg: dict) -> None:
     satb = float(cfg["censoring"]["saturation_bar_day_b"])
     a1.axvline(cens, color=C_WARN, ls="--", lw=1.0)
     a1.axvline(satb, color=C_GREY, ls=":", lw=1.0)
-    a1.annotate(f"censored\n{cens:g} bar", xy=(cens, 0.16), xytext=(66, 0.13),
-                fontsize=7.0, color=C_WARN, ha="left",
-                arrowprops=dict(arrowstyle="-", color=C_WARN, lw=0.7))
-    a1.annotate(f"day-(b) saturation\n{satb:g} bar", xy=(satb, 0.90),
-                xytext=(40, 0.55), fontsize=7.0, color=C_GREY, ha="left",
-                arrowprops=dict(arrowstyle="-", color=C_GREY, lw=0.7))
     a1.set_xlabel("Front brake pressure (bar)", labelpad=2)
     a1.set_ylabel("Empirical CDF", labelpad=2)
     a1.set_ylim(0, 1.03)
@@ -624,13 +618,11 @@ def fig2_envelope(A: dict, D: dict, cfg: dict) -> None:
         a3.plot([i, i], [e["value_min_C"], e["value_max_C"]], color=col,
                 lw=4.5, solid_capstyle="butt")
         xs.append(i)
-        labs.append(f"({day})\n{e['n_delta_updates']} changes")
+        labs.append(f"({day})")
     a3.set_xticks(xs)
     a3.set_xticklabels(labs, fontsize=7.0)
     a3.set_xlim(-0.6, len(xs) - 0.4)
     a3.set_ylabel("Air temperature (\u00b0C)", labelpad=2)
-    a3.text(0.03, 0.93, "day (a): 0 reported changes", transform=a3.transAxes,
-            fontsize=7.0, color=C_A, va="top")
     panel(a3, "c", "Air temperature")
 
     # (d) per-channel update period, day (a) against day (b)
@@ -661,7 +653,7 @@ def fig2_envelope(A: dict, D: dict, cfg: dict) -> None:
     a4.invert_yaxis()
     a4.set_xscale("log")
     a4.set_xlim(0.06, 2.0)
-    a4.set_xlabel("Median broadcast period (s)", labelpad=2)
+    a4.set_xlabel("Median broadcast period (logged s)", labelpad=2)
     a4.legend(loc="lower right", frameon=False, handletextpad=0.2,
               borderpad=0.2)
     panel(a4, "d", "Broadcast cadence")

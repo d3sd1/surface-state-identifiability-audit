@@ -4,32 +4,32 @@
   "written_by": "generate_figures.py --ledger",
   "rounds": {
     "fig1_pipeline.pdf": {
-      "round_1": "84022a7137852f02f98df75001f7afcd828b69c214c1eb26446f3a74205a5c2f",
-      "round_2": "84022a7137852f02f98df75001f7afcd828b69c214c1eb26446f3a74205a5c2f"
+      "round_1": "70e63697d9a441467ba129daa54c238e05e1c9fb77ada149971ecd646864d4ad",
+      "round_2": "70e63697d9a441467ba129daa54c238e05e1c9fb77ada149971ecd646864d4ad"
     },
     "fig2_sensing_envelope.pdf": {
-      "round_1": "24a34f4a00e92f2635e3dce6a661b546088998696a364c5951deee917a081c40",
-      "round_2": "24a34f4a00e92f2635e3dce6a661b546088998696a364c5951deee917a081c40"
+      "round_1": "1d1f81085fc68d72188bbbf49492f4f1bf86b3e4adeb22c3c7fd4b12f9294935",
+      "round_2": "1d1f81085fc68d72188bbbf49492f4f1bf86b3e4adeb22c3c7fd4b12f9294935"
     },
     "fig3_corner_indexing.pdf": {
-      "round_1": "603dea11d6e79baadf4cb5d9cbd6ac7424d829d6589ca39f172dbd03e541aed7",
-      "round_2": "603dea11d6e79baadf4cb5d9cbd6ac7424d829d6589ca39f172dbd03e541aed7"
+      "round_1": "8c27b7f97352d047eaecb3d4db49f4234c422ab203a98e6c9523f8817bd0f8b1",
+      "round_2": "8c27b7f97352d047eaecb3d4db49f4234c422ab203a98e6c9523f8817bd0f8b1"
     },
     "fig4_roc_calibration.pdf": {
-      "round_1": "8ccaf55a193c099f1260ad9324f6e738c0836efb86433e029085c7a085d6793a",
-      "round_2": "8ccaf55a193c099f1260ad9324f6e738c0836efb86433e029085c7a085d6793a"
+      "round_1": "d035372e53b6df332c6d9b210e2729b7ee2a67c014912101b711ad4b3737d25a",
+      "round_2": "d035372e53b6df332c6d9b210e2729b7ee2a67c014912101b711ad4b3737d25a"
     },
     "fig5_corner_contrast.pdf": {
-      "round_1": "8565381de5674b641114370ad1cbf7c477af46b3624a84a2678f466cc0d03903",
-      "round_2": "8565381de5674b641114370ad1cbf7c477af46b3624a84a2678f466cc0d03903"
+      "round_1": "eb6c2b40d3414c1e034331d29fdfa34e04d8a2ee6fcd2040f16d0325fbbee69d",
+      "round_2": "eb6c2b40d3414c1e034331d29fdfa34e04d8a2ee6fcd2040f16d0325fbbee69d"
     },
     "fig6_mde.pdf": {
-      "round_1": "52522704af9e97df8fd851ac078a38a6610e30b2772e7e26bd02dfe6b25878b4",
-      "round_2": "52522704af9e97df8fd851ac078a38a6610e30b2772e7e26bd02dfe6b25878b4"
+      "round_1": "e64f5ce7c5496e3f58a0d42a9cd5e4df95c115e2e5e8f8962c0d4aba79ed2986",
+      "round_2": "e64f5ce7c5496e3f58a0d42a9cd5e4df95c115e2e5e8f8962c0d4aba79ed2986"
     },
     "fig7_cadence_controls.pdf": {
-      "round_1": "b20fd63d6dc72755bcb7e4c46817955d72029e75901d33018fa966bbbae63298",
-      "round_2": "b20fd63d6dc72755bcb7e4c46817955d72029e75901d33018fa966bbbae63298"
+      "round_1": "09d6298ae0b05f6b2da90cef422e939eeb93e059b75c432629adfa4e959575eb",
+      "round_2": "09d6298ae0b05f6b2da90cef422e939eeb93e059b75c432629adfa4e959575eb"
     }
   }
 }

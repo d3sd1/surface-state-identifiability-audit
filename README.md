@@ -315,6 +315,25 @@ is `None` --- which is every path the frozen analysis takes --- the function
 behaves exactly as it did before the argument existed, and
 `tests.py::vacc_override_is_inert_when_absent` asserts that.
 
+## Clock of the day-(a) session
+
+The logged timestamps of `navarra_telemetry` (and of both circuit-B sessions) are
+stretched by 550/64 = 8.594: the ECU runtime counter advances 0.1164 s per logged
+second there, against 1.000 s in the two day-(b) archives. `run_all.py` and the
+audits up to `revision_r1_audits.py` use the timestamps as deposited, so every
+day-(a) duration, cadence and roll rate they report is in logged time.
+`revision_r2_audits.py` repeats the main analysis with `ts` multiplied by 64/550:
+AUC 0.897 instead of 0.990, presence-only 0.718 instead of 0.926, duration alone
+0.454 instead of 0.857. Rescale `ts` before reusing these sessions.
+
+## Analyses added in the second revision
+
+`revision_r2_audits.py` writes `results/revision_r2_audits.json`: the model on the
+two features whose channels share the logged cadence (x4, x7), brake fractions per
+archive and pooled with one denominator, the logger-clock ratio per segment, and the
+clock-corrected analysis. `run_all.py` calls it last; alone it takes about eight
+minutes on one core.
+
 ## Analyses added in the first revision
 
 `revision_r1_audits.py` writes `results/revision_r1_audits.json`. It answers the
@@ -323,7 +342,8 @@ episodes per class, riding time and laps per day, the longest episodes and
 their largest roll-update gaps, a maximum-gap (staleness) criterion, all 84
 segment-level relabellings with the nested detector refitted for each, paired
 folds that hold out one segment of each day, the presence indicators by
-mechanism, a model restricted to features without a cadence difference, the
+mechanism, a model restricted to x4-x7 (x5 and x6 do differ in cadence; see the
+second revision), the
 uncensored brake distribution, the wheel-speed ratio under front/rear time
 shifts, and a phase-tolerance sweep of the corner indexing. `run_all.py` calls
 it after the round-4 audits; it can also be run alone in about three minutes.

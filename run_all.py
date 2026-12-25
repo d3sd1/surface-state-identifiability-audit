@@ -1950,6 +1950,8 @@ def main() -> int:
         "missingness mechanisms, staleness, brake, wheel delay, indexing")
     import revision_r1_audits as rv
     rv.main()
+    log("revision R2 audits: logged-cadence subset, brake fractions, clock correction")
+    subprocess.run([sys.executable, str(HERE / "revision_r2_audits.py")], cwd=HERE, check=True)
     if not a.no_figures:
         log("figures: regenerating all manuscript figures")
         # --ledger draws the whole set twice and records both rounds in
